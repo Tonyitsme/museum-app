@@ -72,13 +72,14 @@ try { ownerMode = localStorage.getItem('museum-owner') === '1'; } catch (e) {}
 function isAdmin() { return ownerMode || ADMIN_IDS.indexOf(MEID) >= 0; }
 
 // ---- Общая база подарков (пока тестовая) ----
-var NAMES = ['Кольцо','Кристалл','Свеча','Корона','Ключ','Маска','Перо','Часы','Монета','Компас','Лампа','Печать','Якорь','Шар','Роза','Щит','Колба','Монокль'];
-var GIFTS = NAMES.map(function (n, i) { return { id: 'g' + i, name: n, supply: 1000 + i * 733 % 9000, hue: (i * 47) % 360, shape: i % 6 }; });
+// Коллекционные подарки Telegram: название | сколько выпущено (по данным открытого набора Gift Club на декабрь 2026).
+var RAW = 'Intelligence Cup|34\nAlgorithm Cup|70\nDurov\'s Glasses|880\nHeart Locket|1336\nHeroic Helmet|1382\nMighty Arm|1894\nLucky Locket|1974\nNail Bracelet|2000\nPrecious Peach|2185\nPerfume Bottle|2222\nMini Oscar|2236\nGem Signet|2265\nBling Binky|2374\nPlush Pepe|2492\nResistance Dog|2539\nIon Gem|2797\nGenie Lamp|2868\nAstral Shard|3056\nIonic Dryer|3067\nBonded Ring|3082\nArtisan Brick|3126\nDurov\'s Cap|3350\nMagic Potion|3353\nLove Candle|3595\nKhabib\'s Papakha|4017\nMirage Lamp|4017\nSharp Tongue|4043\nRare Bird|4120\nValentine Box|4323\nNeko Helmet|4446\nElectric Skull|4530\nSurge Board|4580\nSleigh Bell|4658\nJoyful Bundle|4704\nFine Pen|4867\nWestside Sign|5408\nSnow Mittens|5604\nMyth Mask|5826\nRecord Player|5871\nEternal Rose|6124\nCupid Charm|6383\nSky Stiletto|6731\nLoot Bag|6759\nPretty Posy|6819\nMad Pumpkin|7030\nFlying Broom|7046\nLow Rider|7107\nHoliday Drink|7153\nSnow Globe|7195\nLove Potion|7203\nBunny Muffin|7287\nSkull Flower|7334\nLush Bouquet|7414\nSignet Ring|7545\nUFC Strike|7627\nHanging Star|7629\nKissed Frog|7839\nCrystal Ball|8821\nDiamond Ring|8990\nMousse Cake|9174\nBerry Box|9462\nVintage Cigar|9465\nTop Hat|9615\nBow Tie|9653\nJingle Bells|9665\nHypno Lollipop|9733\nTrapped Heart|10029\nStar Notepad|10141\nMoney Pot|10474\nRestless Jar|10633\nWinter Wreath|10797\nTimeless Book|10943\nVoodoo Doll|11372\nSwiss Watch|11440\nSnake Box|11498\nTama Gadget|12290\nHappy Brownie|13162\nPet Snake|13247\nSpiced Wine|13260\nEternal Candle|13272\nFaith Amulet|13584\nSanta Hat|13796\nFresh Socks|13835\nBig Year|13866\nMoon Pendant|14423\nJester Hat|14565\nScared Cat|14617\nCookie Heart|14743\nJelly Bunny|14929\nSpring Basket|15095\nHex Pot|15235\nSakura Flower|15346\nInput Key|16907\nJack-in-the-Box|17414\nWhip Cupcake|17612\nVictory Medal|17771\nJolly Chimp|17911\nXmas Stocking|18328\nStellar Rocket|18451\nCandy Cane|18716\nMood Pack|18728\nLight Sword|18733\nPool Float|18797\nEvil Eye|19379\nGinger Cookie|19902\nSnoop Cigar|20393\nClover Pin|21354\nLunar Snake|21526\nParty Sparkler|22967\nSwag Bag|23420\nB-Day Candle|25743\nInstant Ramen|28313\nEaster Egg|29120\nSpy Agaric|29865\nToy Bear|30442\nLiberty Figure|30624\nWitch Hat|31932\nHomemade Cake|34248\nDesk Calendar|36015\nIce Cream|40016\nVice Cream|52537\nChill Flame|52785\nSnoop Dogg|61932\nLol Pop|72143';
+var GIFTS = RAW.split('\n').map(function (r, i) { var p = r.split('|'); return { id: 'g' + i, name: p[0], supply: parseInt(p[1], 10), hue: (i * 47) % 360, shape: i % 6 }; });
 var GBY = {}; GIFTS.forEach(function (g) { GBY[g.id] = g; });
 
 // ---- Состояние (пока хранится на устройстве) ----
 // themes/cols: вкладка Museum (только владелец). ucols: коллекции пользователей (черновики и опубликованные).
-var KEY = 'museum-v3';
+var KEY = 'museum-v4';
 function seed() {
   return {
     themes: [
@@ -107,6 +108,7 @@ if (!S || !S.themes) S = seed();
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function uid(p) { return p + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36); }
 function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
 function alertMsg(m) { try { tg.showAlert(m); } catch (e) { alert(m); } }
 function haptic() { try { tg.HapticFeedback.impactOccurred('light'); } catch (e) {} }
 function themeName(id) { var t = S.themes.filter(function (x) { return x.id === id; })[0]; return t ? t.name : ''; }
@@ -135,7 +137,7 @@ function published() { return Object.keys(S.ucols).filter(function (id) { return
 // ---- Навигация ----
 var stack = [{ s: 'museum' }];
 var tab = 'museum';
-var query = '', query2 = '', filter = '';
+var query = '', query2 = '', filter = '', dq = '';
 function cur() { return stack[stack.length - 1]; }
 function go(s, p) { stack.push(Object.assign({ s: s }, p || {})); render(); }
 function back() { if (stack.length > 1) stack.pop(); render(); }
@@ -188,7 +190,7 @@ function bindGifts(el0, onTap, onLong) {
   });
 }
 function giftCard(g, on) {
-  return '<div class="gift' + (on ? '' : ' off') + '" data-gid="' + g.id + '">' + (on ? '<span class="tick">✓</span>' : '') + art(g) + '<div class="nm">' + esc(g.name) + '</div><div class="sp">' + g.supply + ' шт.</div></div>';
+  return '<div class="gift' + (on ? '' : ' off') + '" data-gid="' + g.id + '">' + (on ? '<span class="tick">✓</span>' : '') + art(g) + '<div class="nm">' + esc(g.name) + '</div><div class="sp">' + fmt(g.supply) + ' шт.</div></div>';
 }
 function pickCard(g, sel) {
   return '<div class="gift pick' + (sel ? ' sel' : '') + '" data-gid="' + g.id + '">' + (sel ? '<span class="tick">✓</span>' : '') + art(g) + '<div class="nm">' + esc(g.name) + '</div></div>';
@@ -344,6 +346,7 @@ function screenUcol(p) {
 // ===== Вкладка Мои: мои коллекции и черновики =====
 function newDraft() {
   askName('Новый черновик', 'Название коллекции', function (n) {
+    dq = '';
     var id = uid('u'); S.ucols[id] = { name: n, theme: '', authorId: MEID, author: ME, gifts: [], likes: 0, draft: true }; save(); tab = 'mine'; stack = [{ s: 'mine' }, { s: 'draft', id: id }]; render();
   });
 }
@@ -371,10 +374,12 @@ function screenDraft(p) {
   var h = '<button class="back" id="bk">← Мои</button><h1>Черновик</h1><div class="muted">Пока это черновик, его можно менять. После публикации изменить коллекцию нельзя.</div>' +
     '<input type="text" id="dn" placeholder="Название коллекции" maxlength="40" value="' + esc(u.name) + '">' +
     '<div class="muted">Тема (необязательно)</div><div class="chips"><button class="chip' + (u.theme ? '' : ' on') + '" data-t="">Без темы</button>' + S.themes.map(function (t) { return '<button class="chip' + (u.theme === t.id ? ' on' : '') + '" data-t="' + t.id + '">' + esc(t.name) + '</button>'; }).join('') + '</div>' +
-    '<div class="muted">Подарки: выбрано ' + u.gifts.length + '</div><div class="grid3">' + GIFTS.map(function (g) { return pickCard(g, u.gifts.indexOf(g.id) >= 0); }).join('') + '</div>' +
+    '<div class="muted">Подарки: выбрано ' + u.gifts.length + '</div><input type="text" id="dq" placeholder="Поиск подарка" value="' + esc(dq) + '"><div class="grid3">' + GIFTS.filter(function (g) { return g.name.toLowerCase().indexOf(dq.trim().toLowerCase()) >= 0; }).map(function (g) { return pickCard(g, u.gifts.indexOf(g.id) >= 0); }).join('') + '</div>' +
     '<button class="btn" id="pub">Опубликовать</button><button class="btn danger" id="del">Удалить черновик</button>';
   V.innerHTML = h;
   document.getElementById('bk').onclick = back;
+  var dqi = document.getElementById('dq');
+  dqi.oninput = function () { dq = dqi.value; var pos = dqi.selectionStart, sc = V.scrollTop; screenDraft(p); V.scrollTop = sc; var n = document.getElementById('dq'); n.focus(); n.setSelectionRange(pos, pos); };
   var inp = document.getElementById('dn');
   inp.oninput = function () { u.name = inp.value; save(); };
   Array.prototype.forEach.call(V.querySelectorAll('[data-t]'), function (b) { b.onclick = function () { u.theme = b.getAttribute('data-t'); save(); keepScroll(render); }; });
@@ -393,7 +398,7 @@ function screenGift(p) {
   Object.keys(S.cols).forEach(function (cid) { if (S.cols[cid].gifts.indexOf(g.id) >= 0) inCols.push(S.cols[cid].name); });
   Object.keys(S.ucols).forEach(function (id) { var u = S.ucols[id]; if (!u.draft && u.gifts.indexOf(g.id) >= 0) inCols.push(u.name); });
   V.innerHTML = '<button class="back" id="bk">← Назад</button><div style="display:flex;justify-content:center;padding:12px 0"><div style="width:180px;height:180px;border-radius:24px;background:var(--card);display:flex;align-items:center;justify-content:center">' + art(g, '').replace('<svg ', '<svg width="120" height="120" ') + '</div></div>' +
-    '<div style="text-align:center"><h1>' + esc(g.name) + '</h1><div class="muted" style="margin-top:6px">Выпущено ' + g.supply + ' шт.</div></div>' +
+    '<div style="text-align:center"><h1>' + esc(g.name) + '</h1><div class="muted" style="margin-top:6px">Выпущено ' + fmt(g.supply) + ' шт.</div></div>' +
     '<div class="muted" style="text-align:center">' + (inCols.length ? 'В коллекциях: ' + esc(inCols.join(', ')) : 'Не входит ни в одну коллекцию') + '</div>' +
     '<button class="btn" id="own">' + (on ? '✓ У меня есть (снять отметку)' : 'Отметить: у меня есть') + '</button>' +
     '<button class="btn ghost" id="buy">Где купить</button>';
