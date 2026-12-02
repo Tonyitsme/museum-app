@@ -125,7 +125,7 @@ function matchGift(g, q) {
 
 // ---- Состояние (пока хранится на устройстве) ----
 // themes/cols: вкладка Museum (только владелец). ucols: коллекции пользователей (черновики и опубликованные).
-var KEY = 'museum-v8';
+var KEY = 'museum-v10';
 function seed() {
   return {
     themes: [
@@ -359,7 +359,7 @@ function picker(c, cid) {
 // ===== Вкладка Коллекции: коллекции пользователей, по лайкам =====
 function ucolTile(id) {
   var u = S.ucols[id], st = stats(u.gifts), liked = !!S.liked[id];
-  return '<div class="tile" data-u="' + id + '"><div><b>' + esc(u.name) + '</b><div class="muted" style="margin-top:2px">от ' + esc(u.author) + '</div>' + (u.theme ? '<div class="tag">' + esc(themeName(u.theme)) + '</div>' : '') + '</div><div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;align-items:center"><small>' + itemsText(u.gifts) + '</small><button class="like' + (liked ? ' on' : '') + '" data-like="' + id + '" style="padding:4px 10px">♥ ' + lk(u, id) + '</button></div></div></div>';
+  return '<div class="tile" data-u="' + id + '"><div><b>' + esc(u.name) + '</b><div class="muted" style="margin-top:2px">от ' + esc(u.author) + '</div>' + '</div><div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;align-items:center"><small>' + itemsText(u.gifts) + '</small><button class="like' + (liked ? ' on' : '') + '" data-like="' + id + '" style="padding:4px 10px">♥ ' + lk(u, id) + '</button></div></div></div>';
 }
 function bindUTiles() {
   Array.prototype.forEach.call(V.querySelectorAll('[data-u]'), function (el) { el.onclick = function () { go('ucol', { id: el.getAttribute('data-u') }); }; });
@@ -372,8 +372,7 @@ function screenColl() {
     if (filter && u.theme !== filter) return false;
     return !q || u.name.toLowerCase().indexOf(q) >= 0 || u.author.toLowerCase().indexOf(q) >= 0;
   }).sort(function (a, b) { return lk(S.ucols[b], b) - lk(S.ucols[a], a); });
-  var h = '<h1>Коллекции</h1><input type="text" id="q2" placeholder="Поиск по названию и автору" value="' + esc(query2) + '"><div class="chips"><button class="chip' + (filter ? '' : ' on') + '" data-f="">Все</button>' +
-    S.themes.map(function (t) { return '<button class="chip' + (filter === t.id ? ' on' : '') + '" data-f="' + t.id + '">' + esc(t.name) + '</button>'; }).join('') + '</div>' +
+  var h = '<h1>Коллекции</h1><input type="text" id="q2" placeholder="Поиск по названию и автору" value="' + esc(query2) + '">' +
     '<div class="muted">Сначала самые популярные. Коллекции собрали пользователи.</div><div class="grid2"><div class="tile add" id="mk" style="height:150px"><span>+</span>Создать коллекцию</div>' + ids.map(ucolTile).join('') + '</div>';
   if (!ids.length) h += '<div class="empty">Здесь пока ничего нет.</div>';
   V.innerHTML = h;
@@ -386,7 +385,7 @@ function screenColl() {
 
 function screenUcol(p) {
   var u = S.ucols[p.id], st = stats(u.gifts), liked = !!S.liked[p.id], mineC = u.authorId === MEID || isAdmin();
-  var h = '<button class="back" id="bk">← Назад</button><div><div class="crumb">' + esc(u.theme ? themeName(u.theme) : 'Без темы') + '</div><h1>' + esc(u.name) + '</h1><div class="muted" style="margin-top:4px">от ' + esc(u.author) + '</div></div>' +
+  var h = '<button class="back" id="bk">← Назад</button><div><div class="crumb">' + 'Коллекции' + '</div><h1>' + esc(u.name) + '</h1><div class="muted" style="margin-top:4px">от ' + esc(u.author) + '</div></div>' +
     '<div style="display:flex;justify-content:space-between;align-items:center"><div class="muted">' + itemsText(u.gifts) + '</div><button class="like' + (liked ? ' on' : '') + '" id="lk">♥ ' + lk(u, p.id) + '</button></div><div class="grid3">';
   u.gifts.forEach(function (gid) { h += giftCard(item(gid)); });
   h += '</div><div class="muted">Нажмите на подарок или модель, чтобы открыть её страницу. Эту коллекцию нельзя изменить.</div>';
@@ -434,7 +433,6 @@ function screenDraft(p) {
   var u = S.ucols[p.id];
   var h = '<div style="display:flex;justify-content:space-between;align-items:center"><button class="back" id="bk">← Мои</button><button class="back" id="del" style="color:var(--accent);font-size:13px">Удалить черновик</button></div><h1>Черновик</h1><div class="muted">Пока это черновик, его можно менять. После публикации изменить коллекцию нельзя.</div>' +
     '<input type="text" id="dn" placeholder="Название коллекции" maxlength="40" value="' + esc(u.name) + '">' +
-    '<div class="muted">Тема (необязательно)</div><div class="chips"><button class="chip' + (u.theme ? '' : ' on') + '" data-t="">Без темы</button>' + S.themes.map(function (t) { return '<button class="chip' + (u.theme === t.id ? ' on' : '') + '" data-t="' + t.id + '">' + esc(t.name) + '</button>'; }).join('') + '</div>' +
     '<div class="muted">Подарки: выбрано ' + u.gifts.length + '</div><div class="stk-top"><input type="text" id="dq" placeholder="Поиск подарка или модели" value="' + esc(dq) + '"></div><div class="grid3">' + GIFTS.filter(function (g) { return matchGift(g, dq); }).map(function (g) { return pickCard(g, u.gifts); }).join('') + '</div>' +
     '<div class="stk-bot"><button class="btn" id="pub">Опубликовать' + (u.gifts.length ? ' · выбрано ' + u.gifts.length : '') + '</button></div>';
   V.innerHTML = h;
