@@ -51,7 +51,7 @@ nav button.on{background:#b0a59d;color:#141110}
 .stat{background:var(--card);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:2px}
 .stat b{font-family:Unbounded,sans-serif;font-size:20px;font-weight:600}
 .pick.sel{outline:2px solid var(--accent)}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}.chip{flex:none;border:0;border-radius:999px;padding:8px 14px;background:var(--card);color:var(--muted);font:inherit;font-size:13px;font-weight:700;cursor:pointer}.chip.on{background:#b0a59d;color:#141110}.tag{font-size:12px;color:var(--soft)}.empty{color:var(--muted);font-size:14px;line-height:1.5;padding:8px 0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}.chip{flex:none;border:0;border-radius:999px;padding:8px 14px;background:var(--card);color:var(--muted);font:inherit;font-size:13px;font-weight:700;cursor:pointer}.chip.on{background:#b0a59d;color:#141110}.tag{font-size:12px;color:var(--soft)}.mrow{display:flex;align-items:center;gap:12px;padding:8px;border-radius:14px;background:var(--track);cursor:pointer;touch-action:manipulation}.mrow svg{width:48px;height:48px;flex:none;border-radius:12px;background:var(--card);padding:4px}.mname{flex:1;font-weight:700;font-size:15px}.mchk{display:none;color:var(--green);font-weight:800;font-size:18px}.mrow.sel{outline:2px solid var(--accent)}.mrow.on{outline:2px solid var(--green)}.mrow.sel .mchk,.mrow.on .mchk{display:inline}.mlist{display:flex;flex-direction:column;gap:8px}.empty{color:var(--muted);font-size:14px;line-height:1.5;padding:8px 0}
 </style>
 </head>
 <body>
@@ -78,9 +78,47 @@ var GIFTS = RAW.split('\n').map(function (r, i) { var p = r.split('|'); return {
 GIFTS.sort(function (x, y) { return x.name.localeCompare(y.name, 'en'); });
 var GBY = {}; GIFTS.forEach(function (g) { GBY[g.id] = g; });
 
+// ---- Модели подарков: читаются из файла models.txt (текст постов канала, как есть) ----
+function norm(t) { return t.toLowerCase().replace(/[^a-z0-9]/g, '').replace(/s$/, ''); }
+var GN = {}; GIFTS.forEach(function (g) { GN[norm(g.name)] = g; });
+var MBY = {};
+function hashStr(t) { var h = 0; for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) >>> 0; return h; }
+function slug(t) { return t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'm'; }
+function parseModels(text) {
+  GIFTS.forEach(function (g) { g.models = null; }); MBY = {};
+  var cur = null;
+  text.split(/\r?\n/).forEach(function (line) {
+    var t = line.trim(); if (!t) return;
+    var m = t.match(/`([^`]+)`(?:\s*[—–-]+\s*([\d.,]+)\s*%)?/);
+    if (m) {
+      if (!cur) return;
+      var name = m[1].trim(), base = cur.id + ':' + slug(name), id = base, k = 2;
+      while (MBY[id]) id = base + '-' + (k++);
+      var h = hashStr(name);
+      var mo = { id: id, name: name, sub: cur.name, gid: cur.id, pct: m[2] ? parseFloat(m[2].replace(',', '.')) : null, hue: h % 360, shape: (h >> 3) % 6 };
+      (cur.models = cur.models || []).push(mo); MBY[id] = mo; return;
+    }
+    var head = t.replace(/\(.*?\)/g, '').replace(/models?\s*$/i, '').trim();
+    var g = GN[norm(head)];
+    if (g) { if (g.models) g.models.forEach(function (x) { delete MBY[x.id]; }); g.models = null; cur = g; }
+    else if (/models?\s*$/i.test(t)) cur = null;
+  });
+}
+function item(id) {
+  if (id.indexOf(':') < 0) return GBY[id] || { id: id, name: id, supply: 0, hue: 0, shape: 0 };
+  return MBY[id] || { id: id, name: '…', sub: '', gid: id.split(':')[0], hue: 0, shape: 0 };
+}
+function has(arr, gid) { return arr.some(function (x) { return x === gid || x.indexOf(gid + ':') === 0; }); }
+function cnt(arr, gid) { return arr.filter(function (x) { return x === gid || x.indexOf(gid + ':') === 0; }).length; }
+function matchGift(g, q) {
+  q = q.trim().toLowerCase(); if (!q) return true;
+  if (g.name.toLowerCase().indexOf(q) >= 0) return true;
+  return !!(g.models && g.models.some(function (m) { return m.name.toLowerCase().indexOf(q) >= 0; }));
+}
+
 // ---- Состояние (пока хранится на устройстве) ----
 // themes/cols: вкладка Museum (только владелец). ucols: коллекции пользователей (черновики и опубликованные).
-var KEY = 'museum-v4';
+var KEY = 'museum-v6';
 function seed() {
   return {
     themes: [
@@ -95,7 +133,7 @@ function seed() {
       c2: { name: 'Spider-Man', gifts: ['g6', 'g7', 'g8', 'g9', 'g10', 'g11'] }
     },
     ucols: {
-      u1: { name: 'Мой Joker', theme: 't1', authorId: 'u-demo1', author: 'Алекс', gifts: ['g12', 'g13', 'g14'], likes: 12, draft: false },
+      u1: { name: 'Мой Joker', theme: 't1', authorId: 'u-demo1', author: 'Алекс', gifts: ['g20:gold-bar', 'g20:diamond', 'g1:gold'], likes: 12, draft: false },
       u2: { name: 'Старые сокровища', theme: 't4', authorId: 'u-demo2', author: 'Мария', gifts: ['g8', 'g9', 'g12', 'g14'], likes: 7, draft: false },
       u3: { name: 'Тёмный рыцарь', theme: 't1', authorId: 'u-demo3', author: 'Дмитрий', gifts: ['g0', 'g3', 'g5'], likes: 3, draft: false }
     },
@@ -128,6 +166,14 @@ function art(g, cls) {
 }
 
 // ---- Подсчёты ----
+function itemsText(arr) {
+  var m = arr.filter(function (x) { return x.indexOf(':') >= 0; }).length, g = arr.length - m;
+  if (!arr.length) return 'пока пусто';
+  if (!g) return m + ' ' + plural(m, 'модель', 'модели', 'моделей');
+  if (!m) return g + ' ' + plural(g, 'подарок', 'подарка', 'подарков');
+  return arr.length + ' шт.';
+}
+function themeCount(t) { var n = 0; t.cols.forEach(function (cid) { n += S.cols[cid].gifts.length; }); return n; }
 function stats(list) { var o = 0; list.forEach(function (g) { if (S.owned[g]) o++; }); return { total: list.length, owned: o }; }
 function themeStats(t) { var tot = 0, own = 0; t.cols.forEach(function (cid) { var s = stats(S.cols[cid].gifts); tot += s.total; own += s.owned; }); return { total: tot, owned: own }; }
 function bar(o, t) { return '<div class="bar"><i style="width:' + (t ? Math.round(o / t * 100) : 0) + '%"></i></div>'; }
@@ -190,13 +236,32 @@ function bindGifts(el0, onTap, onLong) {
     el.addEventListener('click', function () { if (long) { long = false; return; } onTap(el.getAttribute('data-gid')); });
   });
 }
-function giftCard(g, on) {
-  return '<div class="gift' + (on ? '' : ' off') + '" data-gid="' + g.id + '">' + (on ? '<span class="tick">✓</span>' : '') + art(g) + '<div class="nm">' + esc(g.name) + '</div><div class="sp">' + fmt(g.supply) + ' шт.</div></div>';
+function giftCard(g) {
+  return '<div class="gift" data-gid="' + g.id + '">' + art(g) + '<div class="nm">' + esc(g.name) + '</div><div class="sp">' + (g.sub ? esc(g.sub) : (g.models ? g.models.length + ' ' + plural(g.models.length, 'модель', 'модели', 'моделей') : '')) + '</div></div>';
 }
-function pickCard(g, sel) {
-  return '<div class="gift pick' + (sel ? ' sel' : '') + '" data-gid="' + g.id + '">' + (sel ? '<span class="tick">✓</span>' : '') + art(g) + '<div class="nm">' + esc(g.name) + '</div></div>';
+function pickCard(g, arr) {
+  var n = cnt(arr, g.id);
+  return '<div class="gift pick' + (n ? ' sel' : '') + '" data-gid="' + g.id + '">' + (n ? '<span class="tick">' + (n > 1 || g.models ? n : '✓') + '</span>' : '') + art(g) + '<div class="nm">' + esc(g.name) + '</div>' + (g.models ? '<div class="sp">' + g.models.length + ' ' + plural(g.models.length, 'модель', 'модели', 'моделей') + '</div>' : '') + '</div>';
 }
-function toggleOwned(gid) { if (S.owned[gid]) delete S.owned[gid]; else S.owned[gid] = 1; save(); haptic(); }
+function modelSheet(gid, arr, done) {
+  var g = GBY[gid];
+  var h = '<h2>' + esc(g.name) + '</h2><div class="muted">Выберите модели</div><input type="text" id="mq" placeholder="Поиск модели"><div class="mlist" id="ml">' +
+    g.models.map(function (m) { return '<div class="mrow' + (arr.indexOf(m.id) >= 0 ? ' sel' : '') + '" data-mid="' + m.id + '" data-n="' + esc(m.name.toLowerCase()) + '">' + art(m, '') + '<span class="mname">' + esc(m.name) + '</span><span class="mchk">✓</span></div>'; }).join('') +
+    '</div><button class="btn" id="mdone">Готово</button>';
+  sheet(h, function (sh) {
+    var rows = sh.querySelectorAll('.mrow');
+    document.getElementById('mq').oninput = function () { var q = this.value.trim().toLowerCase(); Array.prototype.forEach.call(rows, function (r) { r.style.display = r.getAttribute('data-n').indexOf(q) >= 0 ? '' : 'none'; }); };
+    Array.prototype.forEach.call(rows, function (r) { r.onclick = function () { var id = r.getAttribute('data-mid'), i = arr.indexOf(id); if (i >= 0) arr.splice(i, 1); else arr.push(id); r.classList.toggle('sel'); save(); }; });
+    document.getElementById('mdone').onclick = function () { closeModal(); done(); };
+  });
+}
+function chooseGift(gid, arr, done) {
+  var g = GBY[gid];
+  if (g.models) { modelSheet(gid, arr, done); return; }
+  var i = arr.indexOf(gid); if (i >= 0) arr.splice(i, 1); else arr.push(gid);
+  save(); done();
+}
+function tapItem(gid) { go('gift', { id: gid }); }
 function keepScroll(fn) { var sc = V.scrollTop; fn(); V.scrollTop = sc; }
 
 var V = document.getElementById('view');
@@ -208,12 +273,12 @@ function screenMuseum() {
   var list = S.themes.filter(function (t) {
     if (!q) return true;
     if (t.name.toLowerCase().indexOf(q) >= 0) return true;
-    return t.cols.some(function (cid) { var c = S.cols[cid]; return c.name.toLowerCase().indexOf(q) >= 0 || c.gifts.some(function (g) { return GBY[g].name.toLowerCase().indexOf(q) >= 0; }); });
+    return t.cols.some(function (cid) { var c = S.cols[cid]; return c.name.toLowerCase().indexOf(q) >= 0 || c.gifts.some(function (g) { return item(g).name.toLowerCase().indexOf(q) >= 0; }); });
   });
   var h = '<h1>Museum</h1><input type="text" id="q" placeholder="Поиск по темам и подаркам" value="' + esc(query) + '"><div class="grid2">';
   list.forEach(function (t) {
-    var st = themeStats(t);
-    h += '<div class="tile" data-theme="' + t.id + '"><svg width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="#CFC3B8" stroke-width="2.5"><path d="M24 4l6 14 14 6-14 6-6 14-6-14-14-6 14-6z"/></svg><div style="display:flex;flex-direction:column"><b>' + esc(t.name) + '</b><small>' + t.cols.length + ' ' + plural(t.cols.length, 'коллекция', 'коллекции', 'коллекций') + ' · ' + st.owned + ' из ' + st.total + '</small></div></div>';
+    var st = { total: themeCount(t) };
+    h += '<div class="tile" data-theme="' + t.id + '"><svg width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="#CFC3B8" stroke-width="2.5"><path d="M24 4l6 14 14 6-14 6-6 14-6-14-14-6 14-6z"/></svg><div style="display:flex;flex-direction:column"><b>' + esc(t.name) + '</b><small>' + t.cols.length + ' ' + plural(t.cols.length, 'коллекция', 'коллекции', 'коллекций') + ' · ' + st.total + ' шт.</small></div></div>';
   });
   if (isAdmin()) h += '<div class="tile add" id="newTheme" style="height:150px"><span>+</span>Новая тема</div>';
   h += '</div>';
@@ -231,7 +296,7 @@ function screenTheme(p) {
   var h = '<button class="back" id="bk">← Museum</button><div><div class="crumb">Museum / ' + esc(t.name) + '</div><h1>' + esc(t.name) + '</h1></div><div class="grid2">';
   t.cols.forEach(function (cid) {
     var c = S.cols[cid], st = stats(c.gifts);
-    h += '<div class="tile" data-col="' + cid + '"><b>' + esc(c.name) + '</b><div style="display:flex;flex-direction:column;gap:6px"><small>' + st.owned + ' из ' + st.total + '</small>' + bar(st.owned, st.total) + '</div></div>';
+    h += '<div class="tile" data-col="' + cid + '"><b>' + esc(c.name) + '</b><div style="display:flex;flex-direction:column;gap:6px"><small>' + itemsText(c.gifts) + '</small></div></div>';
   });
   if (isAdmin()) h += '<div class="tile add" id="newCol" style="height:150px"><span>+</span>Новая коллекция</div>';
   h += '</div>';
@@ -254,18 +319,18 @@ function screenCol(p) {
   var c = S.cols[p.id], t = S.themes.filter(function (x) { return x.id === p.theme; })[0];
   var st = stats(c.gifts), edit = isAdmin();
   var h = '<button class="back" id="bk">← ' + esc(t ? t.name : 'Назад') + '</button><div><div class="crumb">Museum / ' + esc(t ? t.name : '') + ' / ' + esc(c.name) + '</div><h1>' + esc(c.name) + '</h1></div>' +
-    '<div style="display:flex;flex-direction:column;gap:6px"><div class="muted">Собрано ' + st.owned + ' из ' + st.total + '</div>' + bar(st.owned, st.total) + '</div><div class="grid3">';
-  c.gifts.forEach(function (gid) { h += giftCard(GBY[gid], !!S.owned[gid]); });
+    '<div class="muted">' + itemsText(c.gifts) + '</div><div class="grid3">';
+  c.gifts.forEach(function (gid) { h += giftCard(item(gid)); });
   if (edit) h += '<div class="gift add" id="addGift" style="min-height:132px"><span>+</span>Добавить</div>';
   h += '</div>';
-  if (c.gifts.length) h += '<div class="muted">Нажмите на подарок, чтобы отметить, что он у вас есть.' + (edit ? ' Долгое нажатие открывает меню.' : '') + '</div>';
+  if (c.gifts.length) h += '<div class="muted">Нажмите на подарок или модель, чтобы открыть её страницу.' + (edit ? ' Долгое нажатие открывает меню.' : '') + '</div>';
   if (edit) h += '<button class="btn danger" id="delCol">Удалить коллекцию</button>';
   V.innerHTML = h;
   document.getElementById('bk').onclick = back;
-  bindGifts(V, function (gid) { toggleOwned(gid); render(); }, function (gid) {
-    sheet('<h2>' + esc(GBY[gid].name) + '</h2><button class="btn" id="o">Открыть подарок</button>' + (edit ? '<button class="btn danger" id="r">Убрать из коллекции</button>' : '') + '<button class="btn ghost" id="n">Отмена</button>', function () {
+  bindGifts(V, tapItem, function (gid) {
+    sheet('<h2>' + esc(item(gid).name) + '</h2><button class="btn" id="o">Открыть подарок</button>' + (edit ? '<button class="btn danger" id="r">Убрать из коллекции</button>' : '') + '<button class="btn ghost" id="n">Отмена</button>', function () {
       document.getElementById('n').onclick = closeModal;
-      document.getElementById('o').onclick = function () { closeModal(); go('gift', { id: gid }); };
+      document.getElementById('o').onclick = function () { closeModal(); go('gift', { id: gid.split(':')[0] }); };
       var r = document.getElementById('r');
       if (r) r.onclick = function () { c.gifts = c.gifts.filter(function (x) { return x !== gid; }); save(); closeModal(); render(); };
     });
@@ -282,14 +347,14 @@ function screenCol(p) {
 function picker(c) {
   var q = '';
   function draw() {
-    var list = GIFTS.filter(function (g) { return g.name.toLowerCase().indexOf(q.toLowerCase()) >= 0; });
+    var list = GIFTS.filter(function (g) { return matchGift(g, q); });
     var h = '<h2>Добавить подарки</h2><input type="text" id="pq" placeholder="Поиск" value="' + esc(q) + '"><div class="grid3">';
-    list.forEach(function (g) { h += pickCard(g, c.gifts.indexOf(g.id) >= 0); });
+    list.forEach(function (g) { h += pickCard(g, c.gifts); });
     h += '</div><button class="btn" id="done">Готово</button>';
     sheet(h, function (sh) {
       var inp = document.getElementById('pq');
       inp.oninput = function () { q = inp.value; draw(); var n = document.getElementById('pq'); n.focus(); n.setSelectionRange(q.length, q.length); };
-      bindGifts(sh, function (gid) { var i = c.gifts.indexOf(gid); if (i >= 0) c.gifts.splice(i, 1); else c.gifts.push(gid); save(); draw(); });
+      bindGifts(sh, function (gid) { chooseGift(gid, c.gifts, draw); });
       document.getElementById('done').onclick = function () { closeModal(); render(); };
     });
   }
@@ -299,7 +364,7 @@ function picker(c) {
 // ===== Вкладка Коллекции: коллекции пользователей, по лайкам =====
 function ucolTile(id) {
   var u = S.ucols[id], st = stats(u.gifts), liked = !!S.liked[id];
-  return '<div class="tile" data-u="' + id + '"><div><b>' + esc(u.name) + '</b><div class="muted" style="margin-top:2px">от ' + esc(u.author) + '</div>' + (u.theme ? '<div class="tag">' + esc(themeName(u.theme)) + '</div>' : '') + '</div><div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;align-items:center"><small>' + st.owned + ' из ' + st.total + '</small><button class="like' + (liked ? ' on' : '') + '" data-like="' + id + '" style="padding:4px 10px">♥ ' + lk(u, id) + '</button></div>' + bar(st.owned, st.total) + '</div></div>';
+  return '<div class="tile" data-u="' + id + '"><div><b>' + esc(u.name) + '</b><div class="muted" style="margin-top:2px">от ' + esc(u.author) + '</div>' + (u.theme ? '<div class="tag">' + esc(themeName(u.theme)) + '</div>' : '') + '</div><div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;align-items:center"><small>' + itemsText(u.gifts) + '</small><button class="like' + (liked ? ' on' : '') + '" data-like="' + id + '" style="padding:4px 10px">♥ ' + lk(u, id) + '</button></div></div></div>';
 }
 function bindUTiles() {
   Array.prototype.forEach.call(V.querySelectorAll('[data-u]'), function (el) { el.onclick = function () { go('ucol', { id: el.getAttribute('data-u') }); }; });
@@ -327,17 +392,17 @@ function screenColl() {
 function screenUcol(p) {
   var u = S.ucols[p.id], st = stats(u.gifts), liked = !!S.liked[p.id], mineC = u.authorId === MEID || isAdmin();
   var h = '<button class="back" id="bk">← Назад</button><div><div class="crumb">' + esc(u.theme ? themeName(u.theme) : 'Без темы') + '</div><h1>' + esc(u.name) + '</h1><div class="muted" style="margin-top:4px">от ' + esc(u.author) + '</div></div>' +
-    '<div style="display:flex;justify-content:space-between;align-items:center"><div class="muted">Собрано ' + st.owned + ' из ' + st.total + '</div><button class="like' + (liked ? ' on' : '') + '" id="lk">♥ ' + lk(u, p.id) + '</button></div>' + bar(st.owned, st.total) + '<div class="grid3">';
-  u.gifts.forEach(function (gid) { h += giftCard(GBY[gid], !!S.owned[gid]); });
-  h += '</div><div class="muted">Нажмите на подарок, чтобы отметить, что он у вас есть. Эту коллекцию нельзя изменить.</div>';
+    '<div style="display:flex;justify-content:space-between;align-items:center"><div class="muted">' + itemsText(u.gifts) + '</div><button class="like' + (liked ? ' on' : '') + '" id="lk">♥ ' + lk(u, p.id) + '</button></div><div class="grid3">';
+  u.gifts.forEach(function (gid) { h += giftCard(item(gid)); });
+  h += '</div><div class="muted">Нажмите на подарок или модель, чтобы открыть её страницу. Эту коллекцию нельзя изменить.</div>';
   if (mineC) h += '<button class="btn danger" id="del">Удалить коллекцию</button>';
   V.innerHTML = h;
   document.getElementById('bk').onclick = back;
   document.getElementById('lk').onclick = function () { if (S.liked[p.id]) delete S.liked[p.id]; else S.liked[p.id] = 1; save(); haptic(); render(); };
-  bindGifts(V, function (gid) { toggleOwned(gid); keepScroll(render); }, function (gid) {
-    sheet('<h2>' + esc(GBY[gid].name) + '</h2><button class="btn" id="o">Открыть подарок</button><button class="btn ghost" id="n">Отмена</button>', function () {
+  bindGifts(V, tapItem, function (gid) {
+    sheet('<h2>' + esc(item(gid).name) + '</h2><button class="btn" id="o">Открыть подарок</button><button class="btn ghost" id="n">Отмена</button>', function () {
       document.getElementById('n').onclick = closeModal;
-      document.getElementById('o').onclick = function () { closeModal(); go('gift', { id: gid }); };
+      document.getElementById('o').onclick = function () { closeModal(); go('gift', { id: gid.split(':')[0] }); };
     });
   });
   var d = document.getElementById('del');
@@ -375,7 +440,7 @@ function screenDraft(p) {
   var h = '<button class="back" id="bk">← Мои</button><h1>Черновик</h1><div class="muted">Пока это черновик, его можно менять. После публикации изменить коллекцию нельзя.</div>' +
     '<input type="text" id="dn" placeholder="Название коллекции" maxlength="40" value="' + esc(u.name) + '">' +
     '<div class="muted">Тема (необязательно)</div><div class="chips"><button class="chip' + (u.theme ? '' : ' on') + '" data-t="">Без темы</button>' + S.themes.map(function (t) { return '<button class="chip' + (u.theme === t.id ? ' on' : '') + '" data-t="' + t.id + '">' + esc(t.name) + '</button>'; }).join('') + '</div>' +
-    '<div class="muted">Подарки: выбрано ' + u.gifts.length + '</div><input type="text" id="dq" placeholder="Поиск подарка" value="' + esc(dq) + '"><div class="grid3">' + GIFTS.filter(function (g) { return g.name.toLowerCase().indexOf(dq.trim().toLowerCase()) >= 0; }).map(function (g) { return pickCard(g, u.gifts.indexOf(g.id) >= 0); }).join('') + '</div>' +
+    '<div class="muted">Подарки: выбрано ' + u.gifts.length + '</div><input type="text" id="dq" placeholder="Поиск подарка" value="' + esc(dq) + '"><div class="grid3">' + GIFTS.filter(function (g) { return matchGift(g, dq); }).map(function (g) { return pickCard(g, u.gifts); }).join('') + '</div>' +
     '<button class="btn" id="pub">Опубликовать</button><button class="btn danger" id="del">Удалить черновик</button>';
   V.innerHTML = h;
   document.getElementById('bk').onclick = back;
@@ -384,7 +449,7 @@ function screenDraft(p) {
   var inp = document.getElementById('dn');
   inp.oninput = function () { u.name = inp.value; save(); };
   Array.prototype.forEach.call(V.querySelectorAll('[data-t]'), function (b) { b.onclick = function () { u.theme = b.getAttribute('data-t'); save(); keepScroll(render); }; });
-  bindGifts(V, function (gid) { var i = u.gifts.indexOf(gid); if (i >= 0) u.gifts.splice(i, 1); else u.gifts.push(gid); save(); keepScroll(render); });
+  bindGifts(V, function (gid) { chooseGift(gid, u.gifts, function () { keepScroll(render); }); });
   document.getElementById('del').onclick = function () { confirmSheet('Удалить черновик?', '', 'Удалить', function () { delete S.ucols[p.id]; save(); back(); }); };
   document.getElementById('pub').onclick = function () {
     if (!u.name.trim()) { alertMsg('Введите название коллекции.'); return; }
@@ -394,18 +459,28 @@ function screenDraft(p) {
 }
 
 function screenGift(p) {
-  var g = GBY[p.id], on = !!S.owned[g.id];
+  var isModel = p.id.indexOf(':') >= 0;
+  var mo = isModel ? MBY[p.id] : null;
+  var g = GBY[isModel ? p.id.split(':')[0] : p.id];
+  if (isModel && !mo) { stack.pop(); return render(); }
   var inCols = [];
-  Object.keys(S.cols).forEach(function (cid) { if (S.cols[cid].gifts.indexOf(g.id) >= 0) inCols.push(S.cols[cid].name); });
-  Object.keys(S.ucols).forEach(function (id) { var u = S.ucols[id]; if (!u.draft && u.gifts.indexOf(g.id) >= 0) inCols.push(u.name); });
-  V.innerHTML = '<button class="back" id="bk">← Назад</button><div style="display:flex;justify-content:center;padding:12px 0"><div style="width:180px;height:180px;border-radius:24px;background:var(--card);display:flex;align-items:center;justify-content:center">' + art(g, '').replace('<svg ', '<svg width="120" height="120" ') + '</div></div>' +
-    '<div style="text-align:center"><h1>' + esc(g.name) + '</h1><div class="muted" style="margin-top:6px">Выпущено ' + fmt(g.supply) + ' шт.</div></div>' +
-    '<div class="muted" style="text-align:center">' + (inCols.length ? 'В коллекциях: ' + esc(inCols.join(', ')) : 'Не входит ни в одну коллекцию') + '</div>' +
-    '<button class="btn" id="own">' + (on ? '✓ У меня есть (снять отметку)' : 'Отметить: у меня есть') + '</button>' +
-    '<button class="btn ghost" id="buy">Где купить</button>';
+  Object.keys(S.cols).forEach(function (cid) { if (has(S.cols[cid].gifts, p.id)) inCols.push(S.cols[cid].name); });
+  Object.keys(S.ucols).forEach(function (id) { var u = S.ucols[id]; if (!u.draft && has(u.gifts, p.id)) inCols.push(u.name); });
+  var shown = mo || g, h = '<button class="back" id="bk">← Назад</button><div style="display:flex;justify-content:center;padding:4px 0"><div style="width:200px;height:200px;border-radius:28px;background:var(--card);display:flex;align-items:center;justify-content:center">' + art(shown, '').replace('<svg ', '<svg width="130" height="130" ') + '</div></div>' +
+    '<div style="text-align:center"><h1>' + esc(shown.name) + '</h1>' + (isModel ? '<div class="muted" style="margin-top:6px">Модель подарка <a href="#" id="pg" style="color:var(--accent);text-decoration:none;font-weight:700">' + esc(g.name) + '</a></div>' : '<div class="muted" style="margin-top:6px">Выпущено ' + fmt(g.supply) + ' шт.</div>') + '</div>';
+  if (!isModel) {
+    if (g.models) {
+      h += '<div class="muted" style="font-weight:700">Модели: ' + g.models.length + '</div><div class="mlist">' +
+        g.models.map(function (m) { return '<div class="mrow" data-mid="' + m.id + '">' + art(m, '') + '<span class="mname">' + esc(m.name) + '</span></div>'; }).join('') + '</div>';
+    } else {
+      h += '<div class="empty" style="text-align:center">Модели этого подарка скоро появятся.</div>';
+    }
+  }
+  if (inCols.length) h += '<div class="muted" style="text-align:center">В коллекциях: ' + esc(inCols.join(', ')) + '</div>';
+  V.innerHTML = h;
   document.getElementById('bk').onclick = back;
-  document.getElementById('own').onclick = function () { toggleOwned(g.id); render(); };
-  document.getElementById('buy').onclick = function () { alertMsg('Ссылки на маркетплейсы добавим на следующем этапе.'); };
+  var pg = document.getElementById('pg'); if (pg) pg.onclick = function (e) { e.preventDefault(); go('gift', { id: g.id }); };
+  Array.prototype.forEach.call(V.querySelectorAll('[data-mid]'), function (r) { r.onclick = function () { go('gift', { id: r.getAttribute('data-mid') }); }; });
 }
 
 function render() {
@@ -419,6 +494,11 @@ function render() {
   renderNav(); setBack();
 }
 render();
+try {
+  fetch('models.txt?t=' + Date.now()).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+    if (t) { parseModels(t); if (!modal.innerHTML) render(); }
+  }).catch(function () {});
+} catch (e) {}
 })();
 </script>
 </body>
