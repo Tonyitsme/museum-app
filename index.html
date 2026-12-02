@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Museum</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Unbounded:wght@600&display=swap">
+<style>
+  :root { --bg: #141110; --card: #1F1B19; --text: #F6EFE8; --muted: #B0A59D; --accent: #FF7A59; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--text); font-family: Manrope, sans-serif; display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
+  main { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 16px; }
+  h1 { margin: 0; font-family: Unbounded, sans-serif; font-size: 32px; }
+  p { margin: 0; line-height: 1.5; color: var(--muted); }
+  .card { padding: 16px; border-radius: 16px; background: var(--card); display: flex; flex-direction: column; gap: 8px; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 5px; background: var(--accent); margin-right: 8px; }
+  #who { color: var(--text); font-weight: 700; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Museum</h1>
+  <p>Каталог подарков Telegram по темам и витрина коллекций.</p>
+  <div class="card">
+    <div><span class="dot"></span><span id="who">Мини-приложение запущено</span></div>
+    <p id="env">Готовим каталог. Скоро здесь появятся темы, коллекции и ваши подарки.</p>
+  </div>
+</main>
+<script>
+  (function () {
+    var tg = window.Telegram && window.Telegram.WebApp;
+    if (!tg) return;
+    tg.ready();
+    tg.expand();
+    var user = tg.initDataUnsafe && tg.initDataUnsafe.user;
+    if (user && user.first_name) {
+      document.getElementById('who').textContent = 'Привет, ' + user.first_name + '!';
+    }
+  })();
+</script>
+</body>
+</html>
