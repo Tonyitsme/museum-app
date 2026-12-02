@@ -1,0 +1,68 @@
+Algorithm Cup 
+
+`Gold` — 17%
+`Silver` — 33%
+`Bronze` — 50%
+
+Artisan Brick Models
+ 
+🧱 `Gold Bar` — 0.5%
+🧱 `Gold Block` — 0.5%
+🧱 `USBrick` — 0.5%
+🧱 `Cash Roll` — 1%
+🧱 `Cherry Ruby` — 1%
+🧱 `Diamond` — 1%
+🧱 `Duck Bath` — 1%
+🧱 `El Dorado` — 1%
+🧱 `Fifth Element` — 1%
+🧱 `Gemstones` — 1%
+🧱 `Jewelry Box` — 1%
+🧱 `Oriental` — 1%
+🧱 `Pearl` — 1%
+🧱 `Treasure` — 1%
+🧱 `Bomb Planted` — 1.5%
+🧱 `Brick 3310` — 1.5%
+🧱 `Cheesecake` — 1.5%
+🧱 `Emerald` — 1.5%
+🧱 `Escher’s Cube` — 1.5%
+🧱 `Fashion Bag` — 1.5%
+🧱 `Fight Club` — 1.5%
+🧱 `Ghost Trap` — 1.5%
+🧱 `Grand Piano` — 1.5%
+🧱 `Grass Block` — 1.5%
+🧱 `Ice Mammoth` — 1.5%
+🧱 `Infinity Box` — 1.5%
+🧱 `Luggage` — 1.5%
+🧱 `Nuclear Waste` — 1.5%
+🧱 `Pyramid` — 1.5%
+🧱 `Red Caviar` — 1.5%
+🧱 `Safe Box` — 1.5%
+🧱 `Scorpion` — 1.5%
+🧱 `Silver` — 1.5%
+🧱 `Switch` — 1.5%
+🧱 `TON Ledger` — 1.5%
+🧱 `Art Nouveau` — 2%
+🧱 `Buzzy Bee` — 2%
+🧱 `Chessboard` — 2%
+🧱 `Foosball` — 2%
+🧱 `Game Console` — 2%
+🧱 `Keyboard` — 2%
+🧱 `Mimic Chest` — 2%
+🧱 `Molten Core` — 2%
+🧱 `Oranges` — 2%
+🧱 `Poker Chips` — 2%
+🧱 `Pro Gamer` — 2%
+🧱 `Retro Player` — 2%
+🧱 `Sardines` — 2%
+🧱 `Toxic Ooze` — 2%
+🧱 `VHS Tape` — 2%
+🧱 `Watermelon` — 2%
+🧱 `Big Cubus` — 2.5%
+🧱 `Chocolate` — 2.5%
+🧱 `Delicate Wash` — 2.5%
+🧱 `Firestarter` — 2.5%
+🧱 `Floppa Plush` — 2.5%
+🧱 `Harlequin` — 2.5%
+🧱 `Concrete` — 3%
+🧱 `Domino` — 3%
+🧱 `Sandstone` — 3%
