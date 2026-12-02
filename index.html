@@ -103,6 +103,13 @@ function parseModels(text) {
     if (g) { if (g.models) g.models.forEach(function (x) { delete MBY[x.id]; }); g.models = null; cur = g; }
     else if (/models?\s*$/i.test(t)) cur = null;
   });
+  GIFTS.forEach(function (g) {
+    if (!g.models) return;
+    g.models = g.models.map(function (m, i) { return { m: m, i: i }; }).sort(function (a, b) {
+      var pa = a.m.pct == null ? 1e9 : a.m.pct, pb = b.m.pct == null ? 1e9 : b.m.pct;
+      return pa - pb || a.i - b.i;
+    }).map(function (x) { return x.m; });
+  });
 }
 function item(id) {
   if (id.indexOf(':') < 0) return GBY[id] || { id: id, name: id, supply: 0, hue: 0, shape: 0 };
@@ -118,7 +125,7 @@ function matchGift(g, q) {
 
 // ---- Состояние (пока хранится на устройстве) ----
 // themes/cols: вкладка Museum (только владелец). ucols: коллекции пользователей (черновики и опубликованные).
-var KEY = 'museum-v6';
+var KEY = 'museum-v7';
 function seed() {
   return {
     themes: [
@@ -243,21 +250,9 @@ function pickCard(g, arr) {
   var n = cnt(arr, g.id);
   return '<div class="gift pick' + (n ? ' sel' : '') + '" data-gid="' + g.id + '">' + (n ? '<span class="tick">' + (n > 1 || g.models ? n : '✓') + '</span>' : '') + art(g) + '<div class="nm">' + esc(g.name) + '</div>' + (g.models ? '<div class="sp">' + g.models.length + ' ' + plural(g.models.length, 'модель', 'модели', 'моделей') + '</div>' : '') + '</div>';
 }
-function modelSheet(gid, arr, done) {
+function chooseGift(gid, arr, done, target) {
   var g = GBY[gid];
-  var h = '<h2>' + esc(g.name) + '</h2><div class="muted">Выберите модели</div><input type="text" id="mq" placeholder="Поиск модели"><div class="mlist" id="ml">' +
-    g.models.map(function (m) { return '<div class="mrow' + (arr.indexOf(m.id) >= 0 ? ' sel' : '') + '" data-mid="' + m.id + '" data-n="' + esc(m.name.toLowerCase()) + '">' + art(m, '') + '<span class="mname">' + esc(m.name) + '</span><span class="mchk">✓</span></div>'; }).join('') +
-    '</div><button class="btn" id="mdone">Готово</button>';
-  sheet(h, function (sh) {
-    var rows = sh.querySelectorAll('.mrow');
-    document.getElementById('mq').oninput = function () { var q = this.value.trim().toLowerCase(); Array.prototype.forEach.call(rows, function (r) { r.style.display = r.getAttribute('data-n').indexOf(q) >= 0 ? '' : 'none'; }); };
-    Array.prototype.forEach.call(rows, function (r) { r.onclick = function () { var id = r.getAttribute('data-mid'), i = arr.indexOf(id); if (i >= 0) arr.splice(i, 1); else arr.push(id); r.classList.toggle('sel'); save(); }; });
-    document.getElementById('mdone').onclick = function () { closeModal(); done(); };
-  });
-}
-function chooseGift(gid, arr, done) {
-  var g = GBY[gid];
-  if (g.models) { modelSheet(gid, arr, done); return; }
+  if (g.models) { closeModal(); go('pick', { id: gid, kind: target.kind, cid: target.cid }); return; }
   var i = arr.indexOf(gid); if (i >= 0) arr.splice(i, 1); else arr.push(gid);
   save(); done();
 }
@@ -335,7 +330,7 @@ function screenCol(p) {
       if (r) r.onclick = function () { c.gifts = c.gifts.filter(function (x) { return x !== gid; }); save(); closeModal(); render(); };
     });
   });
-  var ag = document.getElementById('addGift'); if (ag) ag.onclick = function () { picker(c); };
+  var ag = document.getElementById('addGift'); if (ag) ag.onclick = function () { picker(c, p.id); };
   var dc = document.getElementById('delCol');
   if (dc) dc.onclick = function () {
     confirmSheet('Удалить коллекцию «' + c.name + '»?', '', 'Удалить', function () {
@@ -344,7 +339,7 @@ function screenCol(p) {
   };
 }
 
-function picker(c) {
+function picker(c, cid) {
   var q = '';
   function draw() {
     var list = GIFTS.filter(function (g) { return matchGift(g, q); });
@@ -354,7 +349,7 @@ function picker(c) {
     sheet(h, function (sh) {
       var inp = document.getElementById('pq');
       inp.oninput = function () { q = inp.value; draw(); var n = document.getElementById('pq'); n.focus(); n.setSelectionRange(q.length, q.length); };
-      bindGifts(sh, function (gid) { chooseGift(gid, c.gifts, draw); });
+      bindGifts(sh, function (gid) { chooseGift(gid, c.gifts, draw, { kind: 'c', cid: cid }); });
       document.getElementById('done').onclick = function () { closeModal(); render(); };
     });
   }
@@ -449,7 +444,7 @@ function screenDraft(p) {
   var inp = document.getElementById('dn');
   inp.oninput = function () { u.name = inp.value; save(); };
   Array.prototype.forEach.call(V.querySelectorAll('[data-t]'), function (b) { b.onclick = function () { u.theme = b.getAttribute('data-t'); save(); keepScroll(render); }; });
-  bindGifts(V, function (gid) { chooseGift(gid, u.gifts, function () { keepScroll(render); }); });
+  bindGifts(V, function (gid) { chooseGift(gid, u.gifts, function () { keepScroll(render); }, { kind: 'u', cid: p.id }); });
   document.getElementById('del').onclick = function () { confirmSheet('Удалить черновик?', '', 'Удалить', function () { delete S.ucols[p.id]; save(); back(); }); };
   document.getElementById('pub').onclick = function () {
     if (!u.name.trim()) { alertMsg('Введите название коллекции.'); return; }
@@ -483,13 +478,30 @@ function screenGift(p) {
   Array.prototype.forEach.call(V.querySelectorAll('[data-mid]'), function (r) { r.onclick = function () { go('gift', { id: r.getAttribute('data-mid') }); }; });
 }
 
+function screenPick(p) {
+  var g = GBY[p.id], arr = p.kind === 'u' ? S.ucols[p.cid].gifts : S.cols[p.cid].gifts;
+  var h = '<button class="back" id="bk">← Назад</button><div style="display:flex;align-items:center;gap:14px"><div style="width:84px;height:84px;flex:none;border-radius:20px;background:var(--card);display:flex;align-items:center;justify-content:center">' + art(g, '').replace('<svg ', '<svg width="56" height="56" ') + '</div><div><h1>' + esc(g.name) + '</h1><div class="muted" style="margin-top:4px">Моделей: ' + g.models.length + '. Сначала самые редкие.</div></div></div>' +
+    '<div class="muted" id="cn"></div><input type="text" id="mq" placeholder="Поиск модели"><div class="mlist">' +
+    g.models.map(function (m) { return '<div class="mrow' + (arr.indexOf(m.id) >= 0 ? ' sel' : '') + '" data-mid="' + m.id + '" data-n="' + esc(m.name.toLowerCase()) + '">' + art(m, '') + '<span class="mname">' + esc(m.name) + '</span><span class="mchk">✓</span></div>'; }).join('') +
+    '</div><button class="btn" id="pdone">Готово</button>';
+  V.innerHTML = h;
+  function count() { document.getElementById('cn').textContent = 'Выбрано: ' + cnt(arr, g.id); }
+  count();
+  document.getElementById('bk').onclick = back;
+  document.getElementById('pdone').onclick = back;
+  var rows = V.querySelectorAll('.mrow');
+  document.getElementById('mq').oninput = function () { var q = this.value.trim().toLowerCase(); Array.prototype.forEach.call(rows, function (r) { r.style.display = r.getAttribute('data-n').indexOf(q) >= 0 ? '' : 'none'; }); };
+  Array.prototype.forEach.call(rows, function (r) { r.onclick = function () { var id = r.getAttribute('data-mid'), i = arr.indexOf(id); if (i >= 0) arr.splice(i, 1); else arr.push(id); r.classList.toggle('sel'); save(); haptic(); count(); }; });
+}
+
 function render() {
   var c = cur();
   if (c.s === 'theme' && !S.themes.some(function (x) { return x.id === c.id; })) return root('museum');
   if (c.s === 'col' && !S.cols[c.id]) { stack.pop(); return render(); }
   if ((c.s === 'ucol' || c.s === 'draft') && !S.ucols[c.id]) { stack.pop(); return render(); }
   if (c.s === 'draft' && !S.ucols[c.id].draft) { stack.pop(); return render(); }
-  var fn = { museum: screenMuseum, theme: screenTheme, col: screenCol, coll: screenColl, ucol: screenUcol, mine: screenMine, draft: screenDraft, gift: screenGift }[c.s];
+  if (c.s === 'pick' && (!GBY[c.id] || !GBY[c.id].models || (c.kind === 'u' ? !S.ucols[c.cid] : !S.cols[c.cid]))) { stack.pop(); return render(); }
+  var fn = { pick: screenPick, museum: screenMuseum, theme: screenTheme, col: screenCol, coll: screenColl, ucol: screenUcol, mine: screenMine, draft: screenDraft, gift: screenGift }[c.s];
   fn(c);
   renderNav(); setBack();
 }
