@@ -98,10 +98,11 @@ function parseModels(text) {
       var mo = { id: id, name: name, sub: cur.name, gid: cur.id, pct: m[2] ? parseFloat(m[2].replace(',', '.')) : null, hue: h % 360, shape: (h >> 3) % 6 };
       (cur.models = cur.models || []).push(mo); MBY[id] = mo; return;
     }
-    var head = t.replace(/\(.*?\)/g, '').replace(/models?\s*$/i, '').trim();
+    var clean = t.replace(/\(.*?\)/g, '').replace(/[^A-Za-z0-9]+$/, '').trim();
+    var head = clean.replace(/models?\s*$/i, '').trim();
     var g = GN[norm(head)];
     if (g) { if (g.models) g.models.forEach(function (x) { delete MBY[x.id]; }); g.models = null; cur = g; }
-    else if (/models?\s*$/i.test(t)) cur = null;
+    else if (/models?\s*$/i.test(clean)) cur = null;
   });
   GIFTS.forEach(function (g) {
     if (!g.models) return;

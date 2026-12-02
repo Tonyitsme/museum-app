@@ -66,3 +66,1921 @@ Artisan Brick Models
 🧱 `Concrete` — 3%
 🧱 `Domino` — 3%
 🧱 `Sandstone` — 3%
+
+Astral Shard Models
+
+🎁 `Dark Soul` — 0.8%
+🎁 `Elven Might` — 0.8%
+🎁 `Eve’s Apple` — 0.8%
+🎁 `Excalibrite` — 1.3%
+🎁 `Lovestone` — 1.3%
+🎁 `Aquarium` — 1.3%
+🎁 `Muffin` — 1.3%
+🎁 `Nectarite` — 1.3%
+🎁 `Crystal Punk` — 1.3%
+🎁 `Fractured` — 1.7%
+🎁 `Barbed` — 1.7%
+🎁 `Blender` — 1.7%
+🎁 `Ivy Vine` — 1.7%
+🎁 `Arctite` — 1.7%
+🎁 `Gold 999` — 2%
+🎁 `Silver Art` — 2%
+🎁 `Gramite` — 2%
+🎁 `Premium` — 2%
+🎁 `Jurassic` — 2%
+🎁 `Galactite` — 2%
+🎁 `Nouveau Gold` — 2%
+🎁 `Pure Silver` — 2%
+🎁 `Bogartite` — 2%
+🎁 `Warholite` — 2%
+🎁 `Uranium` — 2%
+🎁 `Moonstone` — 2.3%
+🎁 `RGB-ite` — 2.3%
+🎁 `Glowstone` — 2.3%
+🎁 `White Opal` — 2.3%
+🎁 `True Opal` — 2.3%
+🎁 `Black Diamond` — 2.3%
+🎁 `Labradorite` — 2.3%
+🎁 `Emerald` — 2.4%
+🎁 `Sapphire` — 2.4%
+🎁 `Ammolite` — 2.4%
+🎁 `Amethyst` — 2.4%
+🎁 `Ethereal` — 2.4%
+🎁 `Ocean Jasper` — 2.4%
+🎁 `Tourmaline` — 2.4%
+🎁 `Garnet` — 2.4%
+🎁 `Candy Flossite` — 2.4%
+🎁 `Bouquet` — 2.4%
+🎁 `Ruby Fuchsite` — 2.4%
+🎁 `Aquamarine` — 2.4%
+🎁 `Red Ruby` — 2.4%
+🎁 `Citrine` — 2.4%
+🎁 `Moonlit` — 2.4%
+🎁 `Sunstone` — 2.4%
+🎁 `Spinel` — 2.4%
+🎁 `Tanzanite` — 2.4%
+
+B-Day Candle Models
+
+🕯 `On Fire` — 0.2%
+🕯 `Shocker` — 0.2%
+🕯 `Final Boss` — 0.2%
+🕯 `Kaboom!` — 0.2%
+🕯 `Pixel Wish` — 0.2%
+🕯 `Cherrific` — 0.4%
+🕯 `Small Gifts` — 0.4%
+🕯 `Payday` — 0.4%
+🕯 `Winter Fun` — 0.4%
+🕯 `Melted Butter` — 0.4%
+🕯 `Crunchy` — 0.4%
+🕯 `Duck Attack` — 0.4%
+🕯 `Bubbly` — 0.4%
+🕯 `Eggcellent` — 0.4%
+🕯 `Happy Meows` — 0.5%
+🕯 `Purr Magic` — 0.5%
+🕯 `Mouse Brunch` — 0.5%
+🕯 `Valentine` — 0.6%
+🕯 `You Rock!` — 0.6%
+🕯 `Party Hard` — 0.6%
+🕯 `Stay Cool` — 0.6%
+🕯 `Neon Lights` — 0.6%
+🕯 `Neon Sign` — 0.6%
+🕯 `Crazy Frog` — 0.6%
+🕯 `Backyard` — 0.6%
+🕯 `Broadway` — 0.6%
+🕯 `Glitch` — 0.6%
+🕯 `Firecracker` — 0.6%
+🕯 `Red Ribbon` — 0.6%
+🕯 `Forecast` — 0.8%
+🕯 `Superstar` — 0.8%
+🕯 `Wait a Minute` — 0.8%
+🕯 `Anniversary` — 0.8%
+🕯 `Sparkler` — 0.8%
+🕯 `Festive Day` — 0.8%
+🕯 `Donut Cream` — 0.8%
+🕯 `Jelly Bubble` — 0.8%
+🕯 `Jelly Desert` — 0.8%
+🕯 `Silver Year` — 1%
+🕯 `Golden Age` — 1%
+🕯 `Black Ink` — 1%
+🕯 `Poltergeist` — 1%
+🕯 `Old Cartoon` — 1%
+🕯 `Rainbow` — 1%
+🕯 `Shine On` — 1%
+🕯 `Steel Strong` — 1%
+🕯 `Pop Tart` — 1%
+🕯 `Bronze Age` — 1%
+🕯 `Choco Wax` — 1%
+🕯 `Pop Art` — 1%
+🕯 `Blue Caramel` — 1.2%
+🕯 `Magic Powers` — 1.2%
+🕯 `Dream Big` — 1.2%
+🕯 `Starry Night` — 1.2%
+🕯 `Jage Crystal` — 1.2%
+🕯 `Juicy Ginger` — 1.2%
+🕯 `Rose Mint` — 1.2%
+🕯 `Princess` — 1.2%
+🕯 `Wicked` — 1.2%
+🕯 `Fresh Mint` — 1.2%
+🕯 `Citrus Candy` — 1.2%
+🕯 `Glittery Day` — 1.2%
+🕯 `Warm Wick` — 1.2%
+🕯 `Peachy` — 1.2%
+🕯 `Pastel Spark` — 1.2%
+🕯 `Icy Pink` — 1.2%
+🕯 `Multicolor` — 1.2%
+🕯 `Pear Cocktail` — 1.2%
+🕯 `Pinky Dream` — 1.2%
+🕯 `Lolipop` — 1.2%
+🕯 `Tender Flame` — 1.2%
+🕯 `Midnight` — 1.2%
+🕯 `Tropicana` — 1.2%
+🕯 `Happy Flame` — 1.2%
+🕯 `Orange Mood` — 1.2%
+🕯 `Twilight Beam` — 1.5%
+🕯 `Forever Young` — 1.5%
+🕯 `Confetti` — 1.5%
+🕯 `Icicle` — 1.5%
+🕯 `Candy Message` — 1.5%
+🕯 `Golden Hour` — 1.5%
+🕯 `Festive` — 1.5%
+🕯 `Be Awesome!` — 1.5%
+🕯 `Sweet Glaze` — 1.5%
+🕯 `Moon Wish` — 1.5%
+🕯 `Ice Crackle` — 1.5%
+🕯 `Cheers` — 1.5%
+🕯 `Wax Glow` — 1.5%
+🕯 `Tropic Dream` — 1.5%
+🕯 `Wee Hours` — 1.5%
+🕯 `Cotton Candy` — 1.5%
+🕯 `Eternal Glow` — 1.5%
+🕯 `Spring Meadow` — 1.5%
+🕯 `Stardust` — 1.5%
+🕯 `Shine Bright` — 1.5%
+🕯 `Sugar Party` — 1.5%
+🕯 `Bright Side` — 1.5%
+🕯 `Summer Walk` — 1.5%
+🕯 `Best Wishes` — 1.5%
+🕯 `Winter Noon` — 1.5%
+
+Berry Box Models
+
+🎁 `Bumberries` — 0.5%
+🎁 `Sweet Kiss` — 0.5%
+🎁 `Berrific` — 0.5%
+🎁 `Megabite` — 0.5%
+🎁 `Lady Bites` — 0.5%
+🎁 `Art Project` — 1%
+🎁 `Strobe` — 1%
+🎁 `Kawaii` — 1%
+🎁 `Noir` — 1%
+🎁 `Canis Major` — 1%
+🎁 `High Voltage` — 1%
+🎁 `Sketchy` — 1%
+🎁 `Lovely Bites` — 1%
+🎁 `Berryllium` — 1%
+🎁 `Lovestorm` — 1%
+🎁 `Infrared` — 1%
+🎁 `Zomberry` — 1%
+🎁 `Glitchberry` — 1%
+🎁 `Natural` — 1%
+🎁 `Spring` — 1%
+🎁 `Nature Box` — 1%
+🎁 `Wedded` — 1%
+🎁 `Harlequin` — 1%
+🎁 `Anniversary` — 1%
+🎁 `Mood Ring` — 1%
+🎁 `Tuxedo` — 1.5%
+🎁 `Clarity` — 1.5%
+🎁 `Rose Gold` — 1.5%
+🎁 `Comic Book` — 1.5%
+🎁 `Anatomy` — 1.5%
+🎁 `Sweet Game` — 1.5%
+🎁 `Cupid` — 1.5%
+🎁 `Glimglam` — 1.5%
+🎁 `Lovey Dovey` — 1.5%
+🎁 `Milky Cows` — 1.5%
+🎁 `Alpha` — 1.5%
+🎁 `Frosty Icing` — 1.5%
+🎁 `Ice Diamond` — 1.5%
+🎁 `Bowtied` — 1.5%
+🎁 `Martian` — 1.5%
+🎁 `Extra Berry` — 1.5%
+🎁 `Atmosphere` — 1.5%
+🎁 `Starberry` — 1.5%
+🎁 `Confetti` — 1.5%
+🎁 `Sine Wave` — 1.5%
+🎁 `Lemon Lime` — 1.5%
+🎁 `Rawberry` — 1.5%
+🎁 `Teeth Crush` — 1.5%
+🎁 `Unicorns` — 1.5%
+🎁 `Gryffindor` — 1.5%
+🎁 `Eiffel 95` — 2%
+🎁 `Rarity` — 2%
+🎁 `RGBerry` — 2%
+🎁 `Manga` — 2%
+🎁 `Refraction` — 2%
+🎁 `Valentine` — 2%
+🎁 `Purple Ribbon` — 2%
+🎁 `Pointilism` — 2%
+🎁 `Magenta` — 2%
+🎁 `Foraged` — 2%
+🎁 `Golden Dip` — 2%
+🎁 `Luxury` — 2%
+🎁 `Ribbons` — 2%
+🎁 `Iridescent` — 2%
+🎁 `Fresh` — 2%
+🎁 `Baubles` — 2%
+🎁 `White Cocoa` — 2%
+🎁 `Sweet Star` — 2%
+🎁 `Paparazzi` — 2%
+🎁 `Chillberry` — 2%
+
+Big Year Models (55)
+
+🎁 `Creator` — 0.5%
+🎁 `Game Boy` — 0.5%
+🎁 `Gold Mine` — 0.5%
+🎁 `Jelly Year` — 0.5%
+🎁 `The Nether` — 0.5%
+🎁 `Balloons` — 0.6%
+🎁 `Cheshire Cat` — 0.6%
+🎁 `King of Pop` — 0.6%
+🎁 `Sir Chaplin` — 0.6%
+🎁 `The Hobbit` — 0.6%
+🎁 `Frida Kahlo` — 1.2%
+🎁 `Original Cola` — 1.2%
+🎁 `Sherlock` — 1.2%
+🎁 `Sputnik-1` — 1.2%
+🎁 `Toon Family` — 1.2%
+🎁 `Zombie Film` — 1.2%
+🎁 `Telegram` — 1.2%
+🎁 `A New Hope` — 1.8%
+🎁 `AC/DC` — 1.8%
+🎁 `Big Brother` — 1.8%
+🎁 `Covid-19` — 1.8%
+🎁 `Da Vinci` — 1.8%
+🎁 `Einstein` — 1.8%
+🎁 `First Flight` — 1.8%
+🎁 `First Website` — 1.8%
+🎁 `Mauveine` — 1.8%
+🎁 `Qing Dynasty` — 1.8%
+🎁 `Salvador Dali` — 1.8%
+🎁 `Van Gogh` — 1.8%
+🎁 `War and Peace` — 1.8%
+🎁 `YouTubes` — 2.1%
+🎁 `Bikini Bottom` — 2.3%
+🎁 `Christmas Carol` — 2.3%
+🎁 `Columbus` — 2.3%
+🎁 `Fallout` — 2.3%
+🎁 `Frankenstein` — 2.3%
+🎁 `Industrial` — 2.3%
+🎁 `Night Bat` — 2.3%
+🎁 `Nostradamus` — 2.3%
+🎁 `Nuclein` — 2.3%
+🎁 `Pavel Durov` — 2.3%
+🎁 `Periodic Table` — 2.3%
+🎁 `Picasso` — 2.3%
+🎁 `Spider Sense` — 2.3%
+🎁 `Steve Jobs` — 2.3%
+🎁 `Wizard Boy` — 2.3%
+🎁 `2048` — 2.9%
+🎁 `Bitcoin` — 2.9%
+🎁 `Cyberpunk` — 2.9%
+🎁 `Emo Music` — 2.9%
+🎁 `Freddy` — 2.9%
+🎁 `Matrix` — 2.9%
+🎁 `Pokeball` — 2.9%
+🎁 `Retrowave` — 2.9%
+🎁 `Walking Dead` — 2.9%
+
+Bling Binky Models (50)
+
+🍼 `Monarch` — 0.5%
+🍼 `Red Lipstick` — 0.5%
+🍼 `Star Fighter` — 0.5%
+🍼 `Adult Toy` — 1%
+🍼 `Diamond` — 1%
+🍼 `Leopard` — 1%
+🍼 `Night Bat` — 1%
+🍼 `Peach Flower` — 1%
+🍼 `Silver Spoon` — 1%
+🍼 `Tribal Skull` — 1%
+🍼 `Water Lily` — 1%
+🍼 `Cupid Ruby` — 1.5%
+🍼 `Grizzly Bear` — 1.5%
+🍼 `Ice Queen` — 1.5%
+🍼 `Poison Apple` — 1.5%
+🍼 `Victorian` — 1.5%
+🍼 `Baby Lou` — 2%
+🍼 `Biscuit` — 2%
+🍼 `Black Metal` — 2%
+🍼 `Christmas` — 2%
+🍼 `Clown` — 2%
+🍼 `Cthulhu` — 2%
+🍼 `Cubic` — 2%
+🍼 `Danger Bot` — 2%
+🍼 `Event Horizon` — 2%
+🍼 `First Ax` — 2%
+🍼 `Light Bulb` — 2%
+🍼 `Metal Chain` — 2%
+🍼 `Soccer` — 2%
+🍼 `The Ankh` — 2%
+🍼 `Void Watcher` — 2%
+🍼 `Abyss Binky` — 2.5%
+🍼 `Brass Knuckles` — 2.5%
+🍼 `Crystal Sky` — 2.5%
+🍼 `Crystal Wings` — 2.5%
+🍼 `Rancho` — 2.5%
+🍼 `Red Bull` — 2.5%
+🍼 `Shiny Armor` — 2.5%
+🍼 `Toxic Slime` — 2.5%
+🍼 `Bloodsucker` — 3%
+🍼 `Bullet` — 3%
+🍼 `Gem Seeker` — 3%
+🍼 `Ice Pop` — 3%
+🍼 `Illuminati` — 3%
+🍼 `Irish Kiss` — 3%
+🍼 `Marmalade` — 3%
+🍼 `Regent` — 3%
+🍼 `Royal Heir` — 3%
+🍼 `Shellfish` — 3%
+🍼 `Violetta` — 3%
+
+Bonded Ring Models (50)
+
+🎁 `Ring of Roots` — 0.3%
+🎁 `Asteroid` — 0.4%
+🎁 `Goldsmith` — 0.4%
+🎁 `Hourglass` — 0.8%
+🎁 `Neo Matrix` — 0.8%
+🎁 `Spatial Grid` — 0.8%
+🎁 `Fireball` — 1.2%
+🎁 `Highway` — 1.2%
+🎁 `Metal Forever` — 1.2%
+🎁 `Moon Dust` — 1.2%
+🎁 `Stratosphere` — 1.2%
+🎁 `Thunder Bolt` — 1.2%
+🎁 `Anaconda` — 1.8%
+🎁 `Cat Bed` — 1.8%
+🎁 `Cheese` — 1.8%
+🎁 `Duckling` — 1.8%
+🎁 `Froge Ring` — 1.8%
+🎁 `Golden Star` — 1.8%
+🎁 `Hamster Wheel` — 1.8%
+🎁 `Hot Wheel` — 1.8%
+🎁 `Kraken’s Grip` — 1.8%
+🎁 `Mouse Wheel` — 1.8%
+🎁 `Neon Pulse` — 1.8%
+🎁 `Pixel Loot` — 1.8%
+🎁 `Rainbow` — 1.8%
+🎁 `Soap Bubbles` — 1.8%
+🎁 `Space Inside` — 1.8%
+🎁 `Astro Silver` — 2.1%
+🎁 `Atomic Core` — 2.1%
+🎁 `Dalmatian` — 2.1%
+🎁 `Duo Vision` — 2.1%
+🎁 `Eclipse` — 2.1%
+🎁 `Ironwood` — 2.1%
+🎁 `Magic Runes` — 2.1%
+🎁 `Neo Tribe` — 2.1%
+🎁 `Rainbow Halo` — 2.1%
+🎁 `Runewood` — 2.1%
+🎁 `Solid Magma` — 2.1%
+🎁 `Tiger Amulet` — 2.1%
+🎁 `Zebra` — 2.1%
+🎁 `Black Hole` — 3.5%
+🎁 `Bloody Mary` — 3.5%
+🎁 `Frostband` — 3.5%
+🎁 `Leopard` — 3.5%
+🎁 `Lime Factory` — 3.5%
+🎁 `Line Art` — 3.5%
+🎁 `Love Whisper` — 3.5%
+🎁 `Miami Art` — 3.5%
+🎁 `Spectrum` — 3.5%
+🎁 `Yin Yang` — 3.5%
+
+Bow Tie Models (50)
+
+🎀 `Batwing` — 0.5%
+🎀 `Cambridge` — 0.5%
+🎀 `Dark Lord` — 0.5%
+🎀 `Dracarys` — 0.5%
+🎀 `Farfalle` — 0.5%
+🎀 `Firefly` — 0.5%
+🎀 `Heritage` — 0.5%
+🎀 `Prism` — 0.5%
+🎀 `Singularity` — 0.5%
+🎀 `Tie Fighter` — 0.5%
+🎀 `Velvet Gold` — 0.5%
+🎀 `Baby Yoda` — 1%
+🎀 `Bus Guys` — 1%
+🎀 `Chebu` — 1%
+🎀 `Doge Gem` — 1%
+🎀 `Durov’s Dog` — 1%
+🎀 `The Badger` — 1.5%
+🎀 `The Lion` — 1.5%
+🎀 `The Raven` — 1.5%
+🎀 `The Serpent` — 1.5%
+🎀 `Tortuga` — 1.5%
+🎀 `Union Jack` — 1.5%
+🎀 `Vampire` — 1.5%
+🎀 `Creator` — 2%
+🎀 `Despicable` — 2%
+🎀 `Gamepad` — 2%
+🎀 `Sailor Moon` — 2%
+🎀 `Spider Sense` — 2%
+🎀 `Utyan` — 2%
+🎀 `Blue Morpho` — 2.5%
+🎀 `Elephant` — 2.5%
+🎀 `Mistletoe` — 2.5%
+🎀 `Modern Art` — 2.5%
+🎀 `Mondrian` — 2.5%
+🎀 `Squid Tie` — 2.5%
+🎀 `Billiards` — 3%
+🎀 `Bumblebee` — 3%
+🎀 `Canada` — 3%
+🎀 `Dribble` — 3%
+🎀 `Football` — 3%
+🎀 `Irish Knot` — 3%
+🎀 `Ladybug` — 3%
+🎀 `Strawberry` — 3%
+🎀 `Volleyball` — 3%
+🎀 `Cherries` — 3.5%
+🎀 `Eggplants` — 3.5%
+🎀 `Cupid’s Bow` — 4%
+🎀 `Red Rose` — 4%
+🎀 `Bordeaux` — 5%
+🎀 `Classic` — 5%
+
+Bunny Muffin Models
+
+🎁 `Lovely Ruby` — 0.3%
+🎁 `Froggy` — 0.3%
+🎁 `Diamond` — 0.3%
+🎁 `Gold` — 0.3%
+🎁 `Party Time` — 0.4%
+🎁 `Lu Crystal` — 0.4%
+🎁 `Hackathon` — 0.4%
+🎁 `Telegram` — 0.4%
+🎁 `Electric` — 0.4%
+🎁 `Choco Bear` — 0.4%
+🎁 `Honey Bee` — 0.4%
+🎁 `Gothic` — 0.4%
+🎁 `Snowman` — 0.4%
+🎁 `Mermaid` — 0.4%
+🎁 `Unicorn` — 0.4%
+🎁 `With Love` — 0.4%
+🎁 `Shiba Inu` — 0.4%
+🎁 `Meltdown` — 0.4%
+🎁 `Party Clown` — 0.4%
+🎁 `Mr. Souffle` — 0.4%
+🎁 `Neon Sign` — 0.4%
+🎁 `Day and Night` — 0.5%
+🎁 `Sweet Miracle` — 0.5%
+🎁 `Ice Cream` — 0.5%
+🎁 `Pink Bow` — 0.5%
+🎁 `Bronze` — 0.5%
+🎁 `Sugar Glade` — 0.5%
+🎁 `Meow Meow` — 0.5%
+🎁 `Airy Souffle` — 0.5%
+🎁 `Frosted` — 0.5%
+🎁 `Cookie Bun` — 0.5%
+🎁 `Little Sister` — 0.8%
+🎁 `Sour Apple` — 0.8%
+🎁 `Silver` — 0.8%
+🎁 `Lollipop` — 0.8%
+🎁 `Watermelon` — 0.8%
+🎁 `Grandma’s Pie` — 0.8%
+🎁 `Brave Tiger` — 0.8%
+🎁 `Tiffani` — 0.8%
+🎁 `Velvet Rose` — 0.8%
+🎁 `Citrus` — 0.8%
+🎁 `Young Chili` — 0.8%
+🎁 `Cutie` — 0.8%
+🎁 `Berry Tale` — 0.8%
+🎁 `Green Tea` — 0.8%
+🎁 `Slime` — 0.9%
+🎁 `Valentine` — 0.9%
+🎁 `Berry Punch` — 1%
+🎁 `Butterfly Tie` — 1%
+🎁 `Chamomile` — 1%
+🎁 `Sunshine` — 1.2%
+🎁 `Spiderman` — 1.2%
+🎁 `Old Batman` — 1.2%
+🎁 `Hulk` — 1.2%
+🎁 `Wolverine` — 1.2%
+🎁 `Droplet` — 1.4%
+🎁 `Cloud` — 1.4%
+🎁 `Key Lime` — 1.4%
+🎁 `Red Alert` — 1.4%
+🎁 `Softness` — 1.4%
+🎁 `Chocolate` — 1.4%
+🎁 `Clear Sky` — 1.4%
+🎁 `Iceberry` — 1.4%
+🎁 `Grapefruit` — 1.4%
+🎁 `Matcha` — 1.4%
+🎁 `Apple Fresh` — 1.4%
+🎁 `Winter Dessert` — 1.4%
+🎁 `Dreamer` — 1.4%
+🎁 `Blueberry` — 1.4%
+🎁 `Photonegative` — 1.4%
+🎁 `Orchid` — 1.4%
+🎁 `Lavender Kiss` — 1.4%
+🎁 `Cornflower` — 1.4%
+🎁 `Bubble Gum` — 1.4%
+🎁 `Macaron` — 1.4%
+🎁 `Eclair` — 1.4%
+🎁 `Berry Jam` — 1.4%
+🎁 `Vanilla` — 1.4%
+🎁 `Mandarin` — 1.4%
+🎁 `Refreshing` — 1.4%
+🎁 `Sweet Grape` — 1.4%
+🎁 `Juicy Melon` — 1.4%
+🎁 `Space Drive` — 1.4%
+🎁 `Citrus Boom` — 1.4%
+🎁 `Orange Bliss` — 1.4%
+🎁 `Silent Film` — 1.4%
+🎁 `Sea Cruise` — 1.4%
+🎁 `Gorgeous` — 1.4%
+🎁 `Cotton Candy` — 1.4%
+🎁 `Dark Cherry` — 1.4%
+🎁 `Jellyfish` — 1.4%
+🎁 `Dragon Fruit` — 1.4%
+🎁 `Lava Cake` — 1.4%
+🎁 `Chill-Out` — 1.4%
+🎁 `Sour Drop` — 1.4%
+🎁 `Girlfriend` — 1.5%
+🎁 `Opera Ghost` — 1.5%
+🎁 `Latte` — 2%
+🎁 `Cappuccino` — 2%
+🎁 `Classic` — 2%
+
+Candy Cane Models
+
+🎁 `Hex Pot` — 0.6%
+🎁 `Weasley` — 0.6%
+🎁 `Mythic Candy` — 0.6%
+🎁 `Masterpiece` — 0.6%
+🎁 `Designer` — 0.6%
+🎁 `Honeycomb` — 1%
+🎁 `Toxic Treat` — 1%
+🎁 `Grinch` — 1%
+🎁 `Oblina` — 1%
+🎁 `Discount` — 1%
+🎁 `Malfoy` — 1%
+🎁 `Short Circuit` — 1%
+🎁 `Goldium` — 1%
+🎁 `Demonius` — 2%
+🎁 `Lovegood` — 2%
+🎁 `Argento` — 2%
+🎁 `Hologlow` — 2%
+🎁 `Neon Wave` — 2%
+🎁 `Old School` — 2%
+🎁 `Cherry Charm` — 2%
+🎁 `Nightmare` — 2%
+🎁 `Angelius` — 2%
+🎁 `Lazy Nap` — 2%
+🎁 `Sticky Sweet` — 2%
+🎁 `Sweet Deal` — 2%
+🎁 `Silver Frost` — 2.6%
+🎁 `Golden Jelly` — 2.6%
+🎁 `Pink Mango` — 2.6%
+🎁 `Starry Cane` — 2.6%
+🎁 `Phantom` — 2.6%
+🎁 `Lime Twist` — 2.6%
+🎁 `Tropico` — 2.6%
+🎁 `Minty Mirth` — 2.6%
+🎁 `Final Offer` — 2.6%
+🎁 `Violet Berry` — 2.6%
+🎁 `Iceblink` — 2.6%
+🎁 `Peppy Pink` — 2.6%
+🎁 `Lovely Kiss` — 2.6%
+🎁 `Bronzy` — 2.6%
+🎁 `Polka Pop` — 2.6%
+🎁 `New Layer` — 2.6%
+🎁 `Sugar Crush` — 2.6%
+🎁 `Joker` — 2.6%
+🎁 `Negativus` — 2.6%
+🎁 `Colorfunk` — 2.6%
+🎁 `Phoenix` — 2.6%
+🎁 `Amber Glitter` — 2.6%
+🎁 `Blue Bliss` — 2.6%
+🎁 `Diggory` — 2.6%
+🎁 `Toxicane` — 2.6%
+
+Chill Flame Models (52)
+
+🎁 `Eye of Sauron` — 0.1%
+🎁 `Satis-fire` — 0.1%
+🎁 `Baba Yaga` — 0.2%
+🎁 `Dark Souls` — 0.2%
+🎁 `Skyrim` — 0.2%
+🎁 `Firebrand` — 0.5%
+🎁 `Flamethrower` — 0.5%
+🎁 `Ghost Rider` — 0.5%
+🎁 `Molotov` — 0.5%
+🎁 `Revolt` — 0.5%
+🎁 `Sochi` — 0.5%
+🎁 `Terraria` — 0.5%
+🎁 `The Match` — 0.5%
+🎁 `Camelot` — 1%
+🎁 `Desk Lamp` — 1%
+🎁 `Medieval` — 1%
+🎁 `Pixel Art` — 1%
+🎁 `Signal Flare` — 1%
+🎁 `Triumph` — 1%
+🎁 `Victory` — 1%
+🎁 `Dark Relic` — 1.5%
+🎁 `Elder Wand` — 1.5%
+🎁 `Sea Horse` — 1.5%
+🎁 `Bubble Prism` — 2%
+🎁 `Carousel` — 2%
+🎁 `Flashlight` — 2%
+🎁 `Ghost Light` — 2.7%
+🎁 `Balinese` — 3%
+🎁 `Bear Market` — 3%
+🎁 `Birthday Cake` — 3%
+🎁 `Bowl of Hygeia` — 3%
+🎁 `Bull Run` — 3%
+🎁 `Candelabra` — 3%
+🎁 `Druid Flame` — 3%
+🎁 `Dungeon` — 3%
+🎁 `Eternal Flame` — 3%
+🎁 `Ionic Column` — 3%
+🎁 `Iron Rose` — 3%
+🎁 `Lava Lamp` — 3%
+🎁 `Lego` — 3%
+🎁 `Los Angeles` — 3%
+🎁 `Oil Lamp` — 3%
+🎁 `Olympia` — 3%
+🎁 `Oracle` — 3%
+🎁 `Paper Lantern` — 3%
+🎁 `Prometheus` — 3%
+🎁 `Royal Goblet` — 3%
+🎁 `Spaceship` — 3%
+🎁 `Spark Plug` — 3%
+🎁 `Spring Grove` — 3%
+🎁 `Tiki Torch` — 3%
+🎁 `Tribal Totem` — 3%
+
+Clover Pin Models (50)
+
+🎁 `Emo Pin` — 0.5%
+🎁 `Kelly Green` — 0.5%
+🎁 `Moon Power` — 0.5%
+🎁 `Sakura` — 0.5%
+🎁 `Tama Gadget` — 0.5%
+🎁 `Butterfly` — 1.5%
+🎁 `Cheese` — 1.5%
+🎁 `Corrupted` — 1.5%
+🎁 `Merrow` — 1.5%
+🎁 `Pepperoni` — 1.5%
+🎁 `Balloon` — 2%
+🎁 `Berry Waffle` — 2%
+🎁 `Crystal Hearts` — 2%
+🎁 `Fabulous` — 2%
+🎁 `Fortune Cookie` — 2%
+🎁 `Fortune Meter` — 2%
+🎁 `Four Wishes` — 2%
+🎁 `Frutiger Aero` — 2%
+🎁 `Golden Ale` — 2%
+🎁 `Golden Ticket` — 2%
+🎁 `Good Boy` — 2%
+🎁 `Hot Brand` — 2%
+🎁 `Ice Cream` — 2%
+🎁 `Joystick` — 2%
+🎁 `Kaleidoscope` — 2%
+🎁 `Lava Lamp` — 2%
+🎁 `Lollipop` — 2%
+🎁 `Maple Leaf` — 2%
+🎁 `Needlework` — 2%
+🎁 `Orange Juice` — 2%
+🎁 `Pinwheel` — 2%
+🎁 `Purrfect Paw` — 2%
+🎁 `Rose Quartz` — 2%
+🎁 `Ruby Clover` — 2%
+🎁 `Sangria` — 2%
+🎁 `Soap Bubbles` — 2%
+🎁 `Stained Glass` — 2%
+🎁 `Star Princess` — 2%
+🎁 `Vinyl Record` — 2%
+🎁 `Watermelon` — 2%
+🎁 `Buy Low` — 3%
+🎁 `Celtic Knot` — 3%
+🎁 `Glass Rainbow` — 3%
+🎁 `Matrix` — 3%
+🎁 `Nebula` — 3%
+🎁 `Peacock` — 3%
+🎁 `Red Tartan` — 3%
+🎁 `Sell High` — 3%
+🎁 `Top Student` — 3%
+🎁 `Verdant Plaid` — 3%
+
+Ginger Cookie Models
+
+🎁 `Universe` — 0.1%
+🎁 `Sugar Star` — 0.2%
+🎁 `Telegram` — 0.2%
+🎁 `Frostbite` — 0.2%
+🎁 `Tied Up` — 0.2%
+🎁 `Brand New` — 0.2%
+🎁 `Pika Pika` — 0.2%
+🎁 `Golden Boy` — 0.2%
+🎁 `Hello Cookie` — 0.2%
+🎁 `Rose Gold` — 0.2%
+🎁 `Pun-Cake` — 0.2%
+🎁 `White Gold` — 0.2%
+🎁 `Platinum` — 0.2%
+🎁 `Cookie Claus` — 0.3%
+🎁 `Headless` — 0.3%
+🎁 `Shortbread` — 0.3%
+🎁 `Sprinkles` — 0.3%
+🎁 `Paprika` — 0.3%
+🎁 `Beach Party` — 0.3%
+🎁 `Dracula` — 0.3%
+🎁 `Lebkuchen` — 0.6%
+🎁 `Eve` — 0.6%
+🎁 `Galleta` — 0.6%
+🎁 `Bronze` — 0.6%
+🎁 `Black Beard` — 0.6%
+🎁 `Bone Appétit` — 0.6%
+🎁 `Cop Cake` — 0.6%
+🎁 `Adam` — 0.6%
+🎁 `Pepe Pryanik` — 0.6%
+🎁 `Jolly Roger` — 0.6%
+🎁 `Shanker` — 0.6%
+🎁 `Le Biscuit` — 0.6%
+🎁 `Silver` — 0.6%
+🎁 `Amaretto` — 0.6%
+🎁 `Santa Claus` — 0.7%
+🎁 `Candy Cane` — 0.7%
+🎁 `Berry Button` — 0.7%
+🎁 `Crunched` — 0.7%
+🎁 `Coffee Break` — 0.7%
+🎁 `Hazel Bezel` — 0.7%
+🎁 `Ginger Geek` — 0.7%
+🎁 `Melonius` — 0.7%
+🎁 `Reel Cookie` — 0.8%
+🎁 `Red Scarf` — 0.8%
+🎁 `Herb Garden` — 0.8%
+🎁 `Dandy Candy` — 0.9%
+🎁 `Lil Ginger` — 0.9%
+🎁 `Choco Swirl` — 0.9%
+🎁 `Bavarian` — 0.9%
+🎁 `Sweetheart` — 0.9%
+🎁 `Mint Fringe` — 0.9%
+🎁 `Cooking...` — 1.1%
+🎁 `Pink Molasses` — 1.2%
+🎁 `Bio Glow` — 1.2%
+🎁 `Toblerone` — 1.2%
+🎁 `Madagascar` — 1.2%
+🎁 `Choco Glazed` — 1.2%
+🎁 `Brownie` — 1.2%
+🎁 `Raspberry` — 1.2%
+🎁 `Royal Sundae` — 1.2%
+🎁 `Unicorn` — 1.2%
+🎁 `Cocoa Powder` — 1.2%
+🎁 `Red Velvet` — 1.2%
+🎁 `Dark Almond` — 1.2%
+🎁 `Eskimo` — 1.3%
+🎁 `Matrix` — 1.4%
+🎁 `Opposite` — 1.5%
+🎁 `Faint Blush` — 1.5%
+🎁 `Waffle` — 1.5%
+🎁 `Glowberry` — 1.5%
+🎁 `Frosty` — 1.5%
+🎁 `Marshmallow` — 1.5%
+🎁 `Template` — 1.5%
+🎁 `Johnny Ash` — 1.5%
+🎁 `Icing Sugar` — 1.6%
+🎁 `Banana Bread` — 1.6%
+🎁 `Gentleman` — 1.6%
+🎁 `Moon Dust` — 1.6%
+🎁 `Champagne` — 1.6%
+🎁 `Frozen Dough` — 1.6%
+🎁 `Cardamom` — 1.6%
+🎁 `Periwinkle` — 1.6%
+🎁 `Hulking` — 1.7%
+🎁 `Ginger Grape` — 1.7%
+🎁 `Marzipan` — 1.7%
+🎁 `Truffle` — 1.7%
+🎁 `Mr. Biscuit` — 1.7%
+🎁 `Ice Latte` — 1.7%
+🎁 `Toffee` — 1.7%
+🎁 `Candy Bar` — 1.7%
+🎁 `Vanilla` — 1.7%
+🎁 `Cinnamon` — 1.7%
+🎁 `Snowman` — 1.7%
+🎁 `Cheesecake` — 1.7%
+🎁 `Pistachio` — 1.7%
+🎁 `Rubber Duck` — 1.7%
+🎁 `Strawberry` — 1.7%
+🎁 `Bordeaux` — 1.7%
+🎁 `Sunspot` — 1.7%
+🎁 `Rose Water` — 1.7%
+
+Crystal Ball Models
+
+🔮 `The Seeker` — 0.5%
+🔮 `Wednesday` — 0.5%
+🔮 `Broken Heart` — 0.5%
+🔮 `Druid Circle` — 0.5%
+🔮 `Disco` — 0.5%
+🔮 `Femme Fatale` — 0.5%
+🔮 `Honey Cake` — 0.5%
+🔮 `The Lich King` — 0.5%
+🔮 `Sanguine` — 0.5%
+🔮 `Baller` — 1%
+🔮 `Original Sin` — 1%
+🔮 `World Cup` — 1%
+🔮 `Incubus` — 1%
+🔮 `Billiard` — 1%
+🔮 `Bozo Clown` — 1%
+🔮 `Daisy` — 1%
+🔮 `Nebula` — 1%
+🔮 `Skullberry` — 1%
+🔮 `Oculus` — 1%
+🔮 `Samhain` — 1%
+🔮 `Poor Kitty` — 1.5%
+🔮 `Tim Burton` — 1.5%
+🔮 `Pink Panther` — 1.5%
+🔮 `Electric Shock` — 2%
+🔮 `Rainbow` — 2%
+🔮 `Opacity` — 2%
+🔮 `Fortune` — 2%
+🔮 `Spice Storm` — 2%
+🔮 `Vitamin C` — 2%
+🔮 `Cartoon` — 2%
+🔮 `Amanita` — 2%
+🔮 `Inkwell` — 2%
+🔮 `Teddy Bear` — 2%
+🔮 `Hot Head` — 2%
+🔮 `Crash Test` — 2%
+🔮 `Pink Chess` — 2%
+🔮 `Warhol` — 2%
+🔮 `Frankenstein` — 2%
+🔮 `Past Tell` — 2%
+🔮 `Death Wish` — 3%
+🔮 `Futuristic` — 3%
+🔮 `Silver` — 3%
+🔮 `Fuschia` — 3%
+🔮 `Ghosted` — 3%
+🔮 `Deathquik` — 3%
+🔮 `Brain Freeze` — 3%
+🔮 `Fatal Error` — 3%
+🔮 `Refreshing` — 3%
+🔮 `Seeing Red` — 3%
+🔮 `Prophet` — 3%
+🔮 `Warlock` — 3%
+🔮 `Peridot` — 3%
+🔮 `Martian` — 3%
+🔮 `Red Skull` — 3%
+🔮 `Lady Death` — 3%
+
+Cupid Charm Models (50)
+
+❤️ `Antique` — 0.5%
+❤️ `Cogwheel` — 0.5%
+❤️ `Dryad Heart` — 0.5%
+❤️ `Ice Glass` — 0.5%
+❤️ `Moon Prism` — 0.5%
+❤️ `Faerie` — 1%
+❤️ `Golden Lace` — 1%
+❤️ `Gothic Core` — 1%
+❤️ `Pepe Love` — 1%
+❤️ `Sorceress` — 1%
+❤️ `Blossom` — 1.5%
+❤️ `Cursed Room` — 1.5%
+❤️ `Jewels` — 1.5%
+❤️ `Lockpicking` — 1.5%
+❤️ `Mistress` — 1.5%
+❤️ `Puzzle` — 1.5%
+❤️ `Titanic` — 1.5%
+❤️ `Broken Heart` — 2%
+❤️ `Burning Love` — 2%
+❤️ `Comics` — 2%
+❤️ `Cupid Pay` — 2%
+❤️ `Filigree` — 2%
+❤️ `Moulin Rouge` — 2%
+❤️ `Purple Glow` — 2%
+❤️ `Ribbons` — 2%
+❤️ `Surgery` — 2%
+❤️ `Vault` — 2%
+❤️ `Web Locket` — 2%
+❤️ `Azure Gem` — 2.5%
+❤️ `Cheetah` — 2.5%
+❤️ `Crystal Clear` — 2.5%
+❤️ `Emerald` — 2.5%
+❤️ `Gift Wrap` — 2.5%
+❤️ `Lindon` — 2.5%
+❤️ `Lorien` — 2.5%
+❤️ `Padlock` — 2.5%
+❤️ `Ruby Red` — 2.5%
+❤️ `Ruby Whisper` — 2.5%
+❤️ `Snow Queen` — 2.5%
+❤️ `Starlight` — 2.5%
+❤️ `Blood Gem` — 3%
+❤️ `Bubbles` — 3%
+❤️ `Gemstones` — 3%
+❤️ `Glamour` — 3%
+❤️ `Golden Grasp` — 3%
+❤️ `Obsidian` — 3%
+❤️ `Pink Glass` — 3%
+❤️ `Pink Zebra` — 3%
+❤️ `Soft Touch` — 3%
+❤️ `White Claws` — 3%
+
+Desk Calendar Models
+
+🎁 `Monochrome` — 0.9% (real: 1%)
+🎁 `Strong Circle` — 1.3% (real: 1.4%)
+🎁 `Sticky Note` — 1.3% (real: 1.4%)
+🎁 `Going Green` — 1.3% (real: 1.4%)
+🎁 `Purple Mint` — 1.3% (real: 1.4%)
+🎁 `Very Visible` — 1.3% (real: 1.4%)
+🎁 `Choco Top` — 1.3% (real: 1.4%)
+🎁 `Lemon` — 1.3% (real: 1.4%)
+🎁 `Golden Touch` — 1.3% (real: 1.4%)
+🎁 `Magic Flow` — 1.3% (real: 1.4%)
+🎁 `Purple Front` — 1.3% (real: 1.4%)
+🎁 `Dark Binding` — 1.3% (real: 1.5%)
+🎁 `Lavendays` — 1.4% (real: 1.5%)
+🎁 `Orange Mood` — 1.3% (real: 1.5%)
+🎁 `Tropical` — 1.3% (real: 1.5%)
+🎁 `Highlighter` — 1.3% (real: 1.5%)
+🎁 `Beet Diary` — 1.3% (real: 1.5%)
+🎁 `Red Pen` — 1.3% (real: 1.5%)
+🎁 `Eco Friendly` — 1.3% (real: 1.5%)
+🎁 `Blue Sky` — 1.3% (real: 1.5%)
+🎁 `Blossoms` — 1.4% (real: 1.5%)
+🎁 `Leather Top` — 1.3% (real: 1.5%)
+🎁 `Gold Pink` — 1.4% (real: 1.5%)
+🎁 `Fire Path` — 1.4% (real: 1.5%)
+🎁 `Bright Coral` — 1.3% (real: 1.5%)
+🎁 `Harvest` — 1.4% (real: 1.5%)
+🎁 `Black Flip` — 1.4% (real: 1.5%)
+🎁 `Green Day` — 1.3% (real: 1.5%)
+🎁 `Lovely` — 1.4% (real: 1.5%)
+🎁 `Plum Peach` — 1.4% (real: 1.5%)
+🎁 `Barbie Day` — 1.3% (real: 1.5%)
+🎁 `Party Time` — 1.3% (real: 1.5%)
+🎁 `Black Suede` — 1.4% (real: 1.5%)
+🎁 `Basic Blue` — 1.3% (real: 1.5%)
+🎁 `Yellow Page` — 1.3% (real: 1.5%)
+🎁 `Lilac Black` — 1.3% (real: 1.5%)
+🎁 `Pink Day` — 1.4% (real: 1.5%)
+🎁 `Surfer` — 1.3% (real: 1.5%)
+🎁 `Deep Ocean` — 1.3% (real: 1.5%)
+🎁 `Minting Date` — 1.3% (real: 1.5%)
+🎁 `Sunshine` — 1.3% (real: 1.5%)
+🎁 `Gold Leaf` — 1.3% (real: 1.5%)
+🎁 `Beachy` — 1.3% (real: 1.5%)
+🎁 `Miami Beach` — 1.4% (real: 1.5%)
+🎁 `The Nineties` — 1.3% (real: 1.5%)
+🎁 `Day of Mars` — legendary
+🎁 `Óðinsdagr` — legendary
+🎁 `Loki's Day` — legendary
+🎁 `Celestial Map` — legendary
+🎁 `May the Fourth` — legendary
+🎁 `Selena` — epic
+🎁 `Aphrodite` — epic
+🎁 `TON Core` — epic
+🎁 `Frjádagr` — epic
+🎁 `Þórsdagr` — epic
+🎁 `Týsdagr` — epic
+🎁 `Kronos` — epic
+🎁 `Sol Invictus` — epic
+🎁 `Shinto Shrine` — epic
+🎁 `Royal Flush` — epic
+🎁 `Payday` — epic
+🎁 `Lucky Day` — epic
+🎁 `Mánadagr` — epic
+🎁 `Treasure Map` — epic
+🎁 `Glam Day` — epic
+🎁 `Frog Day` — rare
+🎁 `First Date` — rare
+🎁 `Space Era` — rare
+🎁 `Weekly Set` — rare
+🎁 `Grimoire` — rare
+🎁 `Cat Seasons` — rare
+🎁 `Artwork` — rare
+🎁 `Ghost Party` — rare
+🎁 `Zeus` — rare
+🎁 `Samhain` — rare
+🎁 `Outlaw` — rare
+🎁 `Hermes` — rare
+🎁 `Count Dracula` — rare
+🎁 `Wedding` — uncommon
+🎁 `Sekhmet` — uncommon
+🎁 `Cyberpunk` — uncommon
+🎁 `Anniversary` — uncommon
+🎁 `Crunch Time` — uncommon
+🎁 `Mesozoic` — uncommon
+🎁 `Orchestra` — uncommon
+🎁 `Daily Bread` — uncommon
+🎁 `Helios` — uncommon
+🎁 `God of Wine` — uncommon
+🎁 `Steampunk` — uncommon
+🎁 `Launch Date` — uncommon
+🎁 `Shuffle` — uncommon
+🎁 `Time Spin` — uncommon
+🎁 `Holy Month` — uncommon
+🎁 `Anno Domini` — uncommon
+🎁 `New Year` — uncommon
+🎁 `Vacation` — uncommon
+🎁 `Shopping List` — uncommon
+🎁 `April Fools` — uncommon
+🎁 `Women's Day` — uncommon
+🎁 `Vintage` — uncommon
+🎁 `Yoga Time` — uncommon
+🎁 `Toy Calendar` — uncommon
+
+Diamond Ring Models
+
+🎁 `Graffiti` — 0.5%
+🎁 `Ocean Gem` — 0.5%
+🎁 `Firestorm` — 0.5%
+🎁 `Royal Purple` — 0.5%
+🎁 `Bubble Burst` — 0.5%
+🎁 `Line Art` — 0.5%
+🎁 `Midnight` — 0.5%
+🎁 `Freehand` — 0.5%
+🎁 `Pink Diamond` — 0.5%
+🎁 `Silver Star` — 0.5%
+🎁 `Doodle` — 0.5%
+🎁 `Valentine` — 0.5%
+🎁 `Cold Desire` — 0.5%
+🎁 `Nocturne` — 0.5%
+🎁 `Sketch` — 0.5%
+🎁 `Blood Orange` — 0.5%
+🎁 `Bloodstone` — 0.5%
+🎁 `Iron Feather` — 0.5%
+🎁 `Marigold` — 0.5%
+🎁 `Snake Eye` — 0.5%
+🎁 `Black Hole` — 0.5%
+🎁 `Color Blocks` — 0.5%
+🎁 `Color Spray` — 0.5%
+🎁 `Ocean Agate` — 0.5%
+🎁 `Obsidian` — 0.5%
+🎁 `Fireball` — 0.5%
+🎁 `Manhattan` — 0.5%
+🎁 `Whirlpool` — 0.5%
+🎁 `Pure Love` — 0.5%
+🎁 `Sapphire` — 0.5%
+🎁 `Rainbow` — 0.5%
+🎁 `Diamond` — 0.5%
+🎁 `Tesla` — 0.5%
+🎁 `Goldfinger` — 0.5%
+🎁 `Silver Smoke` — 0.5%
+🎁 `Black Thorn` — 0.5%
+🎁 `Cold Fusion` — 0.5%
+🎁 `Cobalt Rose` — 0.5%
+🎁 `Inferno` — 0.5%
+🎁 `Vice City` — 0.5%
+🎁 `Blood Band` — 0.5%
+🎁 `Orion` — 0.5%
+🎁 `Velvet Rose` — 0.5%
+🎁 `Couture` — 0.5%
+🎁 `Pink Lover` — 0.5%
+🎁 `Frostband` — 0.5%
+🎁 `Red Velvet` — 0.5%
+🎁 `El Dorado` — 1%
+🎁 `Steampunk` — 1%
+🎁 `Silver Lake` — 1%
+🎁 `Sunset` — 1%
+🎁 `Twilight` — 1%
+🎁 `Eclipse` — 1%
+🎁 `Aurora` — 1.5%
+🎁 `Acid Green` — 1.5%
+🎁 `Water Lily` — 1.5%
+🎁 `Dark Orchid` — 1.5%
+🎁 `Champagne` — 1.5%
+🎁 `Red Wedding` — 1.5%
+🎁 `Canary` — 1.5%
+🎁 `Black Velvet` — 1.5%
+🎁 `Miami Beach` — 1.5%
+🎁 `Color Chaos` — 1.5%
+🎁 `Red Light` — 1.5%
+🎁 `Citrus Shift` — 1.5%
+🎁 `Forest Lake` — 1.5%
+🎁 `Quick Silver` — 1.5%
+🎁 `Hot Pink` — 1.5%
+🎁 `Emerald` — 1.5%
+🎁 `Topaz` — 1.5%
+🎁 `Sunrise` — 1.5%
+🎁 `Barbie Gem` — 1.5%
+🎁 `Arabian Night` — 1.5%
+🎁 `Vintage Glam` — 1.5%
+🎁 `Honeydew` — 1.5%
+🎁 `Rose Quartz` — 1.5%
+🎁 `Azurite` — 1.5%
+🎁 `Space Steel` — 1.5%
+🎁 `Bondi Blue` — 1.5%
+🎁 `Mikado Yellow` — 1.5%
+🎁 `Mint Candy` — 1.5%
+🎁 `Dragon Eyes` — 1.5%
+🎁 `Bronze Heart` — 1.5%
+🎁 `Scrapyard` — 1.5%
+🎁 `Prismatic` — 1.5%
+🎁 `Peridot` — 1.5%
+🎁 `Black Amber` — 1.5%
+🎁 `Ultramarine` — 1.5%
+🎁 `Blue Pearl` — 1.5%
+🎁 `Flamingo` — 1.5%
+🎁 `Nightshade` — 1.5%
+🎁 `Amethyst` — 1.5%
+🎁 `Dorodango` — 1.5%
+🎁 `Elven Tears` — 1.5%
+🎁 `Copper Rose` — 1.5%
+🎁 `Clam Shell` — 1.5%
+🎁 `Princess Cut` — 1.5%
+🎁 `Glamour` — 1.5%
+🎁 `Neon Chrome` — 1.5%
+🎁 `Sovereign` — 1.5%
+
+Durov's Glasses Models (50)
+
+🕶 `Thug Life` — 0.5%
+🕶 `Wipers` — 1%
+🕶 `Kamina` — 1%
+🕶 `Face Shield` — 1%
+🕶 `Pepe Dream` — 1%
+🕶 `Splinter Cell` — 1%
+🕶 `Curious` — 1%
+🕶 `Neo` — 1%
+🕶 `Raphael` — 1%
+🕶 `Spy Flex` — 1.5%
+🕶 `The Seeker` — 1.5%
+🕶 `Project Mayhem` — 1.5%
+🕶 `Inuit` — 1.5%
+🕶 `Vegas Trip` — 1.5%
+🕶 `Candy Baron` — 1.5%
+🕶 `Speedster` — 1.5%
+🕶 `TON Vision` — 1.5%
+🕶 `Six Seven` — 1.5%
+🕶 `New Dimension` — 1.5%
+🕶 `Steampunk` — 2%
+🕶 `Mecha Pilot` — 2%
+🕶 `Leopard Glam` — 2%
+🕶 `Chrome Punk` — 2%
+🕶 `Ruby Dynasty` — 2%
+🕶 `Glam Hero` — 2%
+🕶 `Miami Sunset` — 2%
+🕶 `Dogfight` — 2%
+🕶 `Virtual Reality` — 2%
+🕶 `Angel Eyes` — 2%
+🕶 `Beer Goggles` — 2%
+🕶 `Pinhole` — 2%
+🕶 `Synthwave` — 2%
+🕶 `Disguise` — 2%
+🕶 `Underwater` — 2.5%
+🕶 `Kaleidoscope` — 2.5%
+🕶 `Finish Line` — 2.5%
+🕶 `Cyberpunk` — 2.5%
+🕶 `Scuba` — 2.5%
+🕶 `Googly Eyes` — 3%
+🕶 `Cyclops` — 3%
+🕶 `Blast Visor` — 3%
+🕶 `Crystal Sight` — 3%
+🕶 `Aliens` — 3%
+🕶 `Lovestruck` — 3%
+🕶 `Paintball` — 3%
+🕶 `Retro Disco` — 3%
+🕶 `Vampire Gaze` — 3%
+🕶 `Butterfly` — 3%
+🕶 `Cat Core` — 3%
+🕶 `Stardust` — 3%
+
+Easter Egg Models
+
+🎁 `Baby Chick` — 0.5%
+🎁 `Baby Turtle` — 0.5%
+🎁 `Choco Bunny` — 0.5%
+🎁 `Cryptid` — 0.5%
+🎁 `Early Bird` — 0.5%
+🎁 `Easter Bunny` — 0.5%
+🎁 `Jurassic` — 0.5%
+🎁 `Little Dino` — 0.5%
+🎁 `Little Doge` — 0.5%
+🎁 `Red Whelp` — 0.5%
+🎁 `Sea Turtle` — 0.5%
+🎁 `Unicorn` — 0.5%
+🎁 `Cactus` — 1%
+🎁 `Chocolate` — 1%
+🎁 `Deep Freeze` — 1%
+🎁 `Dogel Mogel` — 1%
+🎁 `Egghead` — 1%
+🎁 `Faberge` — 1%
+🎁 `Koshchei` — 1%
+🎁 `Meowling` — 1%
+🎁 `Pastel Candy` — 1%
+🎁 `Pearl` — 1%
+🎁 `Starry Gift` — 1%
+🎁 `Dragon` — 1.5%
+🎁 `Eggmoji` — 1.5%
+🎁 `Foliage` — 1.5%
+🎁 `Ice Cream` — 1.5%
+🎁 `Pure Gold` — 1.5%
+🎁 `Stained Glass` — 1.5%
+🎁 `Treasure Map` — 1.5%
+🎁 `Boiled Pepe` — 2%
+🎁 `Chicken` — 2%
+🎁 `Creeper` — 2%
+🎁 `Eggburger` — 2%
+🎁 `Eggsecutive` — 2%
+🎁 `Fine Silver` — 2%
+🎁 `Fish Pod` — 2%
+🎁 `Free Flight` — 2%
+🎁 `Jupiter` — 2%
+🎁 `Ladybird` — 2%
+🎁 `Magic Key` — 2%
+🎁 `Omeletron` — 2%
+🎁 `OS Shell` — 2%
+🎁 `Scrambull` — 2%
+🎁 `Stamper` — 2%
+🎁 `3D Render` — 2.5%
+🎁 `Ball of Steel` — 2.5%
+🎁 `Brick Wall` — 2.5%
+🎁 `Bronze` — 2.5%
+🎁 `Crown Prince` — 2.5%
+🎁 `Flower Bed` — 2.5%
+🎁 `Flowers` — 2.5%
+🎁 `Frosted` — 2.5%
+🎁 `Gzhel` — 2.5%
+🎁 `Khokhloma` — 2.5%
+🎁 `Matryoshka` — 2.5%
+🎁 `Meadow` — 2.5%
+🎁 `Moon Watch` — 2.5%
+🎁 `Mr. Benedict` — 2.5%
+🎁 `Porcelain` — 2.5%
+🎁 `Protein Lamp` — 2.5%
+🎁 `Purple Bird` — 2.5%
+
+Electric Skull Models
+
+💀 `Nightmare` — 0.3%
+💀 `Terminator` — 0.3%
+💀 `Bad Fortune` — 0.3%
+💀 `Calavera` — 0.3%
+💀 `Clockwork` — 0.5%
+💀 `Creeper Berry` — 0.5%
+💀 `Sleepy Hollow` — 0.5%
+💀 `Party Soul` — 0.5%
+💀 `Cobweb` — 0.5%
+💀 `Smiley` — 0.5%
+💀 `Fiesta` — 0.5%
+💀 `Divinity` — 0.5%
+💀 `Starman` — 0.5%
+💀 `Half Alive` — 0.8%
+💀 `Starborn` — 1%
+💀 `Ink Skull` — 1%
+💀 `Wild Desire` — 1%
+💀 `Gentleman` — 1%
+💀 `Void Totem` — 1%
+💀 `Dead Apple` — 1%
+💀 `Twisted Heart` — 1%
+💀 `Hellfire` — 1%
+💀 `Polka Dead` — 1.5%
+💀 `Dead Kitty` — 1.5%
+💀 `Cactus` — 1.5%
+💀 `Cute Monster` — 1.5%
+💀 `Happy End` — 1.5%
+💀 `Phantom` — 2%
+💀 `Nightfall` — 2%
+💀 `Sunset Veil` — 2%
+💀 `Bubblegum` — 2%
+💀 `Corpse Mint` — 3%
+💀 `Deadly Sweet` — 3%
+💀 `Chromatic` — 3%
+💀 `Red Death` — 3%
+💀 `Frost Wraith` — 3%
+💀 `Radiant` — 3%
+💀 `Neon Green` — 4%
+💀 `Indigo Husk` — 4%
+💀 `Metal Shade` — 4%
+💀 `Solar Stone` — 4%
+💀 `Diablo` — 4%
+💀 `Herbal Glow` — 4%
+💀 `Brass Fossil` — 4%
+💀 `Tangerine` — 4%
+💀 `Ruby Eyes` — 4%
+💀 `Deadman` — 4%
+💀 `Rose Quartz` — 4%
+💀 `Bone White` — 4%
+💀 `Zombie` — 4%
+
+Eternal Candle Models
+
+🕯 `Cherry Burn` — 0.5%
+🕯 `Hot Cocoa` — 0.5%
+🕯 `Bubble Bath` — 0.5%
+🕯 `Little Star` — 0.5%
+🕯 `Wildflowers` — 0.5%
+🕯 `Healing Mist` — 0.5%
+🕯 `Rare Jewels` — 0.5%
+🕯 `Satin Bow` — 0.5%
+🕯 `Snake Skin` — 0.5%
+🕯 `Sequin` — 0.5%
+🕯 `Gruyere` — 1%
+🕯 `Gold Stars` — 1%
+🕯 `Rose Tea` — 1%
+🕯 `Poison Ivy` — 1%
+🕯 `Horoscope` — 1%
+🕯 `Cult Candle` — 1%
+🕯 `Floral Scent` — 1%
+🕯 `Sugar Skull` — 1%
+🕯 `Tortuga` — 1%
+🕯 `Sacred Lotus` — 1%
+🕯 `Mirkwood` — 1%
+🕯 `Pearl Clam` — 1%
+🕯 `Hot Kiss` — 1%
+🕯 `Iceberg` — 1%
+🕯 `Proposal` — 1%
+🕯 `Love Dreams` — 1%
+🕯 `Baphomet` — 1%
+🕯 `Krakatoa` — 1%
+🕯 `Honeycomb` — 1%
+🕯 `Spring Bloom` — 1%
+🕯 `Carnation` — 1.5%
+🕯 `Late Dusk` — 1.5%
+🕯 `Ephemeral` — 1.5%
+🕯 `White Ash` — 1.5%
+🕯 `Winter Mist` — 1.5%
+🕯 `Pop Art` — 1.5%
+🕯 `Burnt Amber` — 1.5%
+🕯 `Citrus Burst` — 1.5%
+🕯 `Hydrangea` — 1.5%
+🕯 `Toxic Smoke` — 1.5%
+🕯 `Warm Embrace` — 1.5%
+🕯 `Two-Tone` — 1.5%
+🕯 `Twilight` — 1.5%
+🕯 `Sunrise` — 1.5%
+🕯 `Purple Wave` — 1.5%
+🕯 `My Precious` — 1.5%
+🕯 `Red Melter` — 1.5%
+🕯 `Evening Star` — 1.5%
+🕯 `Jasmine` — 1.5%
+🕯 `Neroli Noir` — 1.5%
+🕯 `Hot Emerald` — 1.5%
+🕯 `Spiced Apple` — 1.5%
+🕯 `Wolfsbane` — 1.5%
+🕯 `Frosted Glass` — 1.5%
+🕯 `Pinstripe` — 1.5%
+🕯 `Supernova` — 1.5%
+🕯 `First Dawn` — 1.5%
+🕯 `Half Moon` — 1.5%
+🕯 `Cool Metal` — 1.5%
+🕯 `Candyman` — 1.5%
+🕯 `Coastal Cove` — 1.5%
+🕯 `Thick Honey` — 1.5%
+🕯 `Witch's Candle` — 1.5%
+🕯 `Saturated` — 1.5%
+🕯 `Unicorn` — 1.5%
+🕯 `Deep Sea` — 1.5%
+🕯 `Yellow Gold` — 1.5%
+🕯 `Blue Steel` — 1.5%
+🕯 `Cranberry` — 1.5%
+🕯 `Vanilla Oasis` — 1.5%
+🕯 `Silver Spark` — 1.5%
+🕯 `Indiglow` — 1.5%
+🕯 `Blue Beam` — 1.5%
+🕯 `Dreamscape` — 1.5%
+🕯 `Rainbow` — 1.5%
+🕯 `Dark Desire` — 1.5%
+🕯 `Bronze Rose` — 1.5%
+🕯 `Mermaid` — 1.5%
+🕯 `Serenity` — 1.5%
+🕯 `Gradient Wax` — 1.5%
+
+Eternal Rose Models
+
+🎁 `Vivid Prize` — 0.8%
+🎁 `Quantum` — 0.8%
+🎁 `Fracture` — 1.3%
+🎁 `Atlantis` — 1.3%
+🎁 `Thor-ny` — 1.3%
+🎁 `Stolen Bloom` — 1.3%
+🎁 `Golden Lock` — 1.3%
+🎁 `Winter` — 1.3%
+🎁 `Inferno` — 1.3%
+🎁 `Glitchy Spell` — 1.3%
+🎁 `Pop Petal` — 1.9%
+🎁 `Silver Flower` — 1.9%
+🎁 `Ink Blaze` — 1.9%
+🎁 `3D Glow` — 1.9%
+🎁 `Halftone` — 1.9%
+🎁 `Vampire` — 1.9%
+🎁 `Mystic Ink` — 1.9%
+🎁 `Golden Shine` — 1.9%
+🎁 `Smooch` — 1.9%
+🎁 `Bronze Sparkle` — 1.9%
+🎁 `Rainglow` — 1.9%
+🎁 `Sketchy` — 1.9%
+🎁 `Paper Bloom` — 1.9%
+🎁 `Ice Artifact` — 1.9%
+🎁 `Addams` — 1.9%
+🎁 `Poison Ivy` — 2.2%
+🎁 `Aurora Veil` — 2.2%
+🎁 `Ember Spark` — 2.2%
+🎁 `Opal Dream` — 2.2%
+🎁 `Phantom Glow` — 2.2%
+🎁 `Nightfall` — 2.2%
+🎁 `Silent Bloom` — 2.2%
+🎁 `Mirage` — 2.2%
+🎁 `Lunar Charm` — 2.2%
+🎁 `Moonstone` — 2.2%
+🎁 `Jade Bloom` — 2.5%
+🎁 `Solar Flare` — 2.5%
+🎁 `Cobalt Magic` — 2.5%
+🎁 `Twilight Mist` — 2.5%
+🎁 `Fireflies` — 2.5%
+🎁 `Celestial Bud` — 2.5%
+🎁 `Midnight Glow` — 2.5%
+🎁 `Lilac Relic` — 2.5%
+🎁 `Sunset Jewel` — 2.5%
+🎁 `Fallout` — 2.5%
+🎁 `Prism` — 2.5%
+🎁 `Mystic Frost` — 2.5%
+🎁 `Gentle Magic` — 2.5%
+🎁 `Purple Bloom` — 2.5%
+🎁 `Gilded Petal` — 2.5%
+
+Evil Eye Models
+
+👁 `Seeing Stars` — 0.5%
+👁 `Output Error` — 0.5%
+👁 `Jarvis` — 0.5%
+👁 `Blue Flame` — 0.5%
+👁 `Ice Sight` — 0.5%
+👁 `Event Horizon` — 0.5%
+👁 `Morphing` — 0.5%
+👁 `Tesla Coil` — 0.5%
+👁 `Golden Gleam` — 1%
+👁 `First Sight` — 1%
+👁 `Transparency` — 1%
+👁 `Silver Glass` — 1.5%
+👁 `Inverted` — 1.5%
+👁 `Poison Plus` — 1.5%
+👁 `Press Play` — 1.5%
+👁 `True North` — 1.5%
+👁 `HAL 9000` — 1.5%
+👁 `Apex Predator` — 1.5%
+👁 `Monochrome` — 1.5%
+👁 `Hypnosis` — 1.5%
+👁 `Concentric Circles` — 1.5%
+👁 `Eye Bone` — 1.5%
+👁 `Red Ring` — 1.5%
+👁 `Canceled` — 1.5%
+👁 `Starlight` — 1.5%
+👁 `Outbreak` — 2.5%
+👁 `Blue Period` — 2.5%
+👁 `Visible Spectrum` — 2.5%
+👁 `Direct Current` — 2.5%
+👁 `Monster Mash` — 2.5%
+👁 `Deep Purple` — 2.5%
+👁 `Grayscale` — 3%
+👁 `Solar Flare` — 3%
+👁 `Pale Palette` — 3%
+👁 `8 Ball` — 3%
+👁 `Succubus` — 3%
+👁 `Radioactive` — 3%
+👁 `Cybernetic` — 3%
+👁 `Dark Secret` — 3%
+👁 `Dragonborn` — 3%
+👁 `Blink` — 3%
+👁 `Bloodshot` — 3%
+👁 `Pink Eye` — 3%
+👁 `Submarine` — 3%
+👁 `Periwinkle` — 3%
+👁 `Grinch Gaze` — 3%
+👁 `Green Lantern` — 3%
+👁 `Do Not Disturb` — 3%
+👁 `Baltic Amber` — 3%
+👁 `Cirrus` — 3%
+
+Faith Amulet Models (50)
+
+🎁 `Gold Night` — 0.5%
+🎁 `Golden Lace` — 0.5%
+🎁 `Ocean Glass` — 0.5%
+🎁 `Ruby Drop` — 0.5%
+🎁 `Dark Night` — 1%
+🎁 `Eternal Light` — 1%
+🎁 `Lightwoven` — 1%
+🎁 `Miracle` — 1%
+🎁 `Secret Bloom` — 1%
+🎁 `Midnight` — 1.5%
+🎁 `Moonlight` — 1.5%
+🎁 `Obsidian` — 1.5%
+🎁 `Princess` — 1.5%
+🎁 `Soft Whisper` — 1.5%
+🎁 `Starry Eve` — 1.5%
+🎁 `Sunset Gem` — 1.5%
+🎁 `Winter` — 1.5%
+🎁 `Cool Breeze` — 2%
+🎁 `Emerald` — 2%
+🎁 `Ethereal` — 2%
+🎁 `Moon Gem` — 2%
+🎁 `Purple Dunes` — 2%
+🎁 `Radiance` — 2%
+🎁 `Serenity` — 2%
+🎁 `Stained Glass` — 2%
+🎁 `Starlace` — 2%
+🎁 `Sunny Mosaic` — 2%
+🎁 `Aurora` — 2.5%
+🎁 `Azure Glow` — 2.5%
+🎁 `Celestial Gem` — 2.5%
+🎁 `Frosty Night` — 2.5%
+🎁 `Greenstone` — 2.5%
+🎁 `Lavender` — 2.5%
+🎁 `Lilac Dream` — 2.5%
+🎁 `Luminous` — 2.5%
+🎁 `Morning Dew` — 2.5%
+🎁 `Royal Green` — 2.5%
+🎁 `Shiny Silk` — 2.5%
+🎁 `Silver Charm` — 2.5%
+🎁 `Silver Gold` — 2.5%
+🎁 `Sunrise` — 2.5%
+🎁 `Twilight Rose` — 2.5%
+🎁 `Velvet Dusk` — 2.5%
+🎁 `Bronze Tower` — 3%
+🎁 `Constellation` — 3%
+🎁 `Crystal Leaf` — 3%
+🎁 `Lunar Veil` — 3%
+🎁 `Mystic Tide` — 3%
+🎁 `Rose Gold` — 3%
+🎁 `Rose Pearl` — 3%
+
+Fine Pen Models (55)
+
+🎁 `School Time` — 0.5%
+🎁 `Coin Mint` — 0.5%
+🎁 `Redacted` — 0.5%
+🎁 `Survivalist` — 0.5%
+🎁 `Firebird` — 1%
+🎁 `Heart Key` — 1%
+🎁 `Neuralyzer` — 1%
+🎁 `Red Lipstick` — 1%
+🎁 `Hopscotch` — 1%
+🎁 `Crystal Spire` — 1%
+🎁 `Nesting Doll` — 1%
+🎁 `Snakebound` — 1%
+🎁 `Secret Message` — 1%
+🎁 `Tip and Strip` — 1.5%
+🎁 `Big Iron` — 1.5%
+🎁 `Gram Validator` — 1.5%
+🎁 `Master Stroke` — 1.5%
+🎁 `Sea Legend` — 1.5%
+🎁 `Cheetah King` — 1.5%
+🎁 `Calligraphy` — 1.5%
+🎁 `Royal Ink` — 1.5%
+🎁 `Dragon Dynasty` — 1.5%
+🎁 `Ravenlord` — 1.5%
+🎁 `Triple Meow` — 2%
+🎁 `Ocean Shell` — 2%
+🎁 `Doom Scrawler` — 2%
+🎁 `Berserker` — 2%
+🎁 `Laser Pointer` — 2%
+🎁 `Flesh Etcher` — 2%
+🎁 `Dream Caster` — 2%
+🎁 `Unbreakable` — 2%
+🎁 `Pharaoh` — 2%
+🎁 `Imperial Gem` — 2%
+🎁 `Constellation` — 2%
+🎁 `London Fog` — 2%
+🎁 `Lotus Lines` — 2%
+🎁 `Astronaut` — 2%
+🎁 `Wood Burn` — 2%
+🎁 `Tsar Gold` — 2%
+🎁 `Stylus` — 2%
+🎁 `Aether` — 2%
+🎁 `Bony Skull` — 2.5%
+🎁 `Sultan's Peacock` — 2.5%
+🎁 `Mesh Maker` — 2.5%
+🎁 `Airbrush` — 2.5%
+🎁 `Rhinestone` — 2.5%
+🎁 `Detective` — 2.5%
+🎁 `Umbra Inferno` — 2.5%
+🎁 `Solar Atlas` — 2.5%
+🎁 `Elastic` — 3%
+🎁 `Silver Feather` — 3%
+🎁 `Tender Rose` — 3%
+🎁 `Vibe Coder` — 3%
+🎁 `My Little Pen` — 3%
+🎁 `Signature Scribe` — 3%
+
+Flying Broom Models
+
+🧹 `Slytherin` — 1.5%
+🧹 `Gryffindor` — 1.5%
+🧹 `Thunder` — 1.5%
+🧹 `Hulk Juice` — 1.5%
+🧹 `Hufflepuff` — 1.5%
+🧹 `Unreliable` — 1.5%
+🧹 `Fire Flight` — 1.5%
+🧹 `Bunsen Burner` — 1.5%
+🧹 `Zippy Hearts` — 1.5%
+🧹 `Emergency` — 1.5%
+🧹 `Butterflight` — 1.5%
+🧹 `Ravenclaw` — 1.5%
+🧹 `Sub-Zero` — 1.5%
+🧹 `Lightspeed` — 1.5%
+🧹 `Emoji Engine` — 1.5%
+🧹 `Visionary` — 1.5%
+🧹 `Red Rotation` — 2%
+🧹 `Bubble Broom` — 2%
+🧹 `Berry Blaster` — 2%
+🧹 `Bunny Broom` — 2%
+🧹 `Santa's Stick` — 2%
+🧹 `Sleep Sweeper` — 2%
+🧹 `Finish Line` — 2%
+🧹 `Glitch Witch` — 2%
+🧹 `Green Dragon` — 2%
+🧹 `RGB Branch` — 2%
+🧹 `Scribbler` — 2%
+🧹 `Vineyard` — 2%
+🧹 `Chroma` — 2%
+🧹 `Zig-Zag` — 2%
+🧹 `Graveyard` — 2%
+🧹 `Mint Sprint` — 2%
+🧹 `Slime Time` — 2%
+🧹 `Pop Art` — 2%
+🧹 `Rosy Rocket` — 2.5%
+🧹 `Dusk Duster` — 2.5%
+🧹 `Nimbus` — 2.5%
+🧹 `Warm Oak` — 2.5%
+🧹 `Dark Pine` — 2.5%
+🧹 `Color Shift` — 2.5%
+🧹 `Colorless` — 2.5%
+🧹 `Pearl Whirl` — 2.5%
+🧹 `Yellowtail` — 2.5%
+🧹 `Tokyo Torch` — 2.5%
+🧹 `Pink Plume` — 2.5%
+🧹 `Bronze Dash` — 2.5%
+🧹 `Hextech` — 2.5%
+🧹 `Magic Mop` — 2.5%
+🧹 `Green Machine` — 2.5%
+🧹 `Stealth Sweep` — 2.5%
+
+Fresh Socks Models (50)
+
+🧦 `Billie Jean` — 0.5%
+🧦 `Puppet Master` — 0.5%
+🧦 `Free Elf` — 1%
+🧦 `Goldfinger` — 1%
+🧦 `Grandma` — 1%
+🧦 `Quest Item` — 1%
+🧦 `Gingerbread` — 1.5%
+🧦 `Mad Scientist` — 1.5%
+🧦 `Monsters` — 1.5%
+🧦 `Moon Prism` — 1.5%
+🧦 `Pepe Socks` — 1.5%
+🧦 `Radioactive` — 1.5%
+🧦 `Ratatouille` — 1.5%
+🧦 `Space Merc` — 1.5%
+🧦 `Spike` — 1.5%
+🧦 `SquareSocks` — 1.5%
+🧦 `This Is Fine` — 1.5%
+🧦 `Trader` — 1.5%
+🧦 `Adventure` — 2%
+🧦 `Ballerina` — 2%
+🧦 `Barry Allen` — 2%
+🧦 `Biohazard` — 2%
+🧦 `Brothers` — 2%
+🧦 `Dark Power` — 2%
+🧦 `Foundation` — 2%
+🧦 `Gunk Fight` — 2%
+🧦 `Hermes` — 2%
+🧦 `Patriot` — 2%
+🧦 `Peg Leg` — 2%
+🧦 `Rebel Spirit` — 2%
+🧦 `The Office` — 2%
+🧦 `Twin Peaks` — 2%
+🧦 `Alcatraz` — 2.5%
+🧦 `Bartender` — 2.5%
+🧦 `Black Panther` — 2.5%
+🧦 `Friend In Me` — 2.5%
+🧦 `Heavy Rain` — 2.5%
+🧦 `Shrunk` — 2.5%
+🧦 `Spider Web` — 2.5%
+🧦 `Sporty` — 2.5%
+🧦 `Stitches` — 2.5%
+🧦 `Towelie` — 2.5%
+🧦 `Ambition` — 3%
+🧦 `Courage` — 3%
+🧦 `Drumsticks` — 3%
+🧦 `Garfield` — 3%
+🧦 `Intellect` — 3%
+🧦 `Leopard` — 3%
+🧦 `Loyalty` — 3%
+🧦 `Passion` — 3%
+
+Gem Signet Models (50)
+
+🎁 `Molten Core` — 0.1%
+🎁 `Spinny Boi` — 0.1%
+🎁 `Atomic Bomb` — 0.2%
+🎁 `Bubble Queen` — 0.2%
+🎁 `Cold Flame` — 0.2%
+🎁 `Eternal Life` — 0.2%
+🎁 `Fire Stone` — 0.2%
+🎁 `Love Seal` — 0.2%
+🎁 `Night King` — 0.2%
+🎁 `8 Bit Diamond` — 0.3%
+🎁 `Dragon Soul` — 0.3%
+🎁 `Paper Topaz` — 0.3%
+🎁 `Pixel Emerald` — 0.3%
+🎁 `Sunstone` — 0.3%
+🎁 `Water Lily` — 0.3%
+🎁 `Arabica` — 0.5%
+🎁 `El Dorado` — 0.5%
+🎁 `Event Horizon` — 0.5%
+🎁 `Hot Cherry` — 0.5%
+🎁 `Pearl Eye` — 0.5%
+🎁 `Timekeeper` — 0.5%
+🎁 `Arc Reactor` — 1.2%
+🎁 `Black Lotus` — 1.5%
+🎁 `Blood Opal` — 1.5%
+🎁 `Death Star` — 1.5%
+🎁 `Fading Crown` — 1.5%
+🎁 `Feral Rage` — 1.5%
+🎁 `Sentry Turret` — 1.5%
+🎁 `Bloodstone` — 2%
+🎁 `Jet Black` — 3%
+🎁 `Neon Signet` — 3%
+🎁 `Render` — 3%
+🎁 `Brass Zircon` — 3.5%
+🎁 `Old Bronze` — 3.5%
+🎁 `Amethyst` — 4%
+🎁 `Dark Violet` — 4%
+🎁 `Elven Shade` — 4%
+🎁 `Malachite` — 4%
+🎁 `Malibu Pink` — 4%
+🎁 `Moonstone` — 4%
+🎁 `Nuclear Core` — 4%
+🎁 `Ogre's Kiss` — 4%
+🎁 `Pink Quartz` — 4%
+🎁 `Sapphire` — 4%
+🎁 `Silver Gold` — 4%
+🎁 `Snake Ruby` — 4%
+🎁 `Tanzanite` — 4%
+🎁 `Fleur de Mer` — 4.2%
+🎁 `Green Beryl` — 4.2%
+🎁 `Helios` — 5%
+
+Genie Lamp Models (50)
+
+🎁 `Aladdin` — 0.2%
+🎁 `Lava Lamp` — 0.5%
+🎁 `Snow Globe` — 0.5%
+🎁 `Cat Spirit` — 0.5%
+🎁 `Space Travel` — 0.5%
+🎁 `Tea Time` — 0.5%
+🎁 `Lightning` — 0.5%
+🎁 `Lava Lamp-1` — 0.5%
+🎁 `Goldfish` — 1%
+🎁 `Star Dust` — 1%
+🎁 `Liquid Cat` — 1%
+🎁 `Sweet Desire` — 1%
+🎁 `Arctic Winds` — 1%
+🎁 `Lost Souls` — 1%
+🎁 `Herbal Wind` — 1%
+🎁 `Thunder` — 1%
+🎁 `Witch's Secret` — 1.3%
+🎁 `To The Moon` — 1.5%
+🎁 `Piggy Bank` — 1.5%
+🎁 `Monstrous` — 1.5%
+🎁 `Inflated` — 1.5%
+🎁 `Flammable` — 1.5%
+🎁 `Blue Neon` — 2%
+🎁 `Crypto Dream` — 2%
+🎁 `Star Power` — 2%
+🎁 `Love Thirst` — 2%
+🎁 `Meowgical` — 2%
+🎁 `Astral Planes` — 2%
+🎁 `Night's Wish` — 2%
+🎁 `Bronze Dust` — 3%
+🎁 `Dark Silver` — 3%
+🎁 `Sunset Rays` — 3%
+🎁 `Sunshine` — 3%
+🎁 `Copper Pot` — 3%
+🎁 `Jade Lantern` — 3%
+🎁 `Enigma` — 3%
+🎁 `White Sprite` — 3%
+🎁 `Blueprint` — 3%
+🎁 `Lime Art` — 3%
+🎁 `Arabian Night` — 3%
+🎁 `Red Sketch` — 3%
+🎁 `Red Devil` — 3%
+🎁 `Moonlight` — 3%
+🎁 `Eternal Smoke` — 3%
+🎁 `Mystic Aura` — 3%
+🎁 `Golden Flame` — 3.5%
+🎁 `Chrome` — 3.5%
+🎁 `Persian Dawn` — 3.5%
+🎁 `Sahara` — 3.5%
+🎁 `Gold Tarnish` — 3.5%
+
+Hanging Star Models
+
+🎁 `Shamrock` — 0.1%
+🎁 `Sparkles` — 0.1%
+🎁 `Snowflake` — 0.1%
+🎁 `Lucifer` — 0.2%
+🎁 `Bombastic` — 0.2%
+🎁 `You Tried...` — 0.3%
+🎁 `Insane` — 0.3%
+🎁 `This Is Fine` — 0.3%
+🎁 `Skeleton` — 0.3%
+🎁 `Short Circuit` — 0.3%
+🎁 `Spotlight` — 0.4%
+🎁 `Honolulu` — 0.4%
+🎁 `Chromie` — 0.4%
+🎁 `Champion` — 0.4%
+🎁 `Iridium` — 0.4%
+🎁 `Gold Star` — 0.4%
+🎁 `Aurora` — 0.4%
+🎁 `Sheriff` — 0.6%
+🎁 `Magma` — 0.6%
+🎁 `Europe` — 0.6%
+🎁 `Commando` — 0.6%
+🎁 `Zero Gravity` — 0.6%
+🎁 `Patrick` — 0.6%
+🎁 `Advice Dog` — 0.6%
+🎁 `United States` — 0.6%
+🎁 `Comrade` — 0.6%
+🎁 `Flame Boy` — 0.6%
+🎁 `Catalan` — 0.8%
+🎁 `Circus` — 0.8%
+🎁 `Christmas` — 0.8%
+🎁 `Forza Juve` — 0.8%
+🎁 `Astro Bot` — 0.8%
+🎁 `Super Star` — 0.8%
+🎁 `Explicit` — 0.8%
+🎁 `Minion` — 0.8%
+🎁 `Rock Star` — 0.8%
+🎁 `Black Hole` — 0.8%
+🎁 `Gingerbread` — 0.8%
+🎁 `Rainbow` — 0.8%
+🎁 `Venice` — 0.8%
+🎁 `Petit Louis` — 0.8%
+🎁 `Sweden` — 1.1%
+🎁 `Seeing Stars` — 1.1%
+🎁 `Cucumber` — 1.1%
+🎁 `Lilac Split` — 1.1%
+🎁 `Play Button` — 1.1%
+🎁 `Premium` — 1.1%
+🎁 `Pretty Angel` — 1.1%
+🎁 `Telegram` — 1.1%
+🎁 `Snowman` — 1.1%
+🎁 `Connecting` — 1.1%
+🎁 `Hollywood` — 1.1%
+🎁 `Switch` — 1.1%
+🎁 `Sour Cherry` — 1.1%
+🎁 `Surf Sand` — 1.1%
+🎁 `Playlist` — 1.1%
+🎁 `Beach Ball` — 1.1%
+🎁 `Gray Sage` — 1.1%
+🎁 `Tarnished` — 1.1%
+🎁 `Like Button` — 1.1%
+🎁 `Rainbows` — 1.4%
+🎁 `Azure Lagoon` — 1.4%
+🎁 `Eclipse` — 1.4%
+🎁 `Hot Spring` — 1.4%
+🎁 `Fusion` — 1.4%
+🎁 `Cosmic Blue` — 1.4%
+🎁 `Verified` — 1.4%
+🎁 `Poached Egg` — 1.4%
+🎁 `Crystalline` — 1.4%
+🎁 `Samurai` — 1.4%
+🎁 `Pajamas` — 1.4%
+🎁 `Starline` — 1.4%
+🎁 `Pink Wink` — 1.4%
+🎁 `Harlequin` — 1.4%
+🎁 `Red Dwarf` — 1.4%
+🎁 `Polka Dot` — 1.4%
+🎁 `Scarlet Joy` — 1.4%
+🎁 `Bright Geode` — 1.4%
+🎁 `Ultraviolet` — 1.4%
+🎁 `Flicker` — 1.4%
+🎁 `Solar Flair` — 1.4%
+🎁 `Pinkman` — 1.4%
+🎁 `Color Point` — 1.4%
+🎁 `Thread` — 1.4%
+🎁 `Sea Glass` — 1.4%
+🎁 `Peacock` — 1.4%
+🎁 `Red Costume` — 1.4%
+🎁 `Greench` — 1.4%
+🎁 `Spotty` — 1.4%
+🎁 `Purple Pants` — 1.4%
+🎁 `Purple Suit` — 1.4%
+🎁 `Carambola` — 1.5%
+🎁 `Glacier` — 1.5%
+🎁 `Honeydew` — 1.5%
+🎁 `Milkshake` — 1.5%
+🎁 `Eggshell` — 1.5%
+🎁 `Tropicana` — 1.5%
+🎁 `Limonello` — 1.5%
+🎁 `Bubble Gum` — 1.5%
+🎁 `Passionfruit` — 1.5%
