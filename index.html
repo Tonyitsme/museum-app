@@ -57,6 +57,7 @@ nav button.on{background:#b0a59d;color:#141110}
 .gift{min-height:150px;justify-content:center;gap:7px;padding:10px 6px 12px}.gift .art{width:100%;max-width:92px;height:auto;aspect-ratio:1}.gift .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25;word-break:break-word}.gift .sp{font-size:10px;opacity:.6;text-align:center;line-height:1.2;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;max-width:100%;margin-top:-3px}
 .pal{flex:none;display:flex;gap:8px;overflow-x:auto;padding:8px 6px 12px;-webkit-overflow-scrolling:touch}.swi{flex:none;width:60px;display:flex;flex-direction:column;align-items:center;gap:4px}.swi span{font-size:9px;color:var(--muted);text-align:center;line-height:1.1;max-width:60px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sw{flex:none;width:38px;height:38px;border-radius:19px;border:0;padding:0;cursor:pointer;color:var(--muted);font:inherit;font-size:16px}.sw.none{background:var(--card)}.sw.on{outline:2px solid #f6efe8;outline-offset:2px}
 .ctile{height:196px;padding:0;overflow:hidden}.ctile .trow{display:flex;justify-content:center;align-items:center;gap:6px;padding:16px 10px 0;flex:1}.ctile .ti{flex:1;min-width:0;max-width:56px}.ctile .ti .art{width:100%;height:auto;aspect-ratio:1;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}.ctile .tft{padding:20px 10px 10px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.45))}.ctile .tft b{font-size:15px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ctile small{color:var(--text);opacity:.85}.ctile .like{background:rgba(0,0,0,.35)}
+.tile{position:relative}.tile .dx{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:13px;border:0;background:#e5484d;color:#fff;font-size:13px;line-height:1;padding:0;cursor:pointer;z-index:3}.tile[data-d] b{display:block;padding-right:30px}
 </style>
 </head>
 <body>
@@ -512,14 +513,20 @@ function screenMine() {
   var likes = pub.reduce(function (a, id) { return a + lk(S.ucols[id], id); }, 0);
   var h = '<h1>Мои коллекции</h1><div class="stats"><div class="stat"><b>' + pub.length + '</b><span class="muted">опубликовано</span></div><div class="stat"><b>' + drafts.length + '</b><span class="muted">черновиков</span></div><div class="stat"><b>' + likes + '</b><span class="muted">лайков</span></div></div>';
   h += '<div class="muted" style="font-weight:700">Черновики</div><div class="grid2"><div class="tile add" id="mk" style="height:150px"><span>+</span>Новый черновик</div>';
-  drafts.forEach(function (id) { var u = S.ucols[id]; h += '<div class="tile" data-d="' + id + '"><div><b>' + esc(u.name || 'Без названия') + '</b><div class="tag">Черновик</div></div><small>' + u.gifts.length + ' ' + plural(u.gifts.length, 'подарок', 'подарка', 'подарков') + '</small></div>'; });
+  drafts.forEach(function (id) { var u = S.ucols[id]; h += '<div class="tile" data-d="' + id + '"><button class="dx" data-dx="' + id + '" aria-label="Удалить черновик">✕</button><div><b>' + esc(u.name || 'Без названия') + '</b><div class="tag">Черновик</div></div><small>' + u.gifts.length + ' ' + plural(u.gifts.length, 'подарок', 'подарка', 'подарков') + '</small></div>'; });
   h += '</div><div class="muted" style="font-weight:700">Опубликованные</div>';
   if (pub.length) h += '<div class="grid2">' + pub.map(ucolTile).join('') + '</div>';
   else h += '<div class="empty">Опубликованных коллекций пока нет. Соберите черновик и опубликуйте его.</div>';
   h += '<button class="btn ghost" id="own">' + (ownerMode ? '✓ Режим владельца включён (для проверки)' : 'Включить режим владельца (для проверки)') + '</button>';
   V.innerHTML = h;
   document.getElementById('mk').onclick = newDraft;
-  Array.prototype.forEach.call(V.querySelectorAll('[data-d]'), function (el) { el.onclick = function () { go('draft', { id: el.getAttribute('data-d') }); }; });
+  Array.prototype.forEach.call(V.querySelectorAll('[data-d]'), function (el) { el.onclick = function () { var id = el.getAttribute('data-d'); go(S.ucols[id].gifts.length ? 'preview' : 'draft', { id: id }); }; });
+  Array.prototype.forEach.call(V.querySelectorAll('[data-dx]'), function (b) {
+    b.onclick = function (e) {
+      e.stopPropagation(); var id = b.getAttribute('data-dx'), u = S.ucols[id];
+      confirmSheet('Удалить черновик «' + (u.name || 'Без названия') + '»?', 'Это действие нельзя отменить.', 'Удалить', function () { delete S.ucols[id]; save(); haptic(); render(); });
+    };
+  });
   bindUTiles();
   document.getElementById('own').onclick = function () { ownerMode = !ownerMode; try { localStorage.setItem('museum-owner', ownerMode ? '1' : '0'); } catch (e) {} render(); };
 }
@@ -556,12 +563,16 @@ function screenPreview(p) {
   h += '</div><button class="btn ghost" id="more">+ Добавить ещё</button><div class="stk-bot"><button class="btn" id="go">Опубликовать</button></div>';
   V.innerHTML = h;
   bindPal(u);
-  document.getElementById('bk').onclick = back;
-  document.getElementById('more').onclick = back;
+  function toEdit() {
+    var prev = stack[stack.length - 2];
+    if (prev && prev.s === 'draft' && prev.id === p.id) back(); else { stack[stack.length - 1] = { s: 'draft', id: p.id }; render(); }
+  }
+  document.getElementById('bk').onclick = toEdit;
+  document.getElementById('more').onclick = toEdit;
   Array.prototype.forEach.call(V.querySelectorAll('.rm'), function (b) {
     b.onclick = function () {
       u.gifts.splice(+b.getAttribute('data-r'), 1); save(); haptic();
-      if (!u.gifts.length) { alertMsg('В коллекции ничего не осталось. Добавьте подарки.'); back(); return; }
+      if (!u.gifts.length) { alertMsg('В коллекции ничего не осталось. Добавьте подарки.'); toEdit(); return; }
       keepScroll(render);
     };
   });
