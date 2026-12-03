@@ -24,7 +24,7 @@ Artisan Brick Models
 🧱 `Brick 3310` — 1.5%
 🧱 `Cheesecake` — 1.5%
 🧱 `Emerald` — 1.5%
-🧱 `Escher’s Cube` — 1.5%
+🧱 `Escher's Cube` — 1.5%
 🧱 `Fashion Bag` — 1.5%
 🧱 `Fight Club` — 1.5%
 🧱 `Ghost Trap` — 1.5%
@@ -71,7 +71,7 @@ Astral Shard Models
 
 🎁 `Dark Soul` — 0.8%
 🎁 `Elven Might` — 0.8%
-🎁 `Eve’s Apple` — 0.8%
+🎁 `Eve's Apple` — 0.8%
 🎁 `Excalibrite` — 1.3%
 🎁 `Lovestone` — 1.3%
 🎁 `Aquarium` — 1.3%
@@ -429,7 +429,7 @@ Bonded Ring Models (50)
 🎁 `Golden Star` — 1.8%
 🎁 `Hamster Wheel` — 1.8%
 🎁 `Hot Wheel` — 1.8%
-🎁 `Kraken’s Grip` — 1.8%
+🎁 `Kraken's Grip` — 1.8%
 🎁 `Mouse Wheel` — 1.8%
 🎁 `Neon Pulse` — 1.8%
 🎁 `Pixel Loot` — 1.8%
@@ -477,7 +477,7 @@ Bow Tie Models (50)
 🎀 `Bus Guys` — 1%
 🎀 `Chebu` — 1%
 🎀 `Doge Gem` — 1%
-🎀 `Durov’s Dog` — 1%
+🎀 `Durov's Dog` — 1%
 🎀 `The Badger` — 1.5%
 🎀 `The Lion` — 1.5%
 🎀 `The Raven` — 1.5%
@@ -508,7 +508,7 @@ Bow Tie Models (50)
 🎀 `Volleyball` — 3%
 🎀 `Cherries` — 3.5%
 🎀 `Eggplants` — 3.5%
-🎀 `Cupid’s Bow` — 4%
+🎀 `Cupid's Bow` — 4%
 🎀 `Red Rose` — 4%
 🎀 `Bordeaux` — 5%
 🎀 `Classic` — 5%
@@ -551,7 +551,7 @@ Bunny Muffin Models
 🎁 `Silver` — 0.8%
 🎁 `Lollipop` — 0.8%
 🎁 `Watermelon` — 0.8%
-🎁 `Grandma’s Pie` — 0.8%
+🎁 `Grandma's Pie` — 0.8%
 🎁 `Brave Tiger` — 0.8%
 🎁 `Tiffani` — 0.8%
 🎁 `Velvet Rose` — 0.8%

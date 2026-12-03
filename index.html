@@ -94,7 +94,7 @@ function parseModels(text) {
     var m = t.match(/`([^`]+)`(?:\s*[—–-]+\s*([\d.,]+)\s*%)?/);
     if (m) {
       if (!cur) return;
-      var name = m[1].trim(), base = cur.id + ':' + slug(name), id = base, k = 2;
+      var name = m[1].replace(/\u2019/g, "'").trim(), base = cur.id + ':' + slug(name), id = base, k = 2;
       while (MBY[id]) id = base + '-' + (k++);
       var h = hashStr(name);
       var mo = { id: id, name: name, sub: cur.name, gid: cur.id, pct: m[2] ? parseFloat(m[2].replace(',', '.')) : null, hue: h % 360, shape: (h >> 3) % 6 };
@@ -162,6 +162,18 @@ function alertMsg(m) { try { tg.showAlert(m); } catch (e) { alert(m); } }
 function haptic() { try { tg.HapticFeedback.impactOccurred('light'); } catch (e) {} }
 function themeName(id) { var t = S.themes.filter(function (x) { return x.id === id; })[0]; return t ? t.name : ''; }
 
+function imgUrl(g, m) { return 'https://cdn.changes.tg/gifts/models/' + encodeURIComponent(g) + '/png/' + encodeURIComponent(m) + '.png'; }
+function imgVariants(n) {
+  var o = [n], add = function (x) { if (o.indexOf(x) < 0) o.push(x); };
+  add(n.replace(/C/g, '\u0421')); add(n.replace(/c/g, '\u0441')); add(n.replace(/[Cc]/g, function (c) { return c === 'C' ? '\u0421' : '\u0441'; }));
+  add(n.replace(/ /g, '\u00a0')); add(n.replace(/ /g, '  ')); add(n.replace(/'/g, '\u2019'));
+  return o;
+}
+window.imgErr = function (el) {
+  var k = +el.getAttribute('data-k') + 1, vs = imgVariants(el.getAttribute('data-m'));
+  if (k < vs.length) { el.setAttribute('data-k', k); el.setAttribute('href', imgUrl(el.getAttribute('data-g'), vs[k])); return; }
+  var g = el.parentNode.firstChild; if (g && g.tagName === 'g') g.style.display = ''; el.remove();
+};
 function art(g, cls) {
   var c1 = 'hsl(' + g.hue + ',60%,62%)', c2 = 'hsl(' + g.hue + ',45%,38%)', p;
   switch (g.shape) {
@@ -175,8 +187,7 @@ function art(g, cls) {
   var img = '';
   var gn = g.sub && g.gid ? g.sub : g.name, mn = g.gid ? g.name : (g.models && g.models[0] ? g.models[0].name : null);
   if (mn && gn) {
-    var u = 'https://cdn.changes.tg/gifts/models/' + encodeURIComponent(gn) + '/png/' + encodeURIComponent(mn) + '.png';
-    img = '<image href="' + u + '" x="0" y="0" width="64" height="64" preserveAspectRatio="xMidYMid meet" onerror="this.parentNode.firstChild.style.display=\'\';this.remove()"/>';
+    img = '<image href="' + imgUrl(gn, mn) + '" data-g="' + esc(gn) + '" data-m="' + esc(mn) + '" data-k="0" x="0" y="0" width="64" height="64" preserveAspectRatio="xMidYMid meet" onerror="imgErr(this)"/>';
     p = '<g style="display:none">' + p + '</g>';
   }
   return '<svg class="' + (cls || 'art') + '" viewBox="0 0 64 64" aria-hidden="true">' + p + img + '</svg>';
