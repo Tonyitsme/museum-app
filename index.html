@@ -58,6 +58,7 @@ nav button.on{background:#b0a59d;color:#141110}
 .pal{flex:none;display:flex;gap:8px;overflow-x:auto;padding:8px 6px 12px;-webkit-overflow-scrolling:touch}.swi{flex:none;width:60px;display:flex;flex-direction:column;align-items:center;gap:4px}.swi span{font-size:9px;color:var(--muted);text-align:center;line-height:1.1;max-width:60px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sw{flex:none;width:38px;height:38px;border-radius:19px;border:0;padding:0;cursor:pointer;color:var(--muted);font:inherit;font-size:16px}.sw.none{background:var(--card)}.sw.on{outline:2px solid #f6efe8;outline-offset:2px}
 .ctile{height:196px;padding:0;overflow:hidden}.ctile .trow{display:flex;justify-content:center;align-items:center;gap:6px;padding:16px 10px 0;flex:1}.ctile .ti{flex:1;min-width:0;max-width:56px}.ctile .ti .art{width:100%;height:auto;aspect-ratio:1;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}.ctile .tft{padding:20px 10px 10px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.45))}.ctile .tft b{font-size:15px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ctile small{color:var(--text);opacity:.85}.ctile .like{background:rgba(0,0,0,.35)}
 .tile{position:relative}.tile .dx{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:13px;border:0;background:#e5484d;color:#fff;font-size:13px;line-height:1;padding:0;cursor:pointer;z-index:3}.tile[data-d] b{display:block;padding-right:30px}
+.ptw{position:relative}input.ptitle[type=text]{width:100%;box-sizing:border-box;background:transparent;border:0;border-bottom:0;border-radius:0;padding:2px 28px 6px 0;margin:0;font-family:Unbounded,sans-serif;font-size:24px;font-weight:600;color:var(--text);outline:none}input.ptitle[type=text]:focus{border-bottom:0}.ptw .pen{position:absolute;right:2px;top:6px;color:var(--soft);font-size:18px;pointer-events:none}
 </style>
 </head>
 <body>
@@ -554,7 +555,7 @@ function screenDraft(p) {
 }
 function screenPreview(p) {
   var u = S.ucols[p.id];
-  var h = '<button class="back" id="bk">← Редактировать</button><div><div class="crumb">Предпросмотр</div><h1>' + esc(u.name) + '</h1><div class="muted" style="margin-top:4px">от ' + esc(u.author) + ' · ' + itemsText(u.gifts) + '</div></div>' +
+  var h = '<button class="back" id="bk">← Назад</button><div><div class="crumb">Предпросмотр</div><div class="ptw"><input type="text" id="pn" class="ptitle" maxlength="40" placeholder="Название коллекции" value="' + esc(u.name) + '"><span class="pen">✎</span></div><div class="muted" style="margin-top:4px">от ' + esc(u.author) + ' · ' + itemsText(u.gifts) + '</div></div>' +
     '<div class="muted">Потяните за значок ⠿, чтобы изменить порядок. Крестик убирает из коллекции.</div>' + palette(u) + '<div class="grid3">';
   u.gifts.forEach(function (gid, i) {
     var g = item(gid);
@@ -567,7 +568,8 @@ function screenPreview(p) {
     var prev = stack[stack.length - 2];
     if (prev && prev.s === 'draft' && prev.id === p.id) back(); else { stack[stack.length - 1] = { s: 'draft', id: p.id }; render(); }
   }
-  document.getElementById('bk').onclick = toEdit;
+  document.getElementById('bk').onclick = function () { root('mine'); };
+  document.getElementById('pn').oninput = function () { u.name = this.value; save(); };
   document.getElementById('more').onclick = toEdit;
   Array.prototype.forEach.call(V.querySelectorAll('.rm'), function (b) {
     b.onclick = function () {
@@ -600,6 +602,8 @@ function screenPreview(p) {
     });
   });
   document.getElementById('go').onclick = function () {
+    if (!u.name.trim()) { alertMsg('Введите название коллекции.'); return; }
+    u.name = u.name.trim(); save();
     confirmSheet('Опубликовать «' + u.name + '»?', 'После публикации изменить коллекцию нельзя, можно будет только удалить.', 'Опубликовать', function () { u.draft = false; save(); root('coll'); });
   };
 }
