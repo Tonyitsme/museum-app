@@ -194,6 +194,44 @@ function bindPal(u) {
     };
   });
 }
+var lotLoading = false, lotQueue = [], curAnim = null;
+function loadLottie(cb) {
+  if (window.lottie) return cb(true);
+  lotQueue.push(cb); if (lotLoading) return; lotLoading = true;
+  var sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js';
+  sc.onload = function () { lotQueue.splice(0).forEach(function (f) { f(true); }); };
+  sc.onerror = function () { lotLoading = false; lotQueue.splice(0).forEach(function (f) { f(false); }); };
+  document.head.appendChild(sc);
+}
+function stopAnim() {
+  if (!curAnim) return; var c = curAnim; curAnim = null; c.dead = true;
+  try { if (c.anim) c.anim.destroy(); } catch (e) {}
+  if (c.box && c.box.parentNode) c.box.parentNode.removeChild(c.box);
+  if (c.svg) c.svg.style.visibility = '';
+}
+function playAnim(host, gname, mname) {
+  stopAnim();
+  var svg = host && host.querySelector('svg'); if (!svg) return;
+  var token = { svg: svg }; curAnim = token;
+  loadLottie(function (ok) {
+    if (!ok || token.dead) return;
+    var hr = host.getBoundingClientRect(), sr = svg.getBoundingClientRect();
+    var box = document.createElement('div');
+    box.style.cssText = 'position:absolute;pointer-events:none;left:' + (sr.left - hr.left) + 'px;top:' + (sr.top - hr.top) + 'px;width:' + sr.width + 'px;height:' + sr.height + 'px';
+    host.appendChild(box); token.box = box;
+    var vs = imgVariants(mname), k = 0;
+    (function tryNext() {
+      if (token.dead) return;
+      if (k >= vs.length) { if (curAnim === token) stopAnim(); return; }
+      var url = 'https://cdn.changes.tg/gifts/models/' + encodeURIComponent(gname) + '/lottie/' + encodeURIComponent(vs[k++]) + '.json';
+      var a = lottie.loadAnimation({ container: box, renderer: 'svg', loop: false, autoplay: true, path: url });
+      token.anim = a;
+      a.addEventListener('DOMLoaded', function () { if (!token.dead) svg.style.visibility = 'hidden'; });
+      a.addEventListener('data_failed', function () { try { a.destroy(); } catch (e) {} box.innerHTML = ''; tryNext(); });
+      a.addEventListener('complete', function () { if (curAnim === token) stopAnim(); });
+    })();
+  });
+}
 function imgUrl(g, m) { return 'https://cdn.changes.tg/gifts/models/' + encodeURIComponent(g) + '/png/' + encodeURIComponent(m) + '.png'; }
 function imgVariants(n) {
   var o = [n], add = function (x) { if (o.indexOf(x) < 0) o.push(x); };
@@ -259,7 +297,7 @@ if (tg && tg.BackButton) { tg.BackButton.onClick(back); }
 
 // ---- Модальные окна ----
 var modal = document.getElementById('modal');
-function closeModal() { modal.innerHTML = ''; }
+function closeModal() { stopAnim(); modal.innerHTML = ''; }
 function sheet(html, bind) {
   modal.innerHTML = '<div class="sheet-bg" id="bg"><div class="sheet" id="sh">' + html + '</div></div>';
   document.getElementById('bg').onclick = function (e) { if (e.target.id === 'bg') closeModal(); };
@@ -451,8 +489,9 @@ function screenUcol(p) {
     var it = item(gid), isM = !!it.gid;
     var info = isM ? '<div class="muted" style="text-align:center">' + esc(it.sub) + '</div>' + (it.pct != null ? '<div class="muted" style="text-align:center">Редкость: ' + String(it.pct).replace('.', ',') + '%</div>' : '')
       : (it.models ? '<div class="muted" style="text-align:center">' + it.models.length + ' ' + plural(it.models.length, 'модель', 'модели', 'моделей') + '</div>' : '');
-    sheet('<div style="display:flex;justify-content:center;padding:4px 0"><div class="gift bare" style="width:190px;min-height:190px;cursor:default;' + (u.bg ? bgCss(u.bg) : 'background:var(--bg)') + '">' + art(it, '').replace('<svg ', '<svg style="width:150px;height:150px" ') + '</div></div><h2 style="text-align:center">' + esc(it.name) + '</h2>' + info + '<button class="btn ghost" id="n">Закрыть</button>', function () {
+    sheet('<div style="display:flex;justify-content:center;padding:4px 0"><div class="gift bare" id="sc" style="width:190px;min-height:190px;cursor:default;' + (u.bg ? bgCss(u.bg) : 'background:var(--bg)') + '">' + art(it, '').replace('<svg ', '<svg style="width:150px;height:150px" ') + '</div></div><h2 style="text-align:center">' + esc(it.name) + '</h2>' + info + '<button class="btn ghost" id="n">Закрыть</button>', function () {
       document.getElementById('n').onclick = closeModal;
+      if (isM) playAnim(document.getElementById('sc'), it.sub, it.name);
     });
   });
   var d = document.getElementById('del');
@@ -593,10 +632,11 @@ function screenPick(p) {
   document.getElementById('pdone').onclick = back;
   var rows = V.querySelectorAll('.mrow');
   document.getElementById('mq').oninput = function () { var q = this.value.trim().toLowerCase(); Array.prototype.forEach.call(rows, function (r) { r.style.display = r.getAttribute('data-n').indexOf(q) >= 0 ? '' : 'none'; }); };
-  Array.prototype.forEach.call(rows, function (r) { r.onclick = function () { var id = r.getAttribute('data-mid'), i = arr.indexOf(id); if (i >= 0) arr.splice(i, 1); else arr.push(id); r.classList.toggle('sel'); save(); haptic(); count(); }; });
+  Array.prototype.forEach.call(rows, function (r) { r.onclick = function () { var id = r.getAttribute('data-mid'), i = arr.indexOf(id); if (i >= 0) { arr.splice(i, 1); stopAnim(); } else { arr.push(id); playAnim(r, g.name, MBY[id] ? MBY[id].name : r.querySelector('.mname').textContent); } r.classList.toggle('sel'); save(); haptic(); count(); }; });
 }
 
 function render() {
+  stopAnim();
   var c = cur();
   if (c.s === 'theme' && !S.themes.some(function (x) { return x.id === c.id; })) return root('museum');
   if (c.s === 'col' && !S.cols[c.id]) { stack.pop(); return render(); }
