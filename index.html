@@ -650,8 +650,13 @@ function screenPick(p) {
   Array.prototype.forEach.call(rows, function (r) { r.onclick = function () { var id = r.getAttribute('data-mid'), i = arr.indexOf(id); if (i >= 0) { arr.splice(i, 1); stopAnim(); } else { arr.push(id); playAnim(r, g.name, MBY[id] ? MBY[id].name : r.querySelector('.mname').textContent); } r.classList.toggle('sel'); save(); haptic(); count(); }; });
 }
 
+function setEnterHint(el) { if (el && el.tagName === 'INPUT') el.setAttribute('enterkeyhint', /Поиск/i.test(el.getAttribute('placeholder') || '') ? 'search' : 'done'); }
+document.addEventListener('focusin', function (e) { setEnterHint(e.target); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target && e.target.tagName === 'INPUT') { e.preventDefault(); e.target.blur(); } });
+document.addEventListener('touchmove', function (e) { var a = document.activeElement; if (a && a.tagName === 'INPUT' && e.target !== a) a.blur(); }, { passive: true });
 function render() {
   stopAnim();
+  setTimeout(function () { Array.prototype.forEach.call(document.querySelectorAll('input[type=text]'), setEnterHint); }, 0);
   var c = cur();
   if (c.s === 'theme' && !S.themes.some(function (x) { return x.id === c.id; })) return root('museum');
   if (c.s === 'col' && !S.cols[c.id]) { stack.pop(); return render(); }
