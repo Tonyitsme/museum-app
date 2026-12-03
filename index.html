@@ -56,6 +56,7 @@ nav button.on{background:#b0a59d;color:#141110}
 .pv .hd{position:absolute;top:2px;left:2px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px;touch-action:none;cursor:grab;z-index:2;user-select:none}.pv .rm{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:12px;border:0;background:#141110;color:var(--text);font-size:16px;line-height:1;cursor:pointer;z-index:2;padding:0}.pv.drag{z-index:10;opacity:.92;box-shadow:0 8px 24px rgba(0,0,0,.55)}.pv.over{outline:2px solid var(--accent)}
 .gift{min-height:150px;justify-content:center;gap:7px;padding:10px 6px 12px}.gift .art{width:100%;max-width:92px;height:auto;aspect-ratio:1}.gift .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25;word-break:break-word}.gift .sp{font-size:10px;opacity:.6;text-align:center;line-height:1.2;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;max-width:100%;margin-top:-3px}
 .pal{flex:none;display:flex;gap:8px;overflow-x:auto;padding:8px 6px 12px;-webkit-overflow-scrolling:touch}.swi{flex:none;width:60px;display:flex;flex-direction:column;align-items:center;gap:4px}.swi span{font-size:9px;color:var(--muted);text-align:center;line-height:1.1;max-width:60px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sw{flex:none;width:38px;height:38px;border-radius:19px;border:0;padding:0;cursor:pointer;color:var(--muted);font:inherit;font-size:16px}.sw.none{background:var(--card)}.sw.on{outline:2px solid #f6efe8;outline-offset:2px}
+.ctile{height:196px;padding:0;overflow:hidden}.ctile .trow{display:flex;justify-content:center;align-items:center;gap:6px;padding:16px 10px 0;flex:1}.ctile .ti{flex:1;min-width:0;max-width:56px}.ctile .ti .art{width:100%;height:auto;aspect-ratio:1;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}.ctile .tft{padding:20px 10px 10px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.45))}.ctile .tft b{font-size:15px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ctile small{color:var(--text);opacity:.85}.ctile .like{background:rgba(0,0,0,.35)}
 </style>
 </head>
 <body>
@@ -410,8 +411,9 @@ function picker(c, cid) {
 
 // ===== Вкладка Коллекции: коллекции пользователей, по лайкам =====
 function ucolTile(id) {
-  var u = S.ucols[id], st = stats(u.gifts), liked = !!S.liked[id];
-  return '<div class="tile" data-u="' + id + '"><div><b>' + esc(u.name) + '</b><div class="muted" style="margin-top:2px">от ' + esc(u.author) + '</div>' + '</div><div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;align-items:center"><small>' + itemsText(u.gifts) + '</small><button class="like' + (liked ? ' on' : '') + '" data-like="' + id + '" style="padding:4px 10px">♥ ' + lk(u, id) + '</button></div></div></div>';
+  var u = S.ucols[id], liked = !!S.liked[id];
+  var imgs = u.gifts.slice(0, 3).map(function (gid) { return '<div class="ti">' + art(item(gid)) + '</div>'; }).join('');
+  return '<div class="tile ctile" data-u="' + id + '" style="' + bgCss(u.bg) + '"><div class="trow">' + imgs + '</div><div class="tft"><b>' + esc(u.name) + '</b><div class="muted" style="margin-top:2px;font-size:12px">от ' + esc(u.author) + '</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><small>' + itemsText(u.gifts) + '</small><button class="like' + (liked ? ' on' : '') + '" data-like="' + id + '" style="padding:4px 10px">♥ ' + lk(u, id) + '</button></div></div></div>';
 }
 function bindUTiles() {
   Array.prototype.forEach.call(V.querySelectorAll('[data-u]'), function (el) { el.onclick = function () { go('ucol', { id: el.getAttribute('data-u') }); }; });
