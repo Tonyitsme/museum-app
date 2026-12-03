@@ -53,6 +53,7 @@ nav button.on{background:#b0a59d;color:#141110}
 .pick.sel{outline:2px solid var(--accent)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}.chip{flex:none;border:0;border-radius:999px;padding:8px 14px;background:var(--card);color:var(--muted);font:inherit;font-size:13px;font-weight:700;cursor:pointer}.chip.on{background:#b0a59d;color:#141110}.tag{font-size:12px;color:var(--soft)}.mrow{display:flex;align-items:center;gap:12px;padding:8px;border-radius:14px;background:var(--track);cursor:pointer;touch-action:manipulation}.mrow svg{width:48px;height:48px;flex:none;border-radius:12px;background:var(--card);padding:4px}.mname{flex:1;font-weight:700;font-size:15px}.mchk{display:none;color:var(--green);font-weight:800;font-size:18px}.mrow.sel{outline:2px solid var(--accent)}.mrow.on{outline:2px solid var(--green)}.mrow.sel .mchk,.mrow.on .mchk{display:inline}.mlist{display:flex;flex-direction:column;gap:8px}.stk-top{position:sticky;top:0;z-index:5;margin:0 -16px;padding:10px 16px 8px;background:var(--bg);display:flex;gap:10px;align-items:center}.stk-top input{flex:1;min-width:0}.stk-bot{position:sticky;bottom:0;z-index:5;margin:0 -16px;padding:12px 16px 14px;background:var(--bg);border-top:1px solid var(--track)}.empty{color:var(--muted);font-size:14px;line-height:1.5;padding:8px 0}
 .mlist{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mlist .mrow{position:relative;flex-direction:column;justify-content:center;gap:8px;padding:10px 6px 12px;background:var(--card);border-radius:16px;min-height:132px}.mlist .mrow svg{width:100%;max-width:92px;height:auto;aspect-ratio:1;padding:0;border-radius:0;background:none}.mlist .mname{flex:none;font-size:12px;text-align:center;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}.mlist .mchk{position:absolute;top:6px;right:6px;width:18px;height:18px;border-radius:9px;background:var(--green);color:#141110;font-size:12px;align-items:center;justify-content:center}.mlist .mrow.sel .mchk,.mlist .mrow.on .mchk{display:flex}
+.pv .hd{position:absolute;top:2px;left:2px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px;touch-action:none;cursor:grab;z-index:2;user-select:none}.pv .rm{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:12px;border:0;background:#141110;color:var(--text);font-size:16px;line-height:1;cursor:pointer;z-index:2;padding:0}.pv.drag{z-index:10;opacity:.92;box-shadow:0 8px 24px rgba(0,0,0,.55)}.pv.over{outline:2px solid var(--accent)}
 </style>
 </head>
 <body>
@@ -456,7 +457,53 @@ function screenDraft(p) {
   document.getElementById('pub').onclick = function () {
     if (!u.name.trim()) { alertMsg('Введите название коллекции.'); return; }
     if (!u.gifts.length) { alertMsg('Выберите хотя бы один подарок.'); return; }
-    confirmSheet('Опубликовать «' + u.name.trim() + '»?', 'После публикации изменить коллекцию нельзя, можно будет только удалить.', 'Опубликовать', function () { u.name = u.name.trim(); u.draft = false; save(); root('coll'); });
+    u.name = u.name.trim(); save(); go('preview', { id: p.id });
+  };
+}
+function screenPreview(p) {
+  var u = S.ucols[p.id];
+  var h = '<button class="back" id="bk">← Редактировать</button><div><div class="crumb">Предпросмотр</div><h1>' + esc(u.name) + '</h1><div class="muted" style="margin-top:4px">от ' + esc(u.author) + ' · ' + itemsText(u.gifts) + '</div></div>' +
+    '<div class="muted">Потяните за значок ⠿, чтобы изменить порядок. Крестик убирает из коллекции.</div><div class="grid3">';
+  u.gifts.forEach(function (gid, i) {
+    var g = item(gid);
+    h += '<div class="gift pv" data-i="' + i + '"><span class="hd">⠿</span><button class="rm" data-r="' + i + '" aria-label="Убрать">×</button>' + art(g) + '<div class="nm">' + esc(g.name) + '</div><div class="sp">' + (g.sub ? esc(g.sub) : (g.models ? g.models.length + ' ' + plural(g.models.length, 'модель', 'модели', 'моделей') : '')) + '</div></div>';
+  });
+  h += '</div><button class="btn ghost" id="more">+ Добавить ещё</button><div class="stk-bot"><button class="btn" id="go">Опубликовать</button></div>';
+  V.innerHTML = h;
+  document.getElementById('bk').onclick = back;
+  document.getElementById('more').onclick = back;
+  Array.prototype.forEach.call(V.querySelectorAll('.rm'), function (b) {
+    b.onclick = function () {
+      u.gifts.splice(+b.getAttribute('data-r'), 1); save(); haptic();
+      if (!u.gifts.length) { alertMsg('В коллекции ничего не осталось. Добавьте подарки.'); back(); return; }
+      keepScroll(render);
+    };
+  });
+  Array.prototype.forEach.call(V.querySelectorAll('.hd'), function (hd) {
+    var card = hd.parentNode, i0 = +card.getAttribute('data-i');
+    hd.addEventListener('pointerdown', function (e) {
+      e.preventDefault(); try { hd.setPointerCapture(e.pointerId); } catch (x) {}
+      var sx = e.clientX, sy = e.clientY, st0 = V.scrollTop, over = null;
+      card.classList.add('drag'); haptic();
+      function mv(ev) {
+        card.style.transform = 'translate(' + (ev.clientX - sx) + 'px,' + (ev.clientY - sy + V.scrollTop - st0) + 'px)';
+        var t = null, els = document.elementsFromPoint(ev.clientX, ev.clientY);
+        for (var k = 0; k < els.length; k++) { var c = els[k].closest ? els[k].closest('.pv') : null; if (c && c !== card) { t = c; break; } }
+        if (over && over !== t) over.classList.remove('over');
+        over = t; if (t) t.classList.add('over');
+        if (ev.clientY < 110) V.scrollTop -= 14; else if (ev.clientY > window.innerHeight - 170) V.scrollTop += 14;
+      }
+      function up() {
+        hd.removeEventListener('pointermove', mv); hd.removeEventListener('pointerup', up); hd.removeEventListener('pointercancel', up);
+        var j = over ? +over.getAttribute('data-i') : i0;
+        if (j !== i0) { var x = u.gifts.splice(i0, 1)[0]; u.gifts.splice(j, 0, x); save(); haptic(); }
+        keepScroll(render);
+      }
+      hd.addEventListener('pointermove', mv); hd.addEventListener('pointerup', up); hd.addEventListener('pointercancel', up);
+    });
+  });
+  document.getElementById('go').onclick = function () {
+    confirmSheet('Опубликовать «' + u.name + '»?', 'После публикации изменить коллекцию нельзя, можно будет только удалить.', 'Опубликовать', function () { u.draft = false; save(); root('coll'); });
   };
 }
 
@@ -506,10 +553,10 @@ function render() {
   var c = cur();
   if (c.s === 'theme' && !S.themes.some(function (x) { return x.id === c.id; })) return root('museum');
   if (c.s === 'col' && !S.cols[c.id]) { stack.pop(); return render(); }
-  if ((c.s === 'ucol' || c.s === 'draft') && !S.ucols[c.id]) { stack.pop(); return render(); }
-  if (c.s === 'draft' && !S.ucols[c.id].draft) { stack.pop(); return render(); }
+  if ((c.s === 'ucol' || c.s === 'draft' || c.s === 'preview') && !S.ucols[c.id]) { stack.pop(); return render(); }
+  if ((c.s === 'draft' || c.s === 'preview') && !S.ucols[c.id].draft) { stack.pop(); return render(); }
   if (c.s === 'pick' && (!GBY[c.id] || !GBY[c.id].models || (c.kind === 'u' ? !S.ucols[c.cid] : !S.cols[c.cid]))) { stack.pop(); return render(); }
-  var fn = { pick: screenPick, museum: screenMuseum, theme: screenTheme, col: screenCol, coll: screenColl, ucol: screenUcol, mine: screenMine, draft: screenDraft, gift: screenGift }[c.s];
+  var fn = { pick: screenPick, museum: screenMuseum, theme: screenTheme, col: screenCol, coll: screenColl, ucol: screenUcol, mine: screenMine, draft: screenDraft, preview: screenPreview, gift: screenGift }[c.s];
   fn(c);
   renderNav(); setBack();
 }
