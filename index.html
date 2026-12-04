@@ -400,7 +400,7 @@ function startAnim(host, token, t, fin) {
   box.style.cssText = 'position:absolute;pointer-events:none;left:' + (sr.left - hr.left) + 'px;top:' + (sr.top - hr.top) + 'px;width:' + sr.width + 'px;height:' + sr.height + 'px';
   host.appendChild(box); token.box = box;
   var a;
-  try { a = lottie.loadAnimation({ container: box, renderer: 'svg', loop: false, autoplay: true, animationData: JSON.parse(t) }); } catch (e) { fin(token); return; }
+  try { a = lottie.loadAnimation({ container: box, renderer: 'canvas', loop: false, autoplay: true, animationData: JSON.parse(t), rendererSettings: { clearCanvas: true, dpr: Math.min(2, window.devicePixelRatio || 1) } }); } catch (e) { fin(token); return; }
   token.anim = a;
   a.addEventListener('DOMLoaded', function () { if (!token.dead) svg.style.visibility = 'hidden'; });
   a.addEventListener('complete', function () { fin(token); });
@@ -414,24 +414,35 @@ function playAnim(host, gname, mname) {
   var token = { svg: svg }; curAnim = token;
   runAnim(host, gname, mname, token, function (t) { if (curAnim === t) stopAnim(); });
 }
-// Волна: сначала скачиваем все анимации, потом все запускаются одновременно (первые 12)
+// Волна: сначала скачиваем все анимации, потом играют порциями по 6 (первые 12)
 function playWave(hosts, ids, btn) {
   if (wave) { stopAnim(); return; }
   stopAnim();
   var list = [];
   ids.slice(0, 12).forEach(function (id, i) { var it = item(id); if (it.gid && hosts[i]) list.push({ el: hosts[i], g: it.sub, m: it.name }); });
   if (!list.length) { alertMsg('У этих подарков пока нет анимации.'); return; }
-  var w = wave = { btn: btn, toks: [] }, left = list.length;
+  var w = wave = { btn: btn, toks: [] };
   btn.textContent = '■';
+  var BATCH = 6, bi = 0;
+  function nextBatch() {
+    if (w.dead) return;
+    if (bi >= list.length) { if (wave === w) stopWave(); return; }
+    var batch = list.slice(bi, bi + BATCH); bi += BATCH;
+    var pend = batch.length + 1;
+    function one() { pend--; if (pend <= 0) nextBatch(); }
+    batch.forEach(function (x) {
+      var svg = x.el.querySelector('svg');
+      if (!svg) { one(); return; }
+      var tok = { svg: svg }; w.toks.push(tok);
+      startAnim(x.el, tok, x.data, function (t) { killTok(t); one(); });
+    });
+    one();
+  }
   Promise.all(list.map(function (x) { return lotData(x.g, x.m); }).concat([new Promise(function (r) { loadLottie(r); })])).then(function (r) {
     if (w.dead) return;
-    list.forEach(function (x, i) {
-      var svg = x.el.querySelector('svg');
-      if (!svg) { left--; return; }
-      var tok = { svg: svg }; w.toks.push(tok);
-      startAnim(x.el, tok, r[r.length - 1] ? r[i] : false, function (t) { killTok(t); left--; if (left <= 0 && wave === w) stopWave(); });
-    });
-    if (left <= 0 && wave === w) stopWave();
+    var ok = r[r.length - 1];
+    list.forEach(function (x, i) { x.data = ok ? r[i] : false; });
+    nextBatch();
   });
 }
 function imgUrl(g, m) { return 'https://cdn.changes.tg/gifts/models/' + encodeURIComponent(g) + '/png/' + encodeURIComponent(m) + '.png'; }
