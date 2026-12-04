@@ -400,7 +400,7 @@ function startAnim(host, token, t, fin) {
   box.style.cssText = 'position:absolute;pointer-events:none;left:' + (sr.left - hr.left) + 'px;top:' + (sr.top - hr.top) + 'px;width:' + sr.width + 'px;height:' + sr.height + 'px';
   host.appendChild(box); token.box = box;
   var a;
-  try { a = lottie.loadAnimation({ container: box, renderer: 'canvas', loop: false, autoplay: true, animationData: JSON.parse(t), rendererSettings: { clearCanvas: true, dpr: Math.min(2, window.devicePixelRatio || 1) } }); } catch (e) { fin(token); return; }
+  try { a = lottie.loadAnimation({ container: box, renderer: 'svg', loop: false, autoplay: true, animationData: JSON.parse(t) }); } catch (e) { fin(token); return; }
   token.anim = a;
   a.addEventListener('DOMLoaded', function () { if (!token.dead) svg.style.visibility = 'hidden'; });
   a.addEventListener('complete', function () { fin(token); });
