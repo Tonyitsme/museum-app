@@ -209,8 +209,107 @@ if (!S.cards) S.cards = {};
 if (S.card && S.card.items && S.card.items.length && !Object.keys(S.cards).length) S.cards[uid('k')] = { name: 'Моя карта', authorId: MEID, author: ME, items: S.card.items, likes: 0, draft: true, created: true };
 delete S.card;
 Object.keys(S.ucols || {}).forEach(function (k) { var u = S.ucols[k]; if (u.draft && u.created === undefined && u.gifts.length >= 3 && (u.name || '').trim()) u.created = true; });
-function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
-function uid(p) { return p + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36); }
+// ---- Общий сервер ----
+// Адрес Worker (после настройки Cloudflare). Пока пусто: приложение работает только на этом телефоне.
+var API = 'https://museum-bot.1707727.workers.dev';
+var INIT = (tg && tg.initData) || '';
+var SERVER = !!(API && INIT);
+var booted = !SERVER, bootErr = null, KNOWN = {}, syncTimer = null, syncChain = Promise.resolve(), syncErr = false;
+function api(method, path, body) {
+  return fetch(API + path, { method: method, headers: { 'content-type': 'application/json', 'X-Init-Data': INIT }, body: body ? JSON.stringify(body) : undefined }).then(function (r) {
+    return r.json().catch(function () { return {}; }).then(function (j) {
+      if (!r.ok) { var e = new Error(j.error || 'Ошибка'); e.status = r.status; throw e; }
+      return j;
+    });
+  });
+}
+function errText(e) { return e && e.status ? e.message : 'Нет связи с сервером. Проверьте интернет и повторите.'; }
+function payloadOf(kind, it) {
+  if (kind === 'card') return { name: it.name, data: { items: it.items.map(function (i) { return { id: i.id, x: +i.x.toFixed(4), y: +i.y.toFixed(4), s: +i.s.toFixed(4) }; }) }, created: !!it.created };
+  return { name: it.name, data: { gifts: it.gifts, bg: it.bg || '' }, created: !!it.created };
+}
+function srvItem(it) {
+  if (it.kind === 'card') return { name: it.name, authorId: it.ownerId, author: it.author, nick: it.nick, items: it.data.items || [], likes: it.likes, draft: it.status !== 'published', created: it.created };
+  return { name: it.name, theme: '', authorId: it.ownerId, author: it.author, gifts: it.data.gifts || [], bg: it.data.bg || undefined, likes: it.likes, draft: it.status !== 'published', created: it.created };
+}
+function putSrv(it, mine) {
+  var store = it.kind === 'card' ? S.cards : S.ucols;
+  store[it.id] = srvItem(it);
+  KNOWN[it.id] = { snap: mine ? JSON.stringify(payloadOf(it.kind, store[it.id])) : '', mine: mine };
+  if (it.liked) S.liked[it.id] = 1; else delete S.liked[it.id];
+}
+function applyServer(st, first) {
+  if (first) {
+    ownerMode = !!st.me.isOwner;
+    var keepU = {}, keepC = {}, nu = 0, nc = 0;
+    if (!S.migrated) {
+      Object.keys(S.ucols || {}).forEach(function (id) { var u = S.ucols[id]; if (u.authorId === MEID && u.draft && nu < 3) { keepU[id] = u; nu++; } });
+      Object.keys(S.cards || {}).forEach(function (id) { var c = S.cards[id]; if (c.authorId === MEID && c.draft && nc < 1) { keepC[id] = c; nc++; } });
+    }
+    S.ucols = keepU; S.cards = keepC; S.migrated = true; S.liked = {}; KNOWN = {};
+    st.mine.forEach(function (it) { putSrv(it, true); });
+  } else {
+    ['ucols', 'cards'].forEach(function (k) { Object.keys(S[k]).forEach(function (id) { if (S[k][id].authorId !== MEID) { delete S[k][id]; delete KNOWN[id]; } }); });
+    st.mine.forEach(function (it) {
+      var store = it.kind === 'card' ? S.cards : S.ucols, cur = store[it.id];
+      if (!cur) putSrv(it, true);
+      else if (it.status === 'published') { cur.likes = it.likes; if (it.liked) S.liked[it.id] = 1; else delete S.liked[it.id]; }
+    });
+  }
+  st.pub.forEach(function (it) { putSrv(it, false); });
+}
+function refreshPublic(cb) {
+  if (!SERVER || !booted) return;
+  api('GET', '/api/state').then(function (st) { applyServer(st, false); if (cb) cb(); }).catch(function () {});
+}
+function doSync() {
+  syncErr = false;
+  var jobs = [];
+  Object.keys(KNOWN).forEach(function (id) { if (!S.ucols[id] && !S.cards[id]) jobs.push({ t: 'del', id: id }); });
+  [['col', S.ucols], ['card', S.cards]].forEach(function (pair) {
+    Object.keys(pair[1]).forEach(function (id) {
+      var it = pair[1][id]; if (it.authorId !== MEID) return;
+      if (!KNOWN[id]) jobs.push({ t: 'new', id: id, kind: pair[0], it: it });
+      else if (it.draft && JSON.stringify(payloadOf(pair[0], it)) !== KNOWN[id].snap) jobs.push({ t: 'upd', id: id, kind: pair[0], it: it });
+    });
+  });
+  return jobs.reduce(function (p, j) {
+    return p.then(function () {
+      if (j.t === 'del') return api('DELETE', '/api/item/' + j.id).catch(function (e) { if (!e.status) throw e; }).then(function () { delete KNOWN[j.id]; });
+      var pl = payloadOf(j.kind, j.it), snap = JSON.stringify(pl);
+      if (j.t === 'new') {
+        return api('POST', '/api/item', { id: j.id, kind: j.kind, name: pl.name, data: pl.data, created: pl.created }).then(function () { KNOWN[j.id] = { snap: snap, mine: true }; }, function (e) {
+          if (!e.status) throw e;
+          (j.kind === 'card' ? S.cards : S.ucols)[j.id] && delete (j.kind === 'card' ? S.cards : S.ucols)[j.id];
+          alertMsg(e.message); if (!modal.innerHTML) render();
+        });
+      }
+      return api('PUT', '/api/item/' + j.id, pl).then(function () { KNOWN[j.id].snap = snap; }, function (e) { if (!e.status) throw e; });
+    });
+  }, Promise.resolve()).catch(function () { syncErr = true; setTimeout(queueSync, 6000); });
+}
+function syncNow() { clearTimeout(syncTimer); syncChain = syncChain.then(doSync, doSync); return syncChain; }
+function queueSync() { if (!SERVER) return; clearTimeout(syncTimer); syncTimer = setTimeout(syncNow, 700); }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} queueSync(); }
+function publishItem(kind, id, done) {
+  var it = (kind === 'card' ? S.cards : S.ucols)[id];
+  if (!SERVER) { it.draft = false; save(); done(); return; }
+  syncNow().then(function () {
+    if (syncErr) throw new Error('');
+    return api('POST', '/api/item/' + id + '/publish');
+  }).then(function () { it.draft = false; it.created = true; it.likes = 0; if (KNOWN[id]) KNOWN[id].snap = ''; save(); done(); })
+    .catch(function (e) { alertMsg(e && e.status ? e.message : 'Не удалось опубликовать. Проверьте интернет и повторите.'); });
+}
+function toggleLike(id, after) {
+  var it = S.ucols[id] || S.cards[id];
+  if (!SERVER) { if (S.liked[id]) delete S.liked[id]; else S.liked[id] = 1; save(); haptic(); after(); return; }
+  var was = !!S.liked[id];
+  function flip(on) { if (on) { S.liked[id] = 1; it.likes = (it.likes || 0) + 1; } else { delete S.liked[id]; it.likes = Math.max(0, (it.likes || 0) - 1); } }
+  flip(!was); haptic(); after();
+  api('POST', '/api/item/' + id + '/like').then(function (r) { if (r.liked) S.liked[id] = 1; else delete S.liked[id]; it.likes = r.likes; }, function () { flip(was); })
+    .then(function () { if (!modal.innerHTML) after(); });
+}
+function uid(p) { return p + Date.now().toString(36) + Math.floor(Math.random() * 1e8).toString(36); }
 function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
 function alertMsg(m) { try { tg.showAlert(m); } catch (e) { alert(m); } }
@@ -359,7 +458,7 @@ function stats(list) { var o = 0; list.forEach(function (g) { if (S.owned[g]) o+
 function themeStats(t) { var tot = 0, own = 0; t.cols.forEach(function (cid) { var s = stats(S.cols[cid].gifts); tot += s.total; own += s.owned; }); return { total: tot, owned: own }; }
 function bar(o, t) { return '<div class="bar"><i style="width:' + (t ? Math.round(o / t * 100) : 0) + '%"></i></div>'; }
 function plural(n, a, b, c) { var m = n % 100, k = n % 10; if (m > 10 && m < 20) return c; if (k === 1) return a; if (k >= 2 && k <= 4) return b; return c; }
-function lk(u, id) { return (u.likes || 0) + (S.liked[id] ? 1 : 0); }
+function lk(u, id) { return SERVER ? (u.likes || 0) : (u.likes || 0) + (S.liked[id] ? 1 : 0); }
 function published() { return Object.keys(S.ucols).filter(function (id) { return !S.ucols[id].draft; }); }
 
 // ---- Навигация ----
@@ -369,7 +468,10 @@ var query = '', query2 = '', filter = '', dq = '', mineMode = 'profile', collMod
 function cur() { return stack[stack.length - 1]; }
 function go(s, p) { stack.push(Object.assign({ s: s }, p || {})); render(); }
 function back() { if (stack.length > 1) stack.pop(); render(); }
-function root(t) { tab = t; stack = [{ s: t }]; render(); }
+function root(t) {
+  tab = t; stack = [{ s: t }]; render();
+  if (SERVER && t === 'coll') refreshPublic(function () { var a = document.activeElement; if (tab === 'coll' && cur().s === 'coll' && !modal.innerHTML && !(a && a.tagName === 'INPUT')) keepScroll(render); });
+}
 var TABS = [['museum', 'Museum'], ['coll', 'Коллекции'], ['mine', 'Мои']];
 function renderNav() {
   var nav = document.getElementById('nav');
@@ -539,7 +641,7 @@ function ucolTile(id) {
 }
 function bindUTiles() {
   Array.prototype.forEach.call(V.querySelectorAll('[data-u]'), function (el) { el.onclick = function () { go('ucol', { id: el.getAttribute('data-u') }); }; });
-  Array.prototype.forEach.call(V.querySelectorAll('[data-like]'), function (b) { b.onclick = function (e) { e.stopPropagation(); var id = b.getAttribute('data-like'); if (S.liked[id]) delete S.liked[id]; else S.liked[id] = 1; save(); haptic(); keepScroll(render); }; });
+  Array.prototype.forEach.call(V.querySelectorAll('[data-like]'), function (b) { b.onclick = function (e) { e.stopPropagation(); toggleLike(b.getAttribute('data-like'), function () { keepScroll(render); }); }; });
 }
 function screenColl() {
   if (collMode === 'card') return screenCollCards();
@@ -570,7 +672,7 @@ function screenUcol(p) {
   if (mineC) h += '<button class="btn danger" id="del">Удалить коллекцию</button>';
   V.innerHTML = h;
   document.getElementById('bk').onclick = back;
-  document.getElementById('lk').onclick = function () { if (S.liked[p.id]) delete S.liked[p.id]; else S.liked[p.id] = 1; save(); haptic(); render(); };
+  document.getElementById('lk').onclick = function () { toggleLike(p.id, render); };
   document.getElementById('play').onclick = function () { playWave(V.querySelectorAll('.gift.bare'), u.gifts, this); };
   bindGifts(V, function (gid) {
     var it = item(gid), isM = !!it.gid;
@@ -633,7 +735,7 @@ function screenMine() {
   h += '</div><div class="muted" style="font-weight:700">Опубликованные</div>';
   if (pub.length) h += '<div class="grid2">' + pub.map(ucolTile).join('') + '</div>';
   else h += '<div class="empty">Опубликованных коллекций пока нет. Соберите черновик и опубликуйте его.</div>';
-  h += '<button class="btn ghost" id="own">' + (ownerMode ? '✓ Режим владельца включён (для проверки)' : 'Включить режим владельца (для проверки)') + '</button>';
+  if (!SERVER) h += '<button class="btn ghost" id="own">' + (ownerMode ? '✓ Режим владельца включён (для проверки)' : 'Включить режим владельца (для проверки)') + '</button>';
   V.innerHTML = h;
   bindSeg(function (m) { mineMode = m; });
   document.getElementById('mk').onclick = function () { newDraft('gift'); };
@@ -645,7 +747,51 @@ function screenMine() {
     };
   });
   bindUTiles();
-  document.getElementById('own').onclick = function () { ownerMode = !ownerMode; try { localStorage.setItem('museum-owner', ownerMode ? '1' : '0'); } catch (e) {} render(); };
+  var ownb = document.getElementById('own'); if (ownb) ownb.onclick = function () { ownerMode = !ownerMode; try { localStorage.setItem('museum-owner', ownerMode ? '1' : '0'); } catch (e) {} render(); };
+}
+
+// ===== Фильтр названий =====
+// Слова записаны обычными буквами. ^ в начале = начало слова, $ в конце = конец слова, без знаков = внутри текста без пробелов.
+var BAD_STRONG = ['хуй', 'хуя', 'хую', 'пизд', 'бляд', 'блят', 'мудак', 'мудил', 'мудоз', 'залуп', 'гандон', 'пидор', 'пидар', 'пидрас', 'говн', 'долбоеб', 'долбаеб', 'довбоеб', 'долбойоб', 'довбойоб', 'хуесос', 'fuck', 'bitch', 'asshole', 'motherfuck', 'bullshit', 'cocksuck', 'dickhead', 'faggot', 'nigga', 'nigger', 'whore', 'swastik', 'свастик', 'hitler', 'гитлер', 'блдь', 'блять', 'пзд', 'сука', 'сучка', 'ниггер', 'нигга', 'nigg'];
+var BAD_TOKEN = ['^хуе', '^хуи', '^хуя', '^еба', '^ебу', '^ебл', '^ебн', '^еби', '^ебо', '^заеб', '^выеб', '^уеб', '^съеб', '^сьеб', '^поеб', '^наеб', '^доеб', '^объеб', '^разъеб', '^проеб', '^отъеб', '^приеб', '^переб', '^йоб', '^сука', '^суки', '^суке', '^суку', '^сучк', '^сучар', '^сучь', '^жоп', '^дроч', '^трах', '^курв', '^гнид', '^падл', '^сволоч', '^срак', '^срань', '^сран', '^срат', '^чмо$', '^мраз', '^ублюд', '^урод$', '^уроды$', '^дебил', '^кретин', '^дегенерат', '^даун$', '^даунь', '^шлюх', '^шалав', '^проститут', '^гомик', '^гомосек', '^педик', '^педераст', '^жид$', '^жиды$', '^жидо', '^хач$', '^хачи$', '^чурк', '^хохол', '^кацап', '^москал', '^рагул', '^негр$', '^секс', '^порн', '^наркот', '^кокаин', '^героин', '^гашиш', '^cunt', '^pussy$', '^pussies$', '^slut', '^bastard', '^retard$', '^retarded$', '^retards$', '^nazi$', '^nazis$', '^porn', '^sex$', '^sexy$', '^xxx$', '^cocaine', '^heroin', '^cum$', '^cumshot', '^dildo', '^penis$', '^vagina$', '^rape', '^rapist', '^kike$', '^chink$', '^spic$', '^tranny', '^fag$', '^fags$', '^dyke$', '^wetback'];
+var BAD_LAT = ['^suka$', '^suki$', '^sukin', '^ebat', '^ebal$', '^ebany', '^zaeb', '^naeb', '^ebis', '^jopa$', '^zhopa$', '^zopa$', '^hujnya', '^huynya', '^huinya', '^pidoras', '^dolboeb'];
+function badRegex(list) {
+  return list.map(function (w) {
+    var a = w[0] === '^', z = w[w.length - 1] === '$', t = w.replace(/^\^|\$$/g, '');
+    return { re: new RegExp((a ? '^' : '') + t.split('').map(function (ch) { return ch + '+'; }).join('') + (z ? '$' : '')), tok: a || z };
+  });
+}
+var BAD_S = badRegex(BAD_STRONG), BAD_T = badRegex(BAD_TOKEN), BAD_L = badRegex(BAD_LAT);
+var HOMO_CYR = { a: 'а', b: 'в', c: 'с', e: 'е', h: 'н', k: 'к', m: 'м', o: 'о', p: 'р', t: 'т', x: 'х', y: 'у', u: 'и', i: 'и', r: 'г', n: 'п' };
+var PHON = { a: 'а', b: 'б', v: 'в', g: 'г', d: 'д', e: 'е', z: 'з', i: 'и', j: 'й', k: 'к', l: 'л', m: 'м', n: 'н', o: 'о', p: 'п', r: 'р', s: 'с', t: 'т', u: 'у', f: 'ф', h: 'х', x: 'х', c: 'к', y: 'й', w: 'в', q: 'к' };
+var CYR_LAT = { 'а': 'a', 'в': 'b', 'с': 'c', 'е': 'e', 'н': 'h', 'к': 'k', 'м': 'm', 'о': 'o', 'р': 'p', 'т': 't', 'х': 'x', 'у': 'y', 'і': 'i', 'и': 'i' };
+function nameVariants(raw) {
+  var t = String(raw).toLowerCase().replace(/ё/g, 'е').replace(/і/g, 'и').replace(/ї/g, 'и').replace(/є/g, 'е').replace(/ґ/g, 'г').replace(/’|'|`/g, '');
+  var lat = t.replace(/[@$!|]/g, function (c) { return { '@': 'a', '$': 's', '!': 'i', '|': 'i' }[c]; });
+  function digits(s, m) { return s.replace(/[0-9]/g, function (d) { return m[d] || d; }); }
+  var dc = { 0: 'о', 3: 'з', 4: 'ч', 6: 'б', 1: 'и' }, dl = { 0: 'o', 1: 'i', 3: 'e', 4: 'a', 5: 's', 7: 't', 8: 'b' };
+  var tr = lat.replace(/shch/g, 'щ').replace(/zh/g, 'ж').replace(/kh/g, 'х').replace(/ts/g, 'ц').replace(/ch/g, 'ч').replace(/sh/g, 'ш').replace(/ya/g, 'я').replace(/yu/g, 'ю').replace(/yo/g, 'е').replace(/ye/g, 'е');
+  var v = [];
+  v.push(digits(t, dc));
+  v.push(digits(lat, dc).replace(/[a-z]/g, function (c) { return HOMO_CYR[c] || c; }));
+  v.push(digits(tr, dc).replace(/[a-z]/g, function (c) { return PHON[c] || c; }));
+  v.push(digits(lat, dl));
+  v.push(digits(lat, dl).replace(/[а-я]/g, function (c) { return CYR_LAT[c] || c; }));
+  return v;
+}
+function badName(raw) {
+  var s = String(raw || '');
+  if (/(https?:|www\.|t\.me|tg:\/\/|@\s*[a-z0-9_]{3,}|\b[a-z0-9-]+\.(com|ru|ua|net|org|me|io|xyz|ly|gg|tv|cc|info|bot|app|link|site|shop|store|online)\b)/i.test(s)) return true;
+  if (/1488|14\/88/.test(s)) return true;
+  var vs = nameVariants(s);
+  for (var i = 0; i < vs.length; i++) {
+    var v = vs[i], toks = v.split(/[^a-zа-я0-9]+/).filter(Boolean), flat = v.replace(/[^a-zа-я]/g, '');
+    for (var j = 0; j < BAD_S.length; j++) if (BAD_S[j].re.test(flat)) return true;
+    if (i === 2) continue;
+    for (var k = 0; k < BAD_T.length; k++) for (var q = 0; q < toks.length; q++) if (BAD_T[k].re.test(toks[q])) return true;
+    if (i === 3) for (var l = 0; l < BAD_L.length; l++) for (var q2 = 0; q2 < toks.length; q2++) if (BAD_L[l].re.test(toks[q2])) return true;
+  }
+  return false;
 }
 
 // ===== Card: карты с подарками =====
@@ -701,7 +847,7 @@ function bindCardTiles() {
       confirmSheet('Удалить черновик «' + (c.name || 'Без названия') + '»?', 'Это действие нельзя отменить.', 'Удалить', function () { delete S.cards[id]; save(); haptic(); render(); });
     };
   });
-  Array.prototype.forEach.call(V.querySelectorAll('[data-like]'), function (b) { b.onclick = function (e) { e.stopPropagation(); var id = b.getAttribute('data-like'); if (S.liked[id]) delete S.liked[id]; else S.liked[id] = 1; save(); haptic(); keepScroll(render); }; });
+  Array.prototype.forEach.call(V.querySelectorAll('[data-like]'), function (b) { b.onclick = function (e) { e.stopPropagation(); toggleLike(b.getAttribute('data-like'), function () { keepScroll(render); }); }; });
   fitMinis();
 }
 function screenMineCards() {
@@ -736,7 +882,7 @@ function screenCardView(p) {
     cardStage(c, true) + (mineC ? '<button class="btn danger" id="del">Удалить карту</button>' : '');
   V.innerHTML = h;
   document.getElementById('bk').onclick = back;
-  document.getElementById('lk').onclick = function () { if (S.liked[p.id]) delete S.liked[p.id]; else S.liked[p.id] = 1; save(); haptic(); render(); };
+  document.getElementById('lk').onclick = function () { toggleLike(p.id, render); };
   document.getElementById('play').onclick = function () { if (c.items.length) playWave(V.querySelectorAll('#cardx .ci'), cardIds(p.id), this); };
   var d = document.getElementById('del');
   if (d) d.onclick = function () { confirmSheet('Удалить карту «' + c.name + '»?', 'Это нельзя отменить.', 'Удалить', function () { delete S.cards[p.id]; save(); back(); }); };
@@ -751,8 +897,9 @@ function screenCardPrev(p) {
   document.getElementById('play').onclick = function () { playWave(V.querySelectorAll('#cardx .ci'), cardIds(p.id), this); };
   document.getElementById('more').onclick = function () { stack[stack.length - 1] = { s: 'cardedit', id: p.id }; render(); };
   document.getElementById('go').onclick = function () {
+    if (badName(c.name)) { alertMsg('Это название недоступно, измените его.'); return; }
     if (!c.items.length) { alertMsg('Добавьте на карту хотя бы один подарок.'); return; }
-    confirmSheet('Опубликовать карту «' + c.name + '»?', 'После публикации изменить карту нельзя, можно будет только удалить.', 'Опубликовать', function () { c.draft = false; save(); collMode = 'card'; root('coll'); });
+    confirmSheet('Опубликовать карту «' + c.name + '»?', 'После публикации изменить карту нельзя, можно будет только удалить.', 'Опубликовать', function () { publishItem('card', p.id, function () { collMode = 'card'; root('coll'); }); });
   };
 }
 function screenCardEdit(p) {
@@ -990,9 +1137,10 @@ function screenPreview(p) {
   });
   document.getElementById('go').onclick = function () {
     if (!u.name.trim()) { alertMsg('Введите название коллекции.'); return; }
+    if (badName(u.name)) { alertMsg('Это название недоступно, измените его.'); return; }
     if (u.gifts.length < 3) { alertMsg('Нужно минимум 3 карточки. Сейчас: ' + u.gifts.length + '. Добавьте ещё.'); return; }
     u.name = u.name.trim(); save();
-    confirmSheet('Опубликовать «' + u.name + '»?', 'После публикации изменить коллекцию нельзя, можно будет только удалить.', 'Опубликовать', function () { u.draft = false; save(); root('coll'); });
+    confirmSheet('Опубликовать «' + u.name + '»?', 'После публикации изменить коллекцию нельзя, можно будет только удалить.', 'Опубликовать', function () { publishItem('col', p.id, function () { collMode = 'gift'; root('coll'); }); });
   };
 }
 
@@ -1062,6 +1210,11 @@ document.addEventListener('touchmove', function (e) { if (e.touches && e.touches
 document.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target && e.target.tagName === 'INPUT') { e.preventDefault(); e.target.blur(); } });
 document.addEventListener('touchmove', function (e) { var a = document.activeElement; if (a && a.tagName === 'INPUT' && e.target !== a) a.blur(); }, { passive: true });
 function render() {
+  if (!booted) {
+    V.innerHTML = '<div class="empty" style="text-align:center;padding-top:40px">' + (bootErr ? esc(bootErr) + '<br><br><button class="btn" id="retry">Повторить</button>' : 'Загрузка…') + '</div>';
+    var rb = document.getElementById('retry'); if (rb) rb.onclick = function () { bootErr = null; render(); boot(); };
+    return;
+  }
   stopAnim();
   setTimeout(function () { Array.prototype.forEach.call(document.querySelectorAll('input[type=text]'), setEnterHint); }, 0);
   var c = cur();
@@ -1078,7 +1231,14 @@ function render() {
   try { if (tg) tg.disableVerticalSwipes(); } catch (e) {}
   renderNav(); setBack();
 }
+function boot() {
+  api('GET', '/api/state').then(function (st) { applyServer(st, true); booted = true; save(); render(); }, function (e) {
+    bootErr = e && e.status ? e.message : 'Нет связи с сервером.'; render();
+  });
+}
+document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && SERVER && booted && tab === 'coll') refreshPublic(function () { var a = document.activeElement; if (cur().s === 'coll' && !modal.innerHTML && !(a && a.tagName === 'INPUT')) keepScroll(render); }); else if (document.visibilityState === 'hidden' && SERVER && booted) syncNow(); });
 render();
+if (SERVER) boot();
 try {
   fetch('models.txt?t=' + Date.now()).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
     if (t) { parseModels(t); if (!modal.innerHTML) render(); }
