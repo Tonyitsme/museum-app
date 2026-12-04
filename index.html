@@ -369,6 +369,7 @@ function killTok(c) {
 var wave = null;
 function stopWave() {
   if (!wave) return; var w = wave; wave = null; w.dead = true;
+  if (w.obs) { try { w.obs.disconnect(); } catch (e) {} }
   (w.toks || []).forEach(killTok);
   if (w.btn) w.btn.textContent = '▶\uFE0E';
 }
@@ -414,36 +415,41 @@ function playAnim(host, gname, mname) {
   var token = { svg: svg }; curAnim = token;
   runAnim(host, gname, mname, token, function (t) { if (curAnim === t) stopAnim(); });
 }
-// Волна: сначала скачиваем все анимации, потом играют порциями по 6 (первые 12)
+// Волна: играют только видимые на экране подарки, не больше 6 одновременно; остальные стартуют по мере освобождения и прокрутки (первые 12)
 function playWave(hosts, ids, btn) {
   if (wave) { stopAnim(); return; }
   stopAnim();
   var list = [];
   ids.slice(0, 12).forEach(function (id, i) { var it = item(id); if (it.gid && hosts[i]) list.push({ el: hosts[i], g: it.sub, m: it.name }); });
   if (!list.length) { alertMsg('У этих подарков пока нет анимации.'); return; }
-  var w = wave = { btn: btn, toks: [] };
+  var w = wave = { btn: btn, toks: [], obs: null }, running = 0, queue = [], MAXC = 6;
   btn.textContent = '■';
-  var BATCH = 6, bi = 0;
-  function nextBatch() {
+  function visible(el) { var r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight - 60 && r.width > 0; }
+  function pump() {
     if (w.dead) return;
-    if (bi >= list.length) { if (wave === w) stopWave(); return; }
-    var batch = list.slice(bi, bi + BATCH); bi += BATCH;
-    var pend = batch.length + 1;
-    function one() { pend--; if (pend <= 0) nextBatch(); }
-    batch.forEach(function (x) {
-      var svg = x.el.querySelector('svg');
-      if (!svg) { one(); return; }
-      var tok = { svg: svg }; w.toks.push(tok);
-      startAnim(x.el, tok, x.data, function (t) { killTok(t); one(); });
-    });
-    one();
+    while (running < MAXC && queue.length) {
+      (function (it) {
+        running++;
+        if (w.obs) try { w.obs.unobserve(it.x.el); } catch (e) {}
+        runAnim(it.x.el, it.x.g, it.x.m, it.tok, function (t) { killTok(t); running--; pump(); });
+      })(queue.shift());
+    }
+    if (running <= 0 && !queue.length && wave === w) stopWave();
   }
-  Promise.all(list.map(function (x) { return lotData(x.g, x.m); }).concat([new Promise(function (r) { loadLottie(r); })])).then(function (r) {
-    if (w.dead) return;
-    var ok = r[r.length - 1];
-    list.forEach(function (x, i) { x.data = ok ? r[i] : false; });
-    nextBatch();
-  });
+  function enqueue(it) { if (it.q || w.dead) return; it.q = true; queue.push(it); pump(); }
+  var items = [];
+  list.forEach(function (x) { var svg = x.el.querySelector('svg'); if (!svg) return; var tok = { svg: svg }; w.toks.push(tok); items.push({ x: x, tok: tok, q: false }); });
+  if (!items.length) { stopWave(); return; }
+  var vis = items.filter(function (it) { return visible(it.x.el); });
+  if (!vis.length) vis = [items[0]];
+  if (window.IntersectionObserver) {
+    w.obs = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (!e.isIntersecting) return; items.forEach(function (it) { if (it.x.el === e.target) enqueue(it); }); });
+    }, { threshold: 0.2 });
+    items.forEach(function (it) { if (vis.indexOf(it) < 0) w.obs.observe(it.x.el); });
+  }
+  vis.forEach(function (it) { it.q = true; queue.push(it); });
+  pump();
 }
 function imgUrl(g, m) { return 'https://cdn.changes.tg/gifts/models/' + encodeURIComponent(g) + '/png/' + encodeURIComponent(m) + '.png'; }
 function imgVariants(n) {
@@ -945,8 +951,8 @@ function screenCardView(p) {
     '<div style="display:flex;justify-content:space-between;align-items:center"><div class="muted">' + c.items.length + ' ' + plural(c.items.length, 'подарок', 'подарка', 'подарков') + '</div><div style="display:flex;gap:8px;align-items:center"><button class="playb" id="play" aria-label="Воспроизвести">▶&#xFE0E;</button><button class="like' + (liked ? ' on' : '') + '" id="lk">♥ ' + lk(c, p.id) + '</button></div></div>' +
     cardStage(c, true) + (isAdmin() ? '<button class="btn ' + (c.museum ? 'ghost' : '') + '" id="mus">' + (c.museum ? 'Убрать из Museum' : 'Добавить в Museum') + '</button>' : '') + (mineC ? '<button class="btn danger" id="del">Удалить карту</button>' : '');
   V.innerHTML = h;
-  prefetchLot(cardIds(p.id));
   document.getElementById('bk').onclick = back;
+  prefetchLot(cardIds(p.id));
   var mus = document.getElementById('mus');
   if (mus) mus.onclick = function () {
     if (c.museum) confirmSheet('Убрать «' + c.name + '» из Museum?', 'Карта вернётся в «Коллекции».', 'Убрать', function () { toggleMuseum(p.id, false, function () { stack = [{ s: 'coll' }]; tab = 'coll'; collMode = 'card'; render(); }); });
