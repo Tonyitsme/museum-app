@@ -50,7 +50,21 @@ nav button.on{background:#b0a59d;color:#141110}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .stat{background:var(--card);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:2px}
 .stat b{font-family:Unbounded,sans-serif;font-size:20px;font-weight:600}
-.pick.sel{outline:2px solid var(--accent)}.playb{flex:none;width:40px;height:40px;border-radius:20px;border:0;background:var(--card);color:var(--text);font-size:16px;line-height:1;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}.gift .tick,.mlist .mchk{min-width:18px;width:auto;padding:0 5px;box-sizing:border-box}.mn{position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:14px;border:0;background:#141110;color:var(--text);font-size:19px;line-height:1;padding:0;cursor:pointer;z-index:2}.mlist .mrow.sel .mchk{display:flex}
+.pick.sel{outline:2px solid var(--accent)}.seg{display:flex;background:var(--card);border-radius:14px;padding:4px;gap:4px}.seg button{flex:1;border:0;background:none;color:var(--muted);font:inherit;font-size:14px;font-weight:700;padding:9px;border-radius:11px;cursor:pointer}.seg button.on{background:#b0a59d;color:#141110}
+.stage{position:relative;margin:0 -16px;padding:70px 36px;background:repeating-linear-gradient(45deg,#17130f,#17130f 12px,#191511 12px,#191511 24px);user-select:none;-webkit-user-select:none}
+.cardx{position:relative;width:100%;aspect-ratio:1.6/1;border-radius:26px;background:radial-gradient(circle at 25% 15%,#52b6ff,#1f7df0 55%,#1665d6);box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.cdec{position:absolute;inset:0;border-radius:26px;overflow:hidden;pointer-events:none}
+.camt{position:absolute;left:7%;top:38%;display:flex;align-items:center;gap:6px;color:#d8f1ff}.camt b{font-size:15px;letter-spacing:.5px;opacity:.9}
+.cusd{position:absolute;left:8%;top:56%}
+.spoil{display:inline-block;border-radius:6px;background:radial-gradient(circle,rgba(255,255,255,.95) 0 1px,transparent 1.6px) 0 0/5px 5px,radial-gradient(circle,rgba(255,255,255,.7) 0 .8px,transparent 1.4px) 2px 3px/7px 7px,rgba(255,255,255,.22);animation:spo 1.4s steps(6) infinite}
+@keyframes spo{from{background-position:0 0,2px 3px,0 0}to{background-position:5px 5px,9px 10px,0 0}}
+.cqr{position:absolute;right:11%;top:52%;width:38px;height:38px;border-radius:10px;background:#eef3fb;display:flex;align-items:center;justify-content:center}
+.cnick{position:absolute;left:6%;bottom:6%;font-size:12px;font-weight:700;color:#fff}
+.cedge{position:absolute;right:3px;top:8%;bottom:8%;writing-mode:vertical-rl;font:600 6.5px ui-monospace,Menlo,monospace;letter-spacing:1.2px;color:rgba(255,255,255,.4);display:flex;align-items:center}
+.spk{position:absolute;width:10px;height:10px;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:.9}.spk.s2{width:6px;height:6px;opacity:.6}
+.ci{position:absolute;touch-action:none;cursor:grab;z-index:3;-webkit-touch-callout:none}.ci svg{width:100%;height:auto;aspect-ratio:1;display:block;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}.ci.sel{outline:2px dashed #fff;outline-offset:4px;border-radius:12px;z-index:4}
+.cx{position:absolute;top:-16px;right:-16px;width:28px;height:28px;border-radius:14px;border:0;background:#141110;color:#fff;font-size:18px;line-height:1;padding:0;cursor:pointer;z-index:5}
+.playb{flex:none;width:40px;height:40px;border-radius:20px;border:0;background:var(--card);color:var(--text);font-size:16px;line-height:1;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}.gift .tick,.mlist .mchk{min-width:18px;width:auto;padding:0 5px;box-sizing:border-box}.mn{position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:14px;border:0;background:#141110;color:var(--text);font-size:19px;line-height:1;padding:0;cursor:pointer;z-index:2}.mlist .mrow.sel .mchk{display:flex}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}.chip{flex:none;border:0;border-radius:999px;padding:8px 14px;background:var(--card);color:var(--muted);font:inherit;font-size:13px;font-weight:700;cursor:pointer}.chip.on{background:#b0a59d;color:#141110}.tag{font-size:12px;color:var(--soft)}.mrow{display:flex;align-items:center;gap:12px;padding:8px;border-radius:14px;background:var(--track);cursor:pointer;touch-action:manipulation}.mrow svg{width:48px;height:48px;flex:none;border-radius:12px;background:var(--card);padding:4px}.mname{flex:1;font-weight:700;font-size:15px}.mchk{display:none;color:var(--green);font-weight:800;font-size:18px}.mrow.sel{outline:2px solid var(--accent)}.mrow.on{outline:2px solid var(--green)}.mrow.sel .mchk,.mrow.on .mchk{display:inline}.mlist{display:flex;flex-direction:column;gap:8px}.stk-top{position:sticky;top:0;z-index:5;margin:0 -16px;padding:10px 16px 8px;background:var(--bg);display:flex;gap:10px;align-items:center}.stk-top input{flex:1;min-width:0}.stk-bot{position:sticky;bottom:0;z-index:5;margin:0 -16px;padding:12px 16px 14px;background:var(--bg);border-top:1px solid var(--track)}.empty{color:var(--muted);font-size:14px;line-height:1.5;padding:8px 0}
 .mlist{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mlist .mrow{position:relative;flex-direction:column;justify-content:center;gap:8px;padding:10px 6px 12px;background:var(--card);border-radius:16px;min-height:132px}.mlist .mrow svg{width:100%;max-width:92px;height:auto;aspect-ratio:1;padding:0;border-radius:0;background:none}.mlist .mname{flex:none;font-size:12px;text-align:center;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}.mlist .mchk{position:absolute;top:6px;right:6px;width:18px;height:18px;border-radius:9px;background:var(--green);color:#141110;font-size:12px;align-items:center;justify-content:center}.mlist .mrow.sel .mchk,.mlist .mrow.on .mchk{display:flex}
 .pv .hd{position:absolute;top:2px;left:2px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px;touch-action:none;cursor:grab;z-index:2;user-select:none}.pv .rm{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:12px;border:0;background:#141110;color:var(--text);font-size:16px;line-height:1;cursor:pointer;z-index:2;padding:0}.pv.drag{z-index:10;opacity:.92;box-shadow:0 8px 24px rgba(0,0,0,.55)}.pv.over{outline:2px solid var(--accent)}
@@ -72,6 +86,7 @@ if (tg) { try { tg.ready(); tg.expand(); } catch (e) {} }
 var user = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || {};
 var ME = user.first_name || 'Вы';
 var MEID = user.id ? String(user.id) : 'local';
+var NICK = user.username ? '@' + user.username : ME;
 // Сюда позже впишем ваш Telegram ID: только он сможет менять вкладку Museum.
 var ADMIN_IDS = [];
 var ownerMode = false;
@@ -178,6 +193,7 @@ function seed() {
 var S;
 try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
 if (!S || !S.themes) S = seed();
+if (!S.card || !S.card.items) S.card = { items: [] };
 Object.keys(S.ucols || {}).forEach(function (k) { var u = S.ucols[k]; if (u.draft && u.created === undefined && u.gifts.length >= 3 && (u.name || '').trim()) u.created = true; });
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function uid(p) { return p + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36); }
@@ -335,7 +351,7 @@ function published() { return Object.keys(S.ucols).filter(function (id) { return
 // ---- Навигация ----
 var stack = [{ s: 'museum' }];
 var tab = 'museum';
-var query = '', query2 = '', filter = '', dq = '';
+var query = '', query2 = '', filter = '', dq = '', mineMode = 'profile', kq = '';
 function cur() { return stack[stack.length - 1]; }
 function go(s, p) { stack.push(Object.assign({ s: s }, p || {})); render(); }
 function back() { if (stack.length > 1) stack.pop(); render(); }
@@ -560,12 +576,15 @@ function newDraft() {
     var id = uid('u'); S.ucols[id] = { name: n, theme: '', authorId: MEID, author: ME, gifts: [], likes: 0, draft: true }; save(); tab = 'mine'; stack = [{ s: 'mine' }, { s: 'draft', id: id }]; render();
   });
 }
+function segHtml() { return '<div class="seg"><button data-m="profile" class="' + (mineMode === 'profile' ? 'on' : '') + '">Profile</button><button data-m="card" class="' + (mineMode === 'card' ? 'on' : '') + '">Card</button></div>'; }
+function bindSeg() { Array.prototype.forEach.call(V.querySelectorAll('.seg button'), function (b) { b.onclick = function () { mineMode = b.getAttribute('data-m'); render(); }; }); }
 function screenMine() {
+  if (mineMode === 'card') return screenCard();
   var mine = Object.keys(S.ucols).filter(function (id) { return S.ucols[id].authorId === MEID; });
   var drafts = mine.filter(function (id) { return S.ucols[id].draft; });
   var pub = mine.filter(function (id) { return !S.ucols[id].draft; });
   var likes = pub.reduce(function (a, id) { return a + lk(S.ucols[id], id); }, 0);
-  var h = '<h1>Мои коллекции</h1><div class="stats"><div class="stat"><b>' + pub.length + '</b><span class="muted">опубликовано</span></div><div class="stat"><b>' + drafts.length + '</b><span class="muted">черновиков</span></div><div class="stat"><b>' + likes + '</b><span class="muted">лайков</span></div></div>';
+  var h = segHtml() + '<h1>Мои коллекции</h1><div class="stats"><div class="stat"><b>' + pub.length + '</b><span class="muted">опубликовано</span></div><div class="stat"><b>' + drafts.length + '</b><span class="muted">черновиков</span></div><div class="stat"><b>' + likes + '</b><span class="muted">лайков</span></div></div>';
   h += '<div class="muted" style="font-weight:700">Черновики</div><div class="grid2"><div class="tile add" id="mk" style="height:150px"><span>+</span>Новый черновик</div>';
   drafts.forEach(function (id) { var u = S.ucols[id]; h += '<div class="tile" data-d="' + id + '"><button class="dx" data-dx="' + id + '" aria-label="Удалить черновик">✕</button><div><b>' + esc(u.name || 'Без названия') + '</b><div class="tag">Черновик</div></div><small>' + u.gifts.length + ' ' + plural(u.gifts.length, 'подарок', 'подарка', 'подарков') + '</small></div>'; });
   h += '</div><div class="muted" style="font-weight:700">Опубликованные</div>';
@@ -573,6 +592,7 @@ function screenMine() {
   else h += '<div class="empty">Опубликованных коллекций пока нет. Соберите черновик и опубликуйте его.</div>';
   h += '<button class="btn ghost" id="own">' + (ownerMode ? '✓ Режим владельца включён (для проверки)' : 'Включить режим владельца (для проверки)') + '</button>';
   V.innerHTML = h;
+  bindSeg();
   document.getElementById('mk').onclick = newDraft;
   Array.prototype.forEach.call(V.querySelectorAll('[data-d]'), function (el) { el.onclick = function () { var id = el.getAttribute('data-d'); go(S.ucols[id].created && S.ucols[id].gifts.length ? 'preview' : 'draft', { id: id }); }; });
   Array.prototype.forEach.call(V.querySelectorAll('[data-dx]'), function (b) {
@@ -583,6 +603,145 @@ function screenMine() {
   });
   bindUTiles();
   document.getElementById('own').onclick = function () { ownerMode = !ownerMode; try { localStorage.setItem('museum-owner', ownerMode ? '1' : '0'); } catch (e) {} render(); };
+}
+
+// ===== Card: карта с подарками =====
+var CMAX = 10, CPOS = [[.02, .04], [.36, .08], [.68, .02], [.04, .5], [.38, .46], [.7, .52], [.2, .28], [.52, .25], [.1, .7], [.6, .68]];
+function cardIds() { return S.card.items.map(function (i) { return i.id; }); }
+function addCardItem(id) {
+  if (S.card.items.length >= CMAX) { alertMsg('На карте не больше ' + CMAX + ' подарков.'); return false; }
+  var ps = CPOS[S.card.items.length % CPOS.length];
+  S.card.items.push({ id: id, x: ps[0], y: ps[1], s: 0.26 }); save(); return true;
+}
+function delCardItem(id) {
+  for (var i = S.card.items.length - 1; i >= 0; i--) if (S.card.items[i].id === id) { S.card.items.splice(i, 1); break; }
+  save();
+}
+function screenCard() {
+  var items = S.card.items;
+  var h = segHtml() + '<div style="display:flex;justify-content:space-between;align-items:center"><h1>Моя карта</h1><button class="playb" id="play" aria-label="Воспроизвести">▶&#xFE0E;</button></div>' +
+    '<div class="stage" id="stage"><div class="cardx" id="cardx"><div class="cdec">' +
+    '<i class="spk" style="left:12%;top:10%"></i><i class="spk s2" style="left:44%;top:6%"></i><i class="spk" style="left:72%;top:22%"></i><i class="spk s2" style="left:30%;top:84%"></i><i class="spk" style="left:6%;top:62%"></i>' +
+    '<div class="camt"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 2l9 8-9 12L3 10z" fill="#d8f1ff"/><path d="M12 2l9 8H3z" fill="#fff"/></svg><span class="spoil" style="width:64px;height:20px"></span><b>GRAM</b></div>' +
+    '<div class="cusd"><span class="spoil" style="width:46px;height:11px"></span></div>' +
+    '<div class="cqr"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#9db4d0" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM19 19h2v2h-2z"/></svg></div>' +
+    '<div class="cnick">✦ ' + esc(NICK) + '</div><div class="cedge">MUSEUM · GIFT · CARD</div></div>';
+  items.forEach(function (it) {
+    h += '<div class="ci" style="left:' + it.x * 100 + '%;top:' + it.y * 100 + '%;width:' + it.s * 100 + '%">' + art(item(it.id)) + '</div>';
+  });
+  h += '</div></div>';
+  h += items.length ? '<div class="muted">Двигайте подарок пальцем, двумя пальцами меняйте размер. Нажмите на подарок, и появится «×», чтобы убрать его.</div>' : '<div class="empty">Карта пока пустая. Добавьте подарки и расположите их как хотите.</div>';
+  h += '<button class="btn" id="addc">+ Подарок · ' + items.length + ' из ' + CMAX + '</button>' + (items.length ? '<button class="btn ghost" id="clr">Очистить карту</button>' : '');
+  V.innerHTML = h;
+  bindSeg();
+  var stage = document.getElementById('stage'), card = document.getElementById('cardx');
+  function els() { return Array.prototype.slice.call(card.querySelectorAll('.ci')); }
+  els().forEach(function (e, i) { e.__it = items[i]; });
+  function rect() { return card.getBoundingClientRect(); }
+  function place(e) { var it = e.__it; e.style.left = it.x * 100 + '%'; e.style.top = it.y * 100 + '%'; e.style.width = it.s * 100 + '%'; }
+  function clampIt(it) {
+    var r = rect(), hh = it.s * r.width / r.height;
+    it.x = Math.max(-30 / r.width, Math.min(1 + 30 / r.width - it.s, it.x));
+    it.y = Math.max(-60 / r.height, Math.min(1 + 60 / r.height - hh, it.y));
+  }
+  function setSel(it) {
+    els().forEach(function (e) {
+      var on = e.__it === it, x = e.querySelector('.cx');
+      e.classList.toggle('sel', on);
+      if (on && !x) {
+        x = document.createElement('button'); x.className = 'cx'; x.textContent = '×'; x.setAttribute('aria-label', 'Убрать');
+        x.addEventListener('click', function (ev) { ev.stopPropagation(); items.splice(items.indexOf(e.__it), 1); save(); haptic(); render(); });
+        e.appendChild(x);
+      }
+      if (!on && x) x.remove();
+    });
+  }
+  var pts = {}, act = null;
+  function keys() { return Object.keys(pts); }
+  function startDrag(px, py) { act.mode = 'drag'; act.sx = px; act.sy = py; act.x0 = act.it.x; act.y0 = act.it.y; }
+  stage.addEventListener('pointerdown', function (e) {
+    if (e.target.closest && e.target.closest('.cx')) return;
+    var el = e.target.closest ? e.target.closest('.ci') : null;
+    if (!act) {
+      if (!el) { setSel(null); return; }
+      var it = el.__it, k = items.indexOf(it);
+      if (k !== items.length - 1) { items.splice(k, 1); items.push(it); card.appendChild(el); }
+      stopAnim(); setSel(it);
+      act = { it: it, el: el }; pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+      startDrag(e.clientX, e.clientY);
+      try { stage.setPointerCapture(e.pointerId); } catch (x) {}
+    } else if (keys().length === 1) {
+      pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var ks = keys(), a = pts[ks[0]], b = pts[ks[1]], r = rect();
+      act.mode = 'pinch'; act.d0 = Math.hypot(a.x - b.x, a.y - b.y) || 1; act.s0 = act.it.s;
+      act.cx = act.it.x + act.it.s / 2; act.cy = act.it.y + (act.it.s * r.width / r.height) / 2;
+      try { stage.setPointerCapture(e.pointerId); } catch (x) {}
+    }
+  });
+  stage.addEventListener('pointermove', function (e) {
+    if (!act || !pts[e.pointerId]) return;
+    pts[e.pointerId].x = e.clientX; pts[e.pointerId].y = e.clientY;
+    var r = rect(), it = act.it;
+    if (act.mode === 'drag') {
+      it.x = act.x0 + (e.clientX - act.sx) / r.width; it.y = act.y0 + (e.clientY - act.sy) / r.height;
+    } else {
+      var ks = keys(), a = pts[ks[0]], b = pts[ks[1]], d = Math.hypot(a.x - b.x, a.y - b.y);
+      var ns = Math.max(0.12, Math.min(0.6, act.s0 * d / act.d0)); it.s = ns;
+      it.x = act.cx - ns / 2; it.y = act.cy - (ns * r.width / r.height) / 2;
+    }
+    clampIt(it); place(act.el);
+  });
+  function up(e) {
+    if (!pts[e.pointerId]) return;
+    delete pts[e.pointerId];
+    if (!act) return;
+    var ks = keys();
+    if (!ks.length) { save(); act = null; }
+    else if (ks.length === 1) startDrag(pts[ks[0]].x, pts[ks[0]].y);
+  }
+  stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+  document.getElementById('play').onclick = function () { if (!items.length) return; playWave(els(), cardIds(), this); };
+  document.getElementById('addc').onclick = function () { if (items.length >= CMAX) { alertMsg('На карте не больше ' + CMAX + ' подарков.'); return; } kq = ''; go('cardadd'); };
+  var clr = document.getElementById('clr');
+  if (clr) clr.onclick = function () { confirmSheet('Очистить карту?', 'Все подарки с карты будут убраны.', 'Очистить', function () { S.card.items = []; save(); render(); }); };
+}
+function screenCardAdd() {
+  var ids = cardIds(), res = draftSearch(kq);
+  var h = '<div class="stk-top"><button class="back" id="bk" style="flex:none">← Карта</button><input type="text" id="kq" placeholder="Поиск подарка или модели" value="' + esc(kq) + '"></div>' +
+    '<div class="muted" id="kcnt">На карте: ' + ids.length + ' из ' + CMAX + '. Нажмите на подарок ещё раз, чтобы добавить копию.</div><div class="grid3">' + res.gifts.map(function (g) { return pickCard(g, ids, true); }).join('') + '</div>' +
+    (res.models.length ? '<div class="muted" style="font-weight:700">Модели</div><div class="grid3">' + res.models.slice(0, dshow).map(function (m) { return modelCard(m, ids); }).join('') + '</div>' + (res.models.length > dshow ? '<button class="btn ghost" id="dmore">Показать ещё (' + (res.models.length - dshow) + ')</button>' : '') : '') +
+    '<div class="stk-bot"><button class="btn" id="kdone">Готово · на карте ' + ids.length + '</button></div>';
+  V.innerHTML = h;
+  document.getElementById('bk').onclick = back;
+  document.getElementById('kdone').onclick = back;
+  var qi = document.getElementById('kq');
+  qi.oninput = function () { kq = qi.value; var pos = qi.selectionStart, sc = V.scrollTop; screenCardAdd(); V.scrollTop = sc; var n = document.getElementById('kq'); n.focus(); n.setSelectionRange(pos, pos); };
+  bindGifts(V, function (gid) {
+    var g = GBY[gid];
+    if (g.models) { go('pick', { id: gid, kind: 'k' }); return; }
+    if (addCardItem(gid)) { haptic(); keepScroll(render); }
+  });
+  Array.prototype.forEach.call(V.querySelectorAll('.pick:not(.mc) .mn'), function (b) {
+    b.addEventListener('click', function (e) { e.stopPropagation(); delCardItem(b.getAttribute('data-mn')); haptic(); keepScroll(render); });
+  });
+  var more = document.getElementById('dmore');
+  if (more) more.onclick = function () { dshow += 30; keepScroll(screenCardAdd); };
+  Array.prototype.forEach.call(V.querySelectorAll('.mc'), function (r) {
+    var sx = 0, sy = 0, moved = false;
+    r.addEventListener('pointerdown', function (e) { sx = e.clientX; sy = e.clientY; moved = false; });
+    r.addEventListener('pointermove', function (e) { if (Math.abs(e.clientX - sx) + Math.abs(e.clientY - sy) > 10) moved = true; });
+    r.addEventListener('click', function (e) {
+      if (moved) return;
+      var id = r.getAttribute('data-mid'), m = MBY[id];
+      if (e.target.closest && e.target.closest('.mn')) { delCardItem(id); stopAnim(); }
+      else { if (!addCardItem(id)) return; if (m) playAnim(r, m.sub, m.name); }
+      markSel(r, copies(cardIds(), id));
+      haptic();
+      var n = S.card.items.length;
+      document.getElementById('kcnt').textContent = 'На карте: ' + n + ' из ' + CMAX + '. Нажмите на подарок ещё раз, чтобы добавить копию.';
+      document.getElementById('kdone').textContent = 'Готово · на карте ' + n;
+    });
+  });
 }
 
 var dshow = 30, dlastq = '';
@@ -725,28 +884,29 @@ function screenGift(p) {
 }
 
 function screenPick(p) {
-  var g = GBY[p.id], arr = p.kind === 'u' ? S.ucols[p.cid].gifts : S.cols[p.cid].gifts;
+  var g = GBY[p.id], arr = p.kind === 'k' ? cardIds() : p.kind === 'u' ? S.ucols[p.cid].gifts : S.cols[p.cid].gifts;
   var h = '<div class="stk-top"><button class="back" id="bk" style="flex:none">← Назад</button><input type="text" id="mq" placeholder="Поиск модели"></div>' +
     '<div style="display:flex;align-items:center;gap:14px"><div style="width:84px;height:84px;flex:none;border-radius:20px;background:var(--card);display:flex;align-items:center;justify-content:center">' + art(g, '').replace('<svg ', '<svg width="56" height="56" ') + '</div><div><h1>' + esc(g.name) + '</h1><div class="muted" style="margin-top:4px">Моделей: ' + g.models.length + '. Сначала самые редкие.</div></div></div>' +
     '<div class="mlist">' +
     g.models.map(function (m) { return '<div class="mrow' + (arr.indexOf(m.id) >= 0 ? ' sel' : '') + '" data-mid="' + m.id + '" data-n="' + esc(m.name.toLowerCase()) + '">' + art(m, '') + '<span class="mname">' + esc(m.name) + '</span><span class="mchk">✓</span></div>'; }).join('') +
     '</div><div class="stk-bot"><button class="btn" id="pdone"></button></div>';
   V.innerHTML = h;
-  function count() { var n = cnt(arr, g.id); document.getElementById('pdone').textContent = n ? 'Готово · выбрано ' + n : 'Готово'; }
+  function count() { var n = cnt(kk ? cardIds() : arr, g.id); document.getElementById('pdone').textContent = n ? 'Готово · выбрано ' + n : 'Готово'; }
   count();
   document.getElementById('bk').onclick = back;
   document.getElementById('pdone').onclick = back;
   var rows = V.querySelectorAll('.mrow');
   document.getElementById('mq').oninput = function () { var q = this.value.trim().toLowerCase(); Array.prototype.forEach.call(rows, function (r) { r.style.display = r.getAttribute('data-n').indexOf(q) >= 0 ? '' : 'none'; }); };
-  var dup = p.kind === 'u';
+  var dup = p.kind === 'u' || p.kind === 'k', kk = p.kind === 'k';
   Array.prototype.forEach.call(rows, function (r) {
     var id0 = r.getAttribute('data-mid');
     if (dup) { var n0 = copies(arr, id0); if (n0 > 0) markSel(r, n0); }
     r.onclick = function (e) {
       var id = r.getAttribute('data-mid'), mname = MBY[id] ? MBY[id].name : r.querySelector('.mname').textContent;
       if (dup) {
-        if (e.target.closest && e.target.closest('.mn')) { delCopy(arr, id); stopAnim(); }
-        else { if (!addCopy(arr, id)) return; playAnim(r, g.name, mname); }
+        if (e.target.closest && e.target.closest('.mn')) { if (kk) delCardItem(id); else delCopy(arr, id); stopAnim(); }
+        else { if (kk) { if (!addCardItem(id)) return; } else if (!addCopy(arr, id)) return; playAnim(r, g.name, mname); }
+        if (kk) arr = cardIds();
         markSel(r, copies(arr, id));
       } else {
         var i = arr.indexOf(id); if (i >= 0) { arr.splice(i, 1); stopAnim(); } else { arr.push(id); playAnim(r, g.name, mname); }
@@ -769,8 +929,8 @@ function render() {
   if (c.s === 'col' && !S.cols[c.id]) { stack.pop(); return render(); }
   if ((c.s === 'ucol' || c.s === 'draft' || c.s === 'preview') && !S.ucols[c.id]) { stack.pop(); return render(); }
   if ((c.s === 'draft' || c.s === 'preview') && !S.ucols[c.id].draft) { stack.pop(); return render(); }
-  if (c.s === 'pick' && (!GBY[c.id] || !GBY[c.id].models || (c.kind === 'u' ? !S.ucols[c.cid] : !S.cols[c.cid]))) { stack.pop(); return render(); }
-  var fn = { pick: screenPick, museum: screenMuseum, theme: screenTheme, col: screenCol, coll: screenColl, ucol: screenUcol, mine: screenMine, draft: screenDraft, preview: screenPreview, gift: screenGift }[c.s];
+  if (c.s === 'pick' && (!GBY[c.id] || !GBY[c.id].models || (c.kind === 'k' ? false : c.kind === 'u' ? !S.ucols[c.cid] : !S.cols[c.cid]))) { stack.pop(); return render(); }
+  var fn = { pick: screenPick, museum: screenMuseum, theme: screenTheme, col: screenCol, coll: screenColl, ucol: screenUcol, mine: screenMine, draft: screenDraft, preview: screenPreview, gift: screenGift, cardadd: screenCardAdd }[c.s];
   fn(c);
   renderNav(); setBack();
 }
