@@ -416,7 +416,7 @@ function playAnim(host, gname, mname) {
   var token = { svg: svg }; curAnim = token;
   runAnim(host, gname, mname, token, function (t) { if (curAnim === t) stopAnim(); });
 }
-// Волна: по нажатию сначала подгружаем и готовим всё (до 12), потом запускаем вместе, не больше 6 одновременно.
+// Волна: по нажатию сначала подгружаем и готовим всё (до 12), потом запускаем вместе, не больше 3 одновременно.
 // Готовим только видимые на экране подарки; остальные - когда до них долистали.
 function playWave(hosts, ids, btn) {
   if (wave) { stopAnim(); return; }
@@ -424,7 +424,7 @@ function playWave(hosts, ids, btn) {
   var list = [];
   ids.slice(0, 12).forEach(function (id, i) { var it = item(id); if (it.gid && hosts[i]) list.push({ el: hosts[i], g: it.sub, m: it.name }); });
   if (!list.length) { alertMsg('У этих подарков пока нет анимации.'); return; }
-  var w = wave = { btn: btn, toks: [], obs: null }, running = 0, readyQ = [], preparing = 0, gate = false, MAXC = 6;
+  var w = wave = { btn: btn, toks: [], obs: null }, running = 0, readyQ = [], preparing = 0, gate = false, MAXC = 3;
   btn.textContent = '■';
   function visible(el) { var r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight - 60 && r.width > 0; }
   function pump() {
