@@ -2,14 +2,14 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Museum</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Unbounded:wght@600&display=swap">
 <style>
 :root{--bg:#141110;--card:#1F1B19;--track:#2E2825;--line:#4A413C;--text:#F6EFE8;--muted:#B0A59D;--soft:#CFC3B8;--accent:#FF7A59;--green:#1CD764}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:Manrope,sans-serif}
+html,body{touch-action:pan-x pan-y;margin:0;height:100%;background:var(--bg);color:var(--text);font-family:Manrope,sans-serif}
 body{display:flex;flex-direction:column;max-width:520px;margin:0 auto;user-select:none;-webkit-user-select:none}
 #view{flex:1;overflow-y:auto;padding:0 16px;display:flex;flex-direction:column;gap:14px}#view::before{content:'';height:6px;flex:none}#view::after{content:'';height:10px;flex:none}
 h1{margin:0;font-family:Unbounded,sans-serif;font-size:24px;font-weight:600}
@@ -54,15 +54,15 @@ nav button.on{background:#b0a59d;color:#141110}
 .stage{position:relative;margin:0 -16px;padding:70px 36px;background:repeating-linear-gradient(45deg,#17130f,#17130f 12px,#191511 12px,#191511 24px);user-select:none;-webkit-user-select:none}
 .cardx{position:relative;width:100%;aspect-ratio:1.6/1;border-radius:26px;background:radial-gradient(circle at 25% 15%,#52b6ff,#1f7df0 55%,#1665d6);box-shadow:0 10px 30px rgba(0,0,0,.6)}
 .cdec{position:absolute;inset:0;border-radius:26px;overflow:hidden;pointer-events:none}
-.camt{position:absolute;left:7%;top:38%;display:flex;align-items:center;gap:6px;color:#d8f1ff}.camt b{font-size:15px;letter-spacing:.5px;opacity:.9}
-.camt-n{font-size:24px;font-weight:800;color:#fff;line-height:1}.cusd{position:absolute;left:8%;top:56%;font-size:12px;font-weight:700;color:#bfe3ff;letter-spacing:.5px}
+.camt{position:absolute;left:7%;top:38%;display:flex;align-items:center;gap:6px;color:#d8f1ff}.camt b{font-size:11px;letter-spacing:.5px;opacity:.9}
+.camt-n{font-size:18px;font-weight:800;color:#fff;line-height:1}.cusd{position:absolute;left:8%;top:54%;font-size:10px;font-weight:700;color:#bfe3ff;letter-spacing:.5px}
 .spoil{display:inline-block;border-radius:6px;background:radial-gradient(circle,rgba(255,255,255,.95) 0 1px,transparent 1.6px) 0 0/5px 5px,radial-gradient(circle,rgba(255,255,255,.7) 0 .8px,transparent 1.4px) 2px 3px/7px 7px,rgba(255,255,255,.22);animation:spo 1.4s steps(6) infinite}
 @keyframes spo{from{background-position:0 0,2px 3px,0 0}to{background-position:5px 5px,9px 10px,0 0}}
 .cqr{position:absolute;right:11%;top:52%;width:38px;height:38px;border-radius:10px;background:#eef3fb;display:flex;align-items:center;justify-content:center}
 .cnick{position:absolute;left:6%;bottom:6%;font-size:12px;font-weight:700;color:#fff}
 .cedge{position:absolute;right:3px;top:8%;bottom:8%;writing-mode:vertical-rl;font:600 6.5px ui-monospace,Menlo,monospace;letter-spacing:1.2px;color:rgba(255,255,255,.4);display:flex;align-items:center}
 .spk{position:absolute;width:10px;height:10px;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:.9}.spk.s2{width:6px;height:6px;opacity:.6}
-.stage{overscroll-behavior:none}.ci{position:absolute;touch-action:none;cursor:grab;z-index:3;-webkit-touch-callout:none}.ci svg{width:100%;height:auto;aspect-ratio:1;display:block;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}.ci.sel{outline:2px dashed #fff;outline-offset:4px;border-radius:12px;z-index:4}
+.stage{overscroll-behavior:none}.st .ci{pointer-events:none}.cmini .ci{pointer-events:none}.cmini{position:relative;overflow:hidden;width:100%;border-radius:12px;background:repeating-linear-gradient(45deg,#17130f,#17130f 12px,#191511 12px,#191511 24px)}.cmc{position:absolute;left:0;top:0;width:352px;height:264px;padding:32px 16px;box-sizing:border-box;transform-origin:0 0}.ctile2{height:auto!important;gap:8px;padding:8px!important;justify-content:flex-start}.ctile2 .ctf{padding:0 4px 4px}.ctile2 .ctf b{font-size:15px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tile.ctile2 .dx{z-index:6}#modal .seg{margin:4px 0}.ci{position:absolute;touch-action:none;cursor:grab;z-index:3;-webkit-touch-callout:none}.ci svg{width:100%;height:auto;aspect-ratio:1;display:block;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}.ci.sel{outline:2px dashed #fff;outline-offset:4px;border-radius:12px;z-index:4}
 .cx{position:absolute;top:-16px;right:-16px;width:28px;height:28px;border-radius:14px;border:0;background:#141110;color:#fff;font-size:18px;line-height:1;padding:0;cursor:pointer;z-index:5}
 .playb{flex:none;width:40px;height:40px;border-radius:20px;border:0;background:var(--card);color:var(--text);font-size:16px;line-height:1;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}.gift .tick,.mlist .mchk{min-width:18px;width:auto;padding:0 5px;box-sizing:border-box}.mn{position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:14px;border:0;background:#141110;color:var(--text);font-size:19px;line-height:1;padding:0;cursor:pointer;z-index:2}.mlist .mrow.sel .mchk{display:flex}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}.chip{flex:none;border:0;border-radius:999px;padding:8px 14px;background:var(--card);color:var(--muted);font:inherit;font-size:13px;font-weight:700;cursor:pointer}.chip.on{background:#b0a59d;color:#141110}.tag{font-size:12px;color:var(--soft)}.mrow{display:flex;align-items:center;gap:12px;padding:8px;border-radius:14px;background:var(--track);cursor:pointer;touch-action:manipulation}.mrow svg{width:48px;height:48px;flex:none;border-radius:12px;background:var(--card);padding:4px}.mname{flex:1;font-weight:700;font-size:15px}.mchk{display:none;color:var(--green);font-weight:800;font-size:18px}.mrow.sel{outline:2px solid var(--accent)}.mrow.on{outline:2px solid var(--green)}.mrow.sel .mchk,.mrow.on .mchk{display:inline}.mlist{display:flex;flex-direction:column;gap:8px}.stk-top{position:sticky;top:0;z-index:5;margin:0 -16px;padding:10px 16px 8px;background:var(--bg);display:flex;gap:10px;align-items:center}.stk-top input{flex:1;min-width:0}.stk-bot{position:sticky;bottom:0;z-index:5;margin:0 -16px;padding:12px 16px 14px;background:var(--bg);border-top:1px solid var(--track)}.empty{color:var(--muted);font-size:14px;line-height:1.5;padding:8px 0}
@@ -193,7 +193,9 @@ function seed() {
 var S;
 try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
 if (!S || !S.themes) S = seed();
-if (!S.card || !S.card.items) S.card = { items: [] };
+if (!S.cards) S.cards = {};
+if (S.card && S.card.items && S.card.items.length && !Object.keys(S.cards).length) S.cards[uid('k')] = { name: 'Моя карта', authorId: MEID, author: ME, items: S.card.items, likes: 0, draft: true, created: true };
+delete S.card;
 Object.keys(S.ucols || {}).forEach(function (k) { var u = S.ucols[k]; if (u.draft && u.created === undefined && u.gifts.length >= 3 && (u.name || '').trim()) u.created = true; });
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function uid(p) { return p + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36); }
@@ -351,7 +353,7 @@ function published() { return Object.keys(S.ucols).filter(function (id) { return
 // ---- Навигация ----
 var stack = [{ s: 'museum' }];
 var tab = 'museum';
-var query = '', query2 = '', filter = '', dq = '', mineMode = 'profile', kq = '';
+var query = '', query2 = '', filter = '', dq = '', mineMode = 'profile', collMode = 'gift', kq = '';
 function cur() { return stack[stack.length - 1]; }
 function go(s, p) { stack.push(Object.assign({ s: s }, p || {})); render(); }
 function back() { if (stack.length > 1) stack.pop(); render(); }
@@ -528,20 +530,22 @@ function bindUTiles() {
   Array.prototype.forEach.call(V.querySelectorAll('[data-like]'), function (b) { b.onclick = function (e) { e.stopPropagation(); var id = b.getAttribute('data-like'); if (S.liked[id]) delete S.liked[id]; else S.liked[id] = 1; save(); haptic(); keepScroll(render); }; });
 }
 function screenColl() {
+  if (collMode === 'card') return screenCollCards();
   var q = query2.trim().toLowerCase();
   var ids = published().filter(function (id) {
     var u = S.ucols[id];
     if (filter && u.theme !== filter) return false;
     return !q || u.name.toLowerCase().indexOf(q) >= 0 || u.author.toLowerCase().indexOf(q) >= 0;
   }).sort(function (a, b) { return lk(S.ucols[b], b) - lk(S.ucols[a], a); });
-  var h = '<h1>Коллекции</h1><input type="text" id="q2" placeholder="Поиск по названию и автору" value="' + esc(query2) + '">' +
+  var h = segHtml(collMode, [['gift', 'Gift'], ['card', 'Card']]) + '<h1>Коллекции</h1><input type="text" id="q2" placeholder="Поиск по названию и автору" value="' + esc(query2) + '">' +
     '<div class="muted">Сначала самые популярные. Коллекции собрали пользователи.</div><div class="grid2"><div class="tile add" id="mk" style="height:150px"><span>+</span>Создать коллекцию</div>' + ids.map(ucolTile).join('') + '</div>';
   if (!ids.length) h += '<div class="empty">Здесь пока ничего нет.</div>';
   V.innerHTML = h;
+  bindSeg(function (m) { collMode = m; });
   var qi = document.getElementById('q2');
   qi.oninput = function () { query2 = qi.value; var pos = qi.selectionStart; screenColl(); var n = document.getElementById('q2'); n.focus(); n.setSelectionRange(pos, pos); };
   Array.prototype.forEach.call(V.querySelectorAll('[data-f]'), function (b) { b.onclick = function () { filter = b.getAttribute('data-f'); render(); }; });
-  document.getElementById('mk').onclick = newDraft;
+  document.getElementById('mk').onclick = function () { newDraft(collMode); };
   bindUTiles();
 }
 
@@ -570,21 +574,47 @@ function screenUcol(p) {
 }
 
 // ===== Вкладка Мои: мои коллекции и черновики =====
-function newDraft() {
-  askName('Новый черновик', 'Название коллекции', function (n) {
-    dq = '';
-    var id = uid('u'); S.ucols[id] = { name: n, theme: '', authorId: MEID, author: ME, gifts: [], likes: 0, draft: true }; save(); tab = 'mine'; stack = [{ s: 'mine' }, { s: 'draft', id: id }]; render();
+function newDraft(def) {
+  var type = def === 'card' ? 'card' : 'gift';
+  sheet('<h2>Новый черновик</h2><input type="text" id="nm" maxlength="40"><div class="seg" id="nt"><button data-t="gift">Gift</button><button data-t="card">Card</button></div><button class="btn" id="ok">Создать</button><button class="btn ghost" id="no">Отмена</button>', function () {
+    var inp = document.getElementById('nm');
+    function paint() {
+      inp.placeholder = type === 'card' ? 'Название карты' : 'Название коллекции';
+      Array.prototype.forEach.call(document.querySelectorAll('#nt button'), function (b) { b.classList.toggle('on', b.getAttribute('data-t') === type); });
+    }
+    paint();
+    Array.prototype.forEach.call(document.querySelectorAll('#nt button'), function (b) { b.onclick = function () { type = b.getAttribute('data-t'); paint(); inp.focus(); }; });
+    setTimeout(function () { inp.focus(); }, 50);
+    document.getElementById('no').onclick = closeModal;
+    document.getElementById('ok').onclick = function () {
+      var n = inp.value.trim(); if (!n) { inp.focus(); return; }
+      closeModal();
+      if (type === 'card') {
+        if (!isAdmin() && myCards().length >= 1) { alertMsg('Можно создать только одну карту. Удалите старую, чтобы создать новую.'); return; }
+        var kid = uid('k'); S.cards[kid] = { name: n, authorId: MEID, author: ME, items: [], likes: 0, draft: true, created: false }; save();
+        mineMode = 'card'; tab = 'mine'; stack = [{ s: 'mine' }, { s: 'cardedit', id: kid }]; render();
+      } else {
+        var mc = Object.keys(S.ucols).filter(function (id) { return S.ucols[id].authorId === MEID; }).length;
+        if (!isAdmin() && mc >= 3) { alertMsg('Можно создать не больше 3 коллекций. Удалите одну из старых.'); return; }
+        dq = '';
+        var id = uid('u'); S.ucols[id] = { name: n, theme: '', authorId: MEID, author: ME, gifts: [], likes: 0, draft: true }; save();
+        mineMode = 'profile'; tab = 'mine'; stack = [{ s: 'mine' }, { s: 'draft', id: id }]; render();
+      }
+    };
   });
 }
-function segHtml() { return '<div class="seg"><button data-m="profile" class="' + (mineMode === 'profile' ? 'on' : '') + '">Profile</button><button data-m="card" class="' + (mineMode === 'card' ? 'on' : '') + '">Card</button></div>'; }
-function bindSeg() { Array.prototype.forEach.call(V.querySelectorAll('.seg button'), function (b) { b.onclick = function () { mineMode = b.getAttribute('data-m'); render(); }; }); }
+function segHtml(cur, labs) {
+  labs = labs || [['profile', 'Profile'], ['card', 'Card']];
+  return '<div class="seg">' + labs.map(function (l) { return '<button data-m="' + l[0] + '" class="' + (cur === l[0] ? 'on' : '') + '">' + l[1] + '</button>'; }).join('') + '</div>';
+}
+function bindSeg(set) { Array.prototype.forEach.call(V.querySelectorAll('.seg button[data-m]'), function (b) { b.onclick = function () { set(b.getAttribute('data-m')); render(); }; }); }
 function screenMine() {
-  if (mineMode === 'card') return screenCard();
+  if (mineMode === 'card') return screenMineCards();
   var mine = Object.keys(S.ucols).filter(function (id) { return S.ucols[id].authorId === MEID; });
   var drafts = mine.filter(function (id) { return S.ucols[id].draft; });
   var pub = mine.filter(function (id) { return !S.ucols[id].draft; });
   var likes = pub.reduce(function (a, id) { return a + lk(S.ucols[id], id); }, 0);
-  var h = segHtml() + '<h1>Мои коллекции</h1><div class="stats"><div class="stat"><b>' + pub.length + '</b><span class="muted">опубликовано</span></div><div class="stat"><b>' + drafts.length + '</b><span class="muted">черновиков</span></div><div class="stat"><b>' + likes + '</b><span class="muted">лайков</span></div></div>';
+  var h = segHtml(mineMode) + '<h1>Мои коллекции</h1><div class="stats"><div class="stat"><b>' + pub.length + '</b><span class="muted">опубликовано</span></div><div class="stat"><b>' + drafts.length + '</b><span class="muted">черновиков</span></div><div class="stat"><b>' + likes + '</b><span class="muted">лайков</span></div></div>';
   h += '<div class="muted" style="font-weight:700">Черновики</div><div class="grid2"><div class="tile add" id="mk" style="height:150px"><span>+</span>Новый черновик</div>';
   drafts.forEach(function (id) { var u = S.ucols[id]; h += '<div class="tile" data-d="' + id + '"><button class="dx" data-dx="' + id + '" aria-label="Удалить черновик">✕</button><div><b>' + esc(u.name || 'Без названия') + '</b><div class="tag">Черновик</div></div><small>' + u.gifts.length + ' ' + plural(u.gifts.length, 'подарок', 'подарка', 'подарков') + '</small></div>'; });
   h += '</div><div class="muted" style="font-weight:700">Опубликованные</div>';
@@ -592,8 +622,8 @@ function screenMine() {
   else h += '<div class="empty">Опубликованных коллекций пока нет. Соберите черновик и опубликуйте его.</div>';
   h += '<button class="btn ghost" id="own">' + (ownerMode ? '✓ Режим владельца включён (для проверки)' : 'Включить режим владельца (для проверки)') + '</button>';
   V.innerHTML = h;
-  bindSeg();
-  document.getElementById('mk').onclick = newDraft;
+  bindSeg(function (m) { mineMode = m; });
+  document.getElementById('mk').onclick = function () { newDraft('gift'); };
   Array.prototype.forEach.call(V.querySelectorAll('[data-d]'), function (el) { el.onclick = function () { var id = el.getAttribute('data-d'); go(S.ucols[id].created && S.ucols[id].gifts.length ? 'preview' : 'draft', { id: id }); }; });
   Array.prototype.forEach.call(V.querySelectorAll('[data-dx]'), function (b) {
     b.onclick = function (e) {
@@ -605,35 +635,124 @@ function screenMine() {
   document.getElementById('own').onclick = function () { ownerMode = !ownerMode; try { localStorage.setItem('museum-owner', ownerMode ? '1' : '0'); } catch (e) {} render(); };
 }
 
-// ===== Card: карта с подарками =====
+// ===== Card: карты с подарками =====
 var CMAX = 10, CPOS = [[.02, .04], [.36, .08], [.68, .02], [.04, .5], [.38, .46], [.7, .52], [.2, .28], [.52, .25], [.1, .7], [.6, .68]];
-function cardIds() { return S.card.items.map(function (i) { return i.id; }); }
-function addCardItem(id) {
-  if (S.card.items.length >= CMAX) { alertMsg('На карте не больше ' + CMAX + ' подарков.'); return false; }
-  var ps = CPOS[S.card.items.length % CPOS.length];
-  S.card.items.push({ id: id, x: ps[0], y: ps[1], s: 0.26 }); save(); return true;
+function myCards() { return Object.keys(S.cards).filter(function (id) { return S.cards[id].authorId === MEID; }); }
+function pubCards() { return Object.keys(S.cards).filter(function (id) { return !S.cards[id].draft; }); }
+function cardIds(cid) { return S.cards[cid].items.map(function (i) { return i.id; }); }
+function addCardItem(cid, id) {
+  var its = S.cards[cid].items;
+  if (its.length >= CMAX) { alertMsg('На карте не больше ' + CMAX + ' подарков.'); return false; }
+  var ps = CPOS[its.length % CPOS.length];
+  its.push({ id: id, x: ps[0], y: ps[1], s: 0.26 }); save(); return true;
 }
-function delCardItem(id) {
-  for (var i = S.card.items.length - 1; i >= 0; i--) if (S.card.items[i].id === id) { S.card.items.splice(i, 1); break; }
+function delCardItem(cid, id) {
+  var its = S.cards[cid].items;
+  for (var i = its.length - 1; i >= 0; i--) if (its[i].id === id) { its.splice(i, 1); break; }
   save();
 }
-function screenCard() {
-  var items = S.card.items;
-  var h = segHtml() + '<div style="display:flex;justify-content:space-between;align-items:center"><h1>Моя карта</h1><button class="playb" id="play" aria-label="Воспроизвести">▶&#xFE0E;</button></div>' +
-    '<div class="stage" id="stage"><div class="cardx" id="cardx"><div class="cdec">' +
+function cardHtml(c) {
+  var h = '<div class="cdec">' +
     '<i class="spk" style="left:12%;top:10%"></i><i class="spk s2" style="left:44%;top:6%"></i><i class="spk" style="left:72%;top:22%"></i><i class="spk s2" style="left:30%;top:84%"></i><i class="spk" style="left:6%;top:62%"></i>' +
-    '<div class="camt"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 2l9 8-9 12L3 10z" fill="#d8f1ff"/><path d="M12 2l9 8H3z" fill="#fff"/></svg><span class="camt-n">0.00</span><b>GRAM</b></div>' +
+    '<div class="camt"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 2l9 8-9 12L3 10z" fill="#d8f1ff"/><path d="M12 2l9 8H3z" fill="#fff"/></svg><span class="camt-n">0.00</span><b>GRAM</b></div>' +
     '<div class="cusd">$0.00</div>' +
     '<div class="cqr"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#9db4d0" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM19 19h2v2h-2z"/></svg></div>' +
-    '<div class="cnick">✦ ' + esc(NICK) + '</div><div class="cedge">MUSEUM · GIFT · CARD</div></div>';
-  items.forEach(function (it) {
+    '<div class="cnick">✦ ' + esc(c.nick || (c.authorId === MEID ? NICK : c.author)) + '</div><div class="cedge">MUSEUM · GIFT · CARD</div></div>';
+  c.items.forEach(function (it) {
     h += '<div class="ci" style="left:' + it.x * 100 + '%;top:' + it.y * 100 + '%;width:' + it.s * 100 + '%">' + art(item(it.id)) + '</div>';
   });
-  h += '</div></div>';
-  h += items.length ? '<div class="muted">Двигайте подарок пальцем, двумя пальцами меняйте размер. Нажмите на подарок, и появится «×», чтобы убрать его.</div>' : '<div class="empty">Карта пока пустая. Добавьте подарки и расположите их как хотите.</div>';
-  h += '<button class="btn" id="addc">+ Подарок · ' + items.length + ' из ' + CMAX + '</button>' + (items.length ? '<button class="btn ghost" id="clr">Очистить карту</button>' : '');
+  return h;
+}
+function cardStage(c, st) { return '<div class="stage' + (st ? ' st' : '') + '" id="stage"><div class="cardx" id="cardx">' + cardHtml(c) + '</div></div>'; }
+function cardMini(id) { return '<div class="cmini"><div class="cmc"><div class="cardx" style="width:320px">' + cardHtml(S.cards[id]) + '</div></div></div>'; }
+function fitMinis() {
+  Array.prototype.forEach.call(V.querySelectorAll('.cmini'), function (m) {
+    var k = m.clientWidth / 352; m.firstChild.style.transform = 'scale(' + k + ')'; m.style.height = Math.round(264 * k) + 'px';
+  });
+}
+function cardTile(id, opt) {
+  var c = S.cards[id], liked = !!S.liked[id];
+  return '<div class="tile ctile2" data-cu="' + id + '"' + (opt.draft ? ' data-cd="' + id + '"' : '') + '>' + (opt.draft ? '<button class="dx" data-cdx="' + id + '" aria-label="Удалить черновик">✕</button>' : '') + cardMini(id) +
+    '<div class="ctf"><b>' + esc(c.name || 'Без названия') + '</b>' + (opt.draft ? '<div class="tag">Черновик · ' + c.items.length + ' ' + plural(c.items.length, 'подарок', 'подарка', 'подарков') + '</div>' : '<div class="muted" style="margin-top:2px;font-size:12px">от ' + esc(c.author) + '</div><div style="display:flex;justify-content:flex-end;margin-top:6px"><button class="like' + (liked ? ' on' : '') + '" data-like="' + id + '" style="padding:4px 10px">♥ ' + lk(c, id) + '</button></div>') + '</div></div>';
+}
+function bindCardTiles() {
+  Array.prototype.forEach.call(V.querySelectorAll('[data-cu]'), function (el) {
+    el.onclick = function () {
+      var id = el.getAttribute('data-cu'), c = S.cards[id];
+      if (!c.draft) go('cardview', { id: id }); else go(c.created && c.items.length ? 'cardprev' : 'cardedit', { id: id });
+    };
+  });
+  Array.prototype.forEach.call(V.querySelectorAll('[data-cdx]'), function (b) {
+    b.onclick = function (e) {
+      e.stopPropagation(); var id = b.getAttribute('data-cdx'), c = S.cards[id];
+      confirmSheet('Удалить черновик «' + (c.name || 'Без названия') + '»?', 'Это действие нельзя отменить.', 'Удалить', function () { delete S.cards[id]; save(); haptic(); render(); });
+    };
+  });
+  Array.prototype.forEach.call(V.querySelectorAll('[data-like]'), function (b) { b.onclick = function (e) { e.stopPropagation(); var id = b.getAttribute('data-like'); if (S.liked[id]) delete S.liked[id]; else S.liked[id] = 1; save(); haptic(); keepScroll(render); }; });
+  fitMinis();
+}
+function screenMineCards() {
+  var mine = myCards(), drafts = mine.filter(function (id) { return S.cards[id].draft; }), pub = mine.filter(function (id) { return !S.cards[id].draft; });
+  var h = segHtml(mineMode) + '<h1>Мои карты</h1><div class="muted" style="font-weight:700">Черновики</div><div class="grid2"><div class="tile add" id="mk" style="height:150px"><span>+</span>Новый черновик</div>' +
+    drafts.map(function (id) { return cardTile(id, { draft: true }); }).join('') + '</div><div class="muted" style="font-weight:700">Опубликованные</div>';
+  if (pub.length) h += '<div class="grid2">' + pub.map(function (id) { return cardTile(id, {}); }).join('') + '</div>';
+  else h += '<div class="empty">Опубликованных карт пока нет. Соберите карту и опубликуйте её.</div>';
   V.innerHTML = h;
-  bindSeg();
+  bindSeg(function (m) { mineMode = m; });
+  document.getElementById('mk').onclick = function () { newDraft('card'); };
+  bindCardTiles();
+}
+function screenCollCards() {
+  var q = query2.trim().toLowerCase();
+  var ids = pubCards().filter(function (id) { var c = S.cards[id]; return !q || c.name.toLowerCase().indexOf(q) >= 0 || c.author.toLowerCase().indexOf(q) >= 0; })
+    .sort(function (a, b) { return lk(S.cards[b], b) - lk(S.cards[a], a); });
+  var h = segHtml(collMode, [['gift', 'Gift'], ['card', 'Card']]) + '<h1>Коллекции</h1><input type="text" id="q2" placeholder="Поиск по названию и автору" value="' + esc(query2) + '">' +
+    '<div class="muted">Сначала самые популярные. Карты собрали пользователи.</div><div class="grid2"><div class="tile add" id="mk" style="height:150px"><span>+</span>Создать карту</div>' + ids.map(function (id) { return cardTile(id, {}); }).join('') + '</div>';
+  if (!ids.length) h += '<div class="empty">Здесь пока ничего нет.</div>';
+  V.innerHTML = h;
+  bindSeg(function (m) { collMode = m; });
+  var qi = document.getElementById('q2');
+  qi.oninput = function () { query2 = qi.value; var pos = qi.selectionStart; screenCollCards(); var n = document.getElementById('q2'); n.focus(); n.setSelectionRange(pos, pos); };
+  document.getElementById('mk').onclick = function () { newDraft('card'); };
+  bindCardTiles();
+}
+function screenCardView(p) {
+  var c = S.cards[p.id], liked = !!S.liked[p.id], mineC = c.authorId === MEID || isAdmin();
+  var h = '<button class="back" id="bk">← Назад</button><div><div class="crumb">Коллекции · Card</div><h1>' + esc(c.name) + '</h1><div class="muted" style="margin-top:4px">от ' + esc(c.author) + '</div></div>' +
+    '<div style="display:flex;justify-content:space-between;align-items:center"><div class="muted">' + c.items.length + ' ' + plural(c.items.length, 'подарок', 'подарка', 'подарков') + '</div><div style="display:flex;gap:8px;align-items:center"><button class="playb" id="play" aria-label="Воспроизвести">▶&#xFE0E;</button><button class="like' + (liked ? ' on' : '') + '" id="lk">♥ ' + lk(c, p.id) + '</button></div></div>' +
+    cardStage(c, true) + (mineC ? '<button class="btn danger" id="del">Удалить карту</button>' : '');
+  V.innerHTML = h;
+  document.getElementById('bk').onclick = back;
+  document.getElementById('lk').onclick = function () { if (S.liked[p.id]) delete S.liked[p.id]; else S.liked[p.id] = 1; save(); haptic(); render(); };
+  document.getElementById('play').onclick = function () { if (c.items.length) playWave(V.querySelectorAll('#cardx .ci'), cardIds(p.id), this); };
+  var d = document.getElementById('del');
+  if (d) d.onclick = function () { confirmSheet('Удалить карту «' + c.name + '»?', 'Это нельзя отменить.', 'Удалить', function () { delete S.cards[p.id]; save(); back(); }); };
+}
+function screenCardPrev(p) {
+  var c = S.cards[p.id];
+  var h = '<button class="back" id="bk">← Назад</button><div><div class="crumb">Предпросмотр карты</div><h1>' + esc(c.name) + '</h1><div class="muted" style="margin-top:4px">от ' + esc(c.author) + ' · ' + c.items.length + ' ' + plural(c.items.length, 'подарок', 'подарка', 'подарков') + '</div></div>' +
+    '<div style="display:flex;justify-content:flex-end"><button class="playb" id="play" aria-label="Воспроизвести">▶&#xFE0E;</button></div>' + cardStage(c, true) +
+    '<button class="btn ghost" id="more">Изменить</button><div class="stk-bot"><button class="btn" id="go">Опубликовать</button></div>';
+  V.innerHTML = h;
+  document.getElementById('bk').onclick = function () { mineMode = 'card'; root('mine'); };
+  document.getElementById('play').onclick = function () { playWave(V.querySelectorAll('#cardx .ci'), cardIds(p.id), this); };
+  document.getElementById('more').onclick = function () { stack[stack.length - 1] = { s: 'cardedit', id: p.id }; render(); };
+  document.getElementById('go').onclick = function () {
+    if (!c.items.length) { alertMsg('Добавьте на карту хотя бы один подарок.'); return; }
+    confirmSheet('Опубликовать карту «' + c.name + '»?', 'После публикации изменить карту нельзя, можно будет только удалить.', 'Опубликовать', function () { c.draft = false; save(); collMode = 'card'; root('coll'); });
+  };
+}
+function screenCardEdit(p) {
+  var c = S.cards[p.id], items = c.items;
+  var h = '<div style="display:flex;justify-content:space-between;align-items:center"><button class="back" id="bk">← Мои</button><button class="back" id="del" style="color:var(--accent);font-size:13px">Удалить черновик</button></div><h1>Черновик карты</h1>' +
+    '<input type="text" id="cn" placeholder="Название карты" maxlength="40" value="' + esc(c.name) + '">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center"><div class="muted">Подарки на карте: ' + items.length + ' из ' + CMAX + '</div><button class="playb" id="play" aria-label="Воспроизвести">▶&#xFE0E;</button></div>' +
+    cardStage(c, false) +
+    '<div class="muted">' + (items.length ? 'Двигайте подарок пальцем, двумя пальцами меняйте размер. Нажмите на подарок, и появится «×», чтобы убрать его.' : 'Карта пока пустая. Добавьте подарки и расположите их как хотите.') + '</div>' +
+    '<button class="btn ghost" id="addc">Добавить подарок</button><div class="stk-bot"><button class="btn" id="svc">Сохранить</button></div>';
+  V.innerHTML = h;
+  document.getElementById('bk').onclick = back;
+  document.getElementById('cn').oninput = function () { c.name = this.value; save(); };
   var stage = document.getElementById('stage'), card = document.getElementById('cardx');
   function els() { return Array.prototype.slice.call(card.querySelectorAll('.ci')); }
   els().forEach(function (e, i) { e.__it = items[i]; });
@@ -700,16 +819,19 @@ function screenCard() {
     else if (ks.length === 1) startDrag(pts[ks[0]].x, pts[ks[0]].y);
   }
   stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
-  // iPhone: не даём странице и Telegram тянуться, пока двигаем подарок
   stage.addEventListener('touchstart', function (e) { if (act) e.preventDefault(); }, { passive: false });
   stage.addEventListener('touchmove', function (e) { if (act) e.preventDefault(); }, { passive: false });
-  document.getElementById('play').onclick = function () { if (!items.length) return; playWave(els(), cardIds(), this); };
-  document.getElementById('addc').onclick = function () { if (items.length >= CMAX) { alertMsg('На карте не больше ' + CMAX + ' подарков.'); return; } kq = ''; go('cardadd'); };
-  var clr = document.getElementById('clr');
-  if (clr) clr.onclick = function () { confirmSheet('Очистить карту?', 'Все подарки с карты будут убраны.', 'Очистить', function () { S.card.items = []; save(); render(); }); };
+  document.getElementById('play').onclick = function () { if (!items.length) return; playWave(els(), cardIds(p.id), this); };
+  document.getElementById('addc').onclick = function () { if (items.length >= CMAX) { alertMsg('На карте не больше ' + CMAX + ' подарков.'); return; } kq = ''; go('cardadd', { id: p.id }); };
+  document.getElementById('del').onclick = function () { confirmSheet('Удалить черновик?', '', 'Удалить', function () { delete S.cards[p.id]; save(); back(); }); };
+  document.getElementById('svc').onclick = function () {
+    if (!c.name.trim()) { alertMsg('Введите название карты.'); return; }
+    if (!items.length) { alertMsg('Добавьте на карту хотя бы один подарок.'); return; }
+    c.name = c.name.trim(); c.created = true; save(); haptic(); mineMode = 'card'; root('mine');
+  };
 }
-function screenCardAdd() {
-  var ids = cardIds(), res = draftSearch(kq);
+function screenCardAdd(p) {
+  var cid = p.id, ids = cardIds(cid), res = draftSearch(kq);
   var h = '<div class="stk-top"><button class="back" id="bk" style="flex:none">← Карта</button><input type="text" id="kq" placeholder="Поиск подарка или модели" value="' + esc(kq) + '"></div>' +
     '<div class="muted" id="kcnt">На карте: ' + ids.length + ' из ' + CMAX + '. Нажмите на подарок ещё раз, чтобы добавить копию.</div><div class="grid3">' + res.gifts.map(function (g) { return pickCard(g, ids, true); }).join('') + '</div>' +
     (res.models.length ? '<div class="muted" style="font-weight:700">Модели</div><div class="grid3">' + res.models.slice(0, dshow).map(function (m) { return modelCard(m, ids); }).join('') + '</div>' + (res.models.length > dshow ? '<button class="btn ghost" id="dmore">Показать ещё (' + (res.models.length - dshow) + ')</button>' : '') : '') +
@@ -718,17 +840,17 @@ function screenCardAdd() {
   document.getElementById('bk').onclick = back;
   document.getElementById('kdone').onclick = back;
   var qi = document.getElementById('kq');
-  qi.oninput = function () { kq = qi.value; var pos = qi.selectionStart, sc = V.scrollTop; screenCardAdd(); V.scrollTop = sc; var n = document.getElementById('kq'); n.focus(); n.setSelectionRange(pos, pos); };
+  qi.oninput = function () { kq = qi.value; var pos = qi.selectionStart, sc = V.scrollTop; screenCardAdd(p); V.scrollTop = sc; var n = document.getElementById('kq'); n.focus(); n.setSelectionRange(pos, pos); };
   bindGifts(V, function (gid) {
     var g = GBY[gid];
-    if (g.models) { go('pick', { id: gid, kind: 'k' }); return; }
-    if (addCardItem(gid)) { haptic(); keepScroll(render); }
+    if (g.models) { go('pick', { id: gid, kind: 'k', cid: cid }); return; }
+    if (addCardItem(cid, gid)) { haptic(); keepScroll(render); }
   });
   Array.prototype.forEach.call(V.querySelectorAll('.pick:not(.mc) .mn'), function (b) {
-    b.addEventListener('click', function (e) { e.stopPropagation(); delCardItem(b.getAttribute('data-mn')); haptic(); keepScroll(render); });
+    b.addEventListener('click', function (e) { e.stopPropagation(); delCardItem(cid, b.getAttribute('data-mn')); haptic(); keepScroll(render); });
   });
   var more = document.getElementById('dmore');
-  if (more) more.onclick = function () { dshow += 30; keepScroll(screenCardAdd); };
+  if (more) more.onclick = function () { dshow += 30; keepScroll(function () { screenCardAdd(p); }); };
   Array.prototype.forEach.call(V.querySelectorAll('.mc'), function (r) {
     var sx = 0, sy = 0, moved = false;
     r.addEventListener('pointerdown', function (e) { sx = e.clientX; sy = e.clientY; moved = false; });
@@ -736,11 +858,11 @@ function screenCardAdd() {
     r.addEventListener('click', function (e) {
       if (moved) return;
       var id = r.getAttribute('data-mid'), m = MBY[id];
-      if (e.target.closest && e.target.closest('.mn')) { delCardItem(id); stopAnim(); }
-      else { if (!addCardItem(id)) return; if (m) playAnim(r, m.sub, m.name); }
-      markSel(r, copies(cardIds(), id));
+      if (e.target.closest && e.target.closest('.mn')) { delCardItem(cid, id); stopAnim(); }
+      else { if (!addCardItem(cid, id)) return; if (m) playAnim(r, m.sub, m.name); }
+      markSel(r, copies(cardIds(cid), id));
       haptic();
-      var n = S.card.items.length;
+      var n = S.cards[cid].items.length;
       document.getElementById('kcnt').textContent = 'На карте: ' + n + ' из ' + CMAX + '. Нажмите на подарок ещё раз, чтобы добавить копию.';
       document.getElementById('kdone').textContent = 'Готово · на карте ' + n;
     });
@@ -887,14 +1009,14 @@ function screenGift(p) {
 }
 
 function screenPick(p) {
-  var g = GBY[p.id], arr = p.kind === 'k' ? cardIds() : p.kind === 'u' ? S.ucols[p.cid].gifts : S.cols[p.cid].gifts;
+  var g = GBY[p.id], arr = p.kind === 'k' ? cardIds(p.cid) : p.kind === 'u' ? S.ucols[p.cid].gifts : S.cols[p.cid].gifts;
   var h = '<div class="stk-top"><button class="back" id="bk" style="flex:none">← Назад</button><input type="text" id="mq" placeholder="Поиск модели"></div>' +
     '<div style="display:flex;align-items:center;gap:14px"><div style="width:84px;height:84px;flex:none;border-radius:20px;background:var(--card);display:flex;align-items:center;justify-content:center">' + art(g, '').replace('<svg ', '<svg width="56" height="56" ') + '</div><div><h1>' + esc(g.name) + '</h1><div class="muted" style="margin-top:4px">Моделей: ' + g.models.length + '. Сначала самые редкие.</div></div></div>' +
     '<div class="mlist">' +
     g.models.map(function (m) { return '<div class="mrow' + (arr.indexOf(m.id) >= 0 ? ' sel' : '') + '" data-mid="' + m.id + '" data-n="' + esc(m.name.toLowerCase()) + '">' + art(m, '') + '<span class="mname">' + esc(m.name) + '</span><span class="mchk">✓</span></div>'; }).join('') +
     '</div><div class="stk-bot"><button class="btn" id="pdone"></button></div>';
   V.innerHTML = h;
-  function count() { var n = cnt(kk ? cardIds() : arr, g.id); document.getElementById('pdone').textContent = n ? 'Готово · выбрано ' + n : 'Готово'; }
+  function count() { var n = cnt(kk ? cardIds(p.cid) : arr, g.id); document.getElementById('pdone').textContent = n ? 'Готово · выбрано ' + n : 'Готово'; }
   count();
   document.getElementById('bk').onclick = back;
   document.getElementById('pdone').onclick = back;
@@ -907,9 +1029,9 @@ function screenPick(p) {
     r.onclick = function (e) {
       var id = r.getAttribute('data-mid'), mname = MBY[id] ? MBY[id].name : r.querySelector('.mname').textContent;
       if (dup) {
-        if (e.target.closest && e.target.closest('.mn')) { if (kk) delCardItem(id); else delCopy(arr, id); stopAnim(); }
-        else { if (kk) { if (!addCardItem(id)) return; } else if (!addCopy(arr, id)) return; playAnim(r, g.name, mname); }
-        if (kk) arr = cardIds();
+        if (e.target.closest && e.target.closest('.mn')) { if (kk) delCardItem(p.cid, id); else delCopy(arr, id); stopAnim(); }
+        else { if (kk) { if (!addCardItem(p.cid, id)) return; } else if (!addCopy(arr, id)) return; playAnim(r, g.name, mname); }
+        if (kk) arr = cardIds(p.cid);
         markSel(r, copies(arr, id));
       } else {
         var i = arr.indexOf(id); if (i >= 0) { arr.splice(i, 1); stopAnim(); } else { arr.push(id); playAnim(r, g.name, mname); }
@@ -922,6 +1044,8 @@ function screenPick(p) {
 
 function setEnterHint(el) { if (el && el.tagName === 'INPUT') el.setAttribute('enterkeyhint', /Поиск/i.test(el.getAttribute('placeholder') || '') ? 'search' : 'done'); }
 document.addEventListener('focusin', function (e) { setEnterHint(e.target); });
+['gesturestart', 'gesturechange', 'gestureend'].forEach(function (n) { document.addEventListener(n, function (e) { e.preventDefault(); }, { passive: false }); });
+document.addEventListener('touchmove', function (e) { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
 document.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target && e.target.tagName === 'INPUT') { e.preventDefault(); e.target.blur(); } });
 document.addEventListener('touchmove', function (e) { var a = document.activeElement; if (a && a.tagName === 'INPUT' && e.target !== a) a.blur(); }, { passive: true });
 function render() {
@@ -932,10 +1056,13 @@ function render() {
   if (c.s === 'col' && !S.cols[c.id]) { stack.pop(); return render(); }
   if ((c.s === 'ucol' || c.s === 'draft' || c.s === 'preview') && !S.ucols[c.id]) { stack.pop(); return render(); }
   if ((c.s === 'draft' || c.s === 'preview') && !S.ucols[c.id].draft) { stack.pop(); return render(); }
-  if (c.s === 'pick' && (!GBY[c.id] || !GBY[c.id].models || (c.kind === 'k' ? false : c.kind === 'u' ? !S.ucols[c.cid] : !S.cols[c.cid]))) { stack.pop(); return render(); }
-  var fn = { pick: screenPick, museum: screenMuseum, theme: screenTheme, col: screenCol, coll: screenColl, ucol: screenUcol, mine: screenMine, draft: screenDraft, preview: screenPreview, gift: screenGift, cardadd: screenCardAdd }[c.s];
+  if ((c.s === 'cardedit' || c.s === 'cardprev' || c.s === 'cardview' || c.s === 'cardadd') && !S.cards[c.id]) { stack.pop(); return render(); }
+  if ((c.s === 'cardedit' || c.s === 'cardprev') && !S.cards[c.id].draft) { stack.pop(); return render(); }
+  if (c.s === 'cardview' && S.cards[c.id].draft) { stack.pop(); return render(); }
+  if (c.s === 'pick' && (!GBY[c.id] || !GBY[c.id].models || (c.kind === 'k' ? !S.cards[c.cid] : c.kind === 'u' ? !S.ucols[c.cid] : !S.cols[c.cid]))) { stack.pop(); return render(); }
+  var fn = { pick: screenPick, museum: screenMuseum, theme: screenTheme, col: screenCol, coll: screenColl, ucol: screenUcol, mine: screenMine, draft: screenDraft, preview: screenPreview, gift: screenGift, cardadd: screenCardAdd, cardedit: screenCardEdit, cardprev: screenCardPrev, cardview: screenCardView }[c.s];
   fn(c);
-  try { if (tg) { if (c.s === 'mine' && mineMode === 'card') tg.disableVerticalSwipes(); else tg.enableVerticalSwipes(); } } catch (e) {}
+  try { if (tg) { if (c.s === 'cardedit') tg.disableVerticalSwipes(); else tg.enableVerticalSwipes(); } } catch (e) {}
   renderNav(); setBack();
 }
 render();
