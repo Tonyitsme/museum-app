@@ -230,12 +230,12 @@ function payloadOf(kind, it) {
 }
 function srvItem(it) {
   if (it.kind === 'card') return { name: it.name, authorId: it.ownerId, author: it.author, nick: it.nick, items: it.data.items || [], likes: it.likes, draft: it.status !== 'published', created: it.created };
-  return { name: it.name, theme: '', authorId: it.ownerId, author: it.author, gifts: it.data.gifts || [], bg: it.data.bg || undefined, likes: it.likes, draft: it.status !== 'published', created: it.created };
+  return { name: it.name, theme: '', authorId: it.ownerId, author: it.author, gifts: it.data.gifts || [], bg: it.data.bg || undefined, likes: it.likes, draft: it.status !== 'published', created: it.created, museum: !!it.museum, mod: it.mod || '' };
 }
 function putSrv(it, mine) {
   var store = it.kind === 'card' ? S.cards : S.ucols;
   store[it.id] = srvItem(it);
-  KNOWN[it.id] = { snap: mine ? JSON.stringify(payloadOf(it.kind, store[it.id])) : '', mine: mine };
+  KNOWN[it.id] = { snap: (mine || (ownerMode && it.museum && it.kind === 'col')) ? JSON.stringify(payloadOf(it.kind, store[it.id])) : '', mine: mine };
   if (it.liked) S.liked[it.id] = 1; else delete S.liked[it.id];
 }
 function applyServer(st, first) {
@@ -253,7 +253,7 @@ function applyServer(st, first) {
     st.mine.forEach(function (it) {
       var store = it.kind === 'card' ? S.cards : S.ucols, cur = store[it.id];
       if (!cur) putSrv(it, true);
-      else if (it.status === 'published') { cur.likes = it.likes; if (it.liked) S.liked[it.id] = 1; else delete S.liked[it.id]; }
+      else if (it.status === 'published') { cur.likes = it.likes; cur.museum = !!it.museum; cur.mod = it.mod || ''; if (it.liked) S.liked[it.id] = 1; else delete S.liked[it.id]; }
     });
   }
   st.pub.forEach(function (it) { putSrv(it, false); });
@@ -268,9 +268,9 @@ function doSync() {
   Object.keys(KNOWN).forEach(function (id) { if (!S.ucols[id] && !S.cards[id]) jobs.push({ t: 'del', id: id }); });
   [['col', S.ucols], ['card', S.cards]].forEach(function (pair) {
     Object.keys(pair[1]).forEach(function (id) {
-      var it = pair[1][id]; if (it.authorId !== MEID) return;
+      var it = pair[1][id]; if (it.authorId !== MEID && !(it.museum && isAdmin() && KNOWN[id])) return;
       if (!KNOWN[id]) jobs.push({ t: 'new', id: id, kind: pair[0], it: it });
-      else if (it.draft && JSON.stringify(payloadOf(pair[0], it)) !== KNOWN[id].snap) jobs.push({ t: 'upd', id: id, kind: pair[0], it: it });
+      else if ((it.draft || (it.museum && isAdmin())) && JSON.stringify(payloadOf(pair[0], it)) !== KNOWN[id].snap) jobs.push({ t: 'upd', id: id, kind: pair[0], it: it });
     });
   });
   return jobs.reduce(function (p, j) {
@@ -293,11 +293,11 @@ function queueSync() { if (!SERVER) return; clearTimeout(syncTimer); syncTimer =
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} queueSync(); }
 function publishItem(kind, id, done) {
   var it = (kind === 'card' ? S.cards : S.ucols)[id];
-  if (!SERVER) { it.draft = false; save(); done(); return; }
+  if (!SERVER) { it.draft = false; if (kind === 'col' && isAdmin()) it.museum = true; save(); done(); return; }
   syncNow().then(function () {
     if (syncErr) throw new Error('');
     return api('POST', '/api/item/' + id + '/publish');
-  }).then(function () { it.draft = false; it.created = true; it.likes = 0; if (KNOWN[id]) KNOWN[id].snap = ''; save(); done(); })
+  }).then(function (r) { it.draft = false; it.created = true; it.likes = 0; it.museum = !!(r && r.museum); it.mod = ''; if (KNOWN[id]) KNOWN[id].snap = JSON.stringify(payloadOf(kind, it)); save(); done(r); })
     .catch(function (e) { alertMsg(e && e.status ? e.message : 'Не удалось опубликовать. Проверьте интернет и повторите.'); });
 }
 function toggleLike(id, after) {
@@ -308,6 +308,12 @@ function toggleLike(id, after) {
   flip(!was); haptic(); after();
   api('POST', '/api/item/' + id + '/like').then(function (r) { if (r.liked) S.liked[id] = 1; else delete S.liked[id]; it.likes = r.likes; }, function () { flip(was); })
     .then(function () { if (!modal.innerHTML) after(); });
+}
+function toggleMuseum(id, on, after) {
+  var u = S.ucols[id];
+  function fin() { u.museum = on; u.mod = on ? '' : 'removed'; save(); haptic(); after(); }
+  if (!SERVER) { fin(); return; }
+  syncNow().then(function () { return api('POST', '/api/item/' + id + '/museum', { on: on }); }).then(fin, function (e) { alertMsg(e && e.status ? e.message : 'Нет связи с сервером. Повторите позже.'); });
 }
 function uid(p) { return p + Date.now().toString(36) + Math.floor(Math.random() * 1e8).toString(36); }
 function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -470,7 +476,7 @@ function go(s, p) { stack.push(Object.assign({ s: s }, p || {})); render(); }
 function back() { if (stack.length > 1) stack.pop(); render(); }
 function root(t) {
   tab = t; stack = [{ s: t }]; render();
-  if (SERVER && t === 'coll') refreshPublic(function () { var a = document.activeElement; if (tab === 'coll' && cur().s === 'coll' && !modal.innerHTML && !(a && a.tagName === 'INPUT')) keepScroll(render); });
+  if (SERVER && (t === 'coll' || t === 'museum' || t === 'mine')) refreshPublic(function () { var a = document.activeElement; if (tab === t && cur().s === t && !modal.innerHTML && !(a && a.tagName === 'INPUT')) keepScroll(render); });
 }
 var TABS = [['museum', 'Museum'], ['coll', 'Коллекции'], ['mine', 'Мои']];
 function renderNav() {
@@ -539,28 +545,22 @@ function keepScroll(fn) { var sc = V.scrollTop; fn(); V.scrollTop = sc; }
 var V = document.getElementById('view');
 function setBack() { try { if (stack.length > 1) tg.BackButton.show(); else tg.BackButton.hide(); } catch (e) {} }
 
-// ===== Вкладка Museum: темы → коллекции → подарки (редактирует только владелец) =====
+// ===== Вкладка Museum: общий список коллекций, по лайкам (добавляет только владелец) =====
 function screenMuseum() {
   var q = query.trim().toLowerCase();
-  var list = S.themes.filter(function (t) {
-    if (!q) return true;
-    if (t.name.toLowerCase().indexOf(q) >= 0) return true;
-    return t.cols.some(function (cid) { var c = S.cols[cid]; return c.name.toLowerCase().indexOf(q) >= 0 || c.gifts.some(function (g) { return item(g).name.toLowerCase().indexOf(q) >= 0; }); });
-  });
-  var h = '<h1>Museum</h1><input type="text" id="q" placeholder="Поиск по темам и подаркам" value="' + esc(query) + '"><div class="grid2">';
-  list.forEach(function (t) {
-    var st = { total: themeCount(t) };
-    h += '<div class="tile" data-theme="' + t.id + '"><svg width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="#CFC3B8" stroke-width="2.5"><path d="M24 4l6 14 14 6-14 6-6 14-6-14-14-6 14-6z"/></svg><div style="display:flex;flex-direction:column"><b>' + esc(t.name) + '</b><small>' + t.cols.length + ' ' + plural(t.cols.length, 'коллекция', 'коллекции', 'коллекций') + ' · ' + st.total + ' шт.</small></div></div>';
-  });
-  if (isAdmin()) h += '<div class="tile add" id="newTheme" style="height:150px"><span>+</span>Новая тема</div>';
-  h += '</div>';
-  if (!list.length) h += '<div class="empty">Ничего не найдено.</div>';
+  var ids = Object.keys(S.ucols).filter(function (id) {
+    var u = S.ucols[id];
+    if (u.draft || !u.museum) return false;
+    return !q || u.name.toLowerCase().indexOf(q) >= 0 || (u.author || '').toLowerCase().indexOf(q) >= 0;
+  }).sort(function (a, b) { return lk(S.ucols[b], b) - lk(S.ucols[a], a); });
+  var h = '<h1>Museum</h1><input type="text" id="q" placeholder="Поиск по названию и автору" value="' + esc(query) + '">' +
+    '<div class="muted">Лучшие коллекции. Сначала самые популярные.</div>';
+  if (ids.length) h += '<div class="grid2">' + ids.map(ucolTile).join('') + '</div>';
+  else h += '<div class="empty">' + (q ? 'Ничего не найдено.' : 'В Museum пока ничего нет.') + '</div>';
   V.innerHTML = h;
   var qi = document.getElementById('q');
   qi.oninput = function () { query = qi.value; var pos = qi.selectionStart; screenMuseum(); var n = document.getElementById('q'); n.focus(); n.setSelectionRange(pos, pos); };
-  Array.prototype.forEach.call(V.querySelectorAll('[data-theme]'), function (el) { el.onclick = function () { go('theme', { id: el.getAttribute('data-theme') }); }; });
-  var nt = document.getElementById('newTheme');
-  if (nt) nt.onclick = function () { askName('Новая тема', 'Например: Аниме', function (n) { S.themes.push({ id: uid('t'), name: n, cols: [] }); save(); render(); }); };
+  bindUTiles();
 }
 
 function screenTheme(p) {
@@ -634,10 +634,17 @@ function picker(c, cid) {
 }
 
 // ===== Вкладка Коллекции: коллекции пользователей, по лайкам =====
+function modTag(u) {
+  if (u.authorId !== MEID) return '';
+  if (u.museum) return ' · в Museum';
+  if (u.mod === 'pending') return ' · на модерации';
+  if (u.mod === 'rejected') return ' · не принята в Museum';
+  return '';
+}
 function ucolTile(id) {
   var u = S.ucols[id], liked = !!S.liked[id];
   var imgs = u.gifts.slice(0, 3).map(function (gid) { return '<div class="ti">' + art(item(gid)) + '</div>'; }).join('');
-  return '<div class="tile ctile" data-u="' + id + '" style="' + bgCss(u.bg) + '"><div class="trow">' + imgs + '</div><div class="tft"><b>' + esc(u.name) + '</b><div class="muted" style="margin-top:2px;font-size:12px">от ' + esc(u.author) + '</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><small>' + itemsText(u.gifts) + '</small><button class="like' + (liked ? ' on' : '') + '" data-like="' + id + '" style="padding:4px 10px">♥ ' + lk(u, id) + '</button></div></div></div>';
+  return '<div class="tile ctile" data-u="' + id + '" style="' + bgCss(u.bg) + '"><div class="trow">' + imgs + '</div><div class="tft"><b>' + esc(u.name) + '</b><div class="muted" style="margin-top:2px;font-size:12px">от ' + esc(u.author) + modTag(u) + '</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><small>' + itemsText(u.gifts) + '</small><button class="like' + (liked ? ' on' : '') + '" data-like="' + id + '" style="padding:4px 10px">♥ ' + lk(u, id) + '</button></div></div></div>';
 }
 function bindUTiles() {
   Array.prototype.forEach.call(V.querySelectorAll('[data-u]'), function (el) { el.onclick = function () { go('ucol', { id: el.getAttribute('data-u') }); }; });
@@ -648,6 +655,7 @@ function screenColl() {
   var q = query2.trim().toLowerCase();
   var ids = published().filter(function (id) {
     var u = S.ucols[id];
+    if (u.museum) return false;
     if (filter && u.theme !== filter) return false;
     return !q || u.name.toLowerCase().indexOf(q) >= 0 || u.author.toLowerCase().indexOf(q) >= 0;
   }).sort(function (a, b) { return lk(S.ucols[b], b) - lk(S.ucols[a], a); });
@@ -665,10 +673,13 @@ function screenColl() {
 
 function screenUcol(p) {
   var u = S.ucols[p.id], st = stats(u.gifts), liked = !!S.liked[p.id], mineC = u.authorId === MEID || isAdmin();
-  var h = '<button class="back" id="bk">← Назад</button><div><div class="crumb">' + 'Коллекции' + '</div><h1>' + esc(u.name) + '</h1><div class="muted" style="margin-top:4px">от ' + esc(u.author) + '</div></div>' +
+  var h = '<button class="back" id="bk">← Назад</button><div><div class="crumb">' + (u.museum ? 'Museum' : 'Коллекции') + '</div><h1>' + esc(u.name) + '</h1><div class="muted" style="margin-top:4px">от ' + esc(u.author) + '</div></div>' +
     '<div style="display:flex;justify-content:space-between;align-items:center"><div class="muted">' + itemsText(u.gifts) + '</div><div style="display:flex;gap:8px;align-items:center"><button class="playb" id="play" aria-label="Воспроизвести">▶&#xFE0E;</button><button class="like' + (liked ? ' on' : '') + '" id="lk">♥ ' + lk(u, p.id) + '</button></div></div><div class="grid3">';
   u.gifts.forEach(function (gid) { h += '<div class="gift bare" data-gid="' + gid + '" style="' + bgCss(u.bg) + '">' + art(item(gid)) + '</div>'; });
-  h += '</div><div class="muted">Нажмите на картинку, чтобы увидеть подробности. Эту коллекцию нельзя изменить.</div>';
+  h += '</div><div class="muted">Нажмите на картинку, чтобы увидеть подробности.' + (isAdmin() && u.museum ? '' : ' Эту коллекцию нельзя изменить.') + '</div>';
+  var mt = modTag(u); if (mt) h += '<div class="muted" style="font-weight:700">' + (u.museum ? 'Ваша коллекция в Museum' : u.mod === 'pending' ? 'Ваша коллекция на модерации: решение примет владелец' : 'Коллекция не принята в Museum') + '</div>';
+  if (isAdmin() && u.museum) h += '<button class="btn" id="edm">Изменить</button>';
+  if (isAdmin()) h += '<button class="btn ' + (u.museum ? 'ghost' : '') + '" id="mus">' + (u.museum ? 'Убрать из Museum' : 'Добавить в Museum') + '</button>';
   if (mineC) h += '<button class="btn danger" id="del">Удалить коллекцию</button>';
   V.innerHTML = h;
   document.getElementById('bk').onclick = back;
@@ -683,6 +694,13 @@ function screenUcol(p) {
       if (isM) playAnim(document.getElementById('sc'), it.sub, it.name);
     });
   });
+  var edm = document.getElementById('edm');
+  if (edm) edm.onclick = function () { dq = ''; go('draft', { id: p.id, edit: true }); };
+  var mus = document.getElementById('mus');
+  if (mus) mus.onclick = function () {
+    if (u.museum) confirmSheet('Убрать «' + u.name + '» из Museum?', 'Коллекция вернётся в раздел «Коллекции».', 'Убрать', function () { toggleMuseum(p.id, false, function () { stack = [{ s: 'coll' }]; tab = 'coll'; collMode = 'gift'; render(); }); });
+    else confirmSheet('Добавить «' + u.name + '» в Museum?', 'Её увидят все на вкладке Museum.', 'Добавить', function () { toggleMuseum(p.id, true, function () { stack = [{ s: 'museum' }]; tab = 'museum'; render(); }); });
+  };
   var d = document.getElementById('del');
   if (d) d.onclick = function () { confirmSheet('Удалить коллекцию «' + u.name + '»?', 'Это нельзя отменить.', 'Удалить', function () { delete S.ucols[p.id]; save(); back(); }); };
 }
@@ -1046,11 +1064,12 @@ function pubLabel(u) { return (u.created ? 'Сохранить' : 'Создат�
 function screenDraft(p) {
   var u = S.ucols[p.id];
   var dres = draftSearch(dq);
-  var h = '<div style="display:flex;justify-content:space-between;align-items:center"><button class="back" id="bk">← Мои</button><button class="back" id="del" style="color:var(--accent);font-size:13px">Удалить черновик</button></div><h1>Черновик</h1><div class="muted">Пока это черновик, его можно менять. Нажмите на подарок ещё раз, чтобы добавить копию (до 6). После публикации изменить коллекцию нельзя.</div>' +
+  var ed = !!p.edit;
+  var h = '<div style="display:flex;justify-content:space-between;align-items:center"><button class="back" id="bk">← ' + (ed ? 'Назад' : 'Мои') + '</button>' + (ed ? '' : '<button class="back" id="del" style="color:var(--accent);font-size:13px">Удалить черновик</button>') + '</div><h1>' + (ed ? 'Изменение' : 'Черновик') + '</h1><div class="muted">' + (ed ? 'Изменения увидят все. Нажмите на подарок ещё раз, чтобы добавить копию (до 6).' : 'Пока это черновик, его можно менять. Нажмите на подарок ещё раз, чтобы добавить копию (до 6). После публикации изменить коллекцию нельзя.') + '</div>' +
     '<input type="text" id="dn" placeholder="Название коллекции" maxlength="40" value="' + esc(u.name) + '">' +
     '<div class="muted" id="dcnt">Подарки: выбрано ' + u.gifts.length + '</div><div class="stk-top"><input type="text" id="dq" placeholder="Поиск подарка или модели" value="' + esc(dq) + '"></div><div class="grid3">' + dres.gifts.map(function (g) { return pickCard(g, u.gifts, true); }).join('') + '</div>' +
     (dres.models.length ? '<div class="muted" style="font-weight:700">Модели</div><div class="grid3">' + dres.models.slice(0, dshow).map(function (m) { return modelCard(m, u.gifts); }).join('') + '</div>' + (dres.models.length > dshow ? '<button class="btn ghost" id="dmore">Показать ещё (' + (dres.models.length - dshow) + ')</button>' : '') : '') +
-    '<div class="stk-bot"><button class="btn" id="pub">' + pubLabel(u) + '</button></div>';
+    '<div class="stk-bot"><button class="btn" id="pub">' + (ed ? 'Сохранить' : pubLabel(u)) + '</button></div>';
   V.innerHTML = h;
   document.getElementById('bk').onclick = back;
   var dqi = document.getElementById('dq');
@@ -1076,14 +1095,17 @@ function screenDraft(p) {
       markSel(r, copies(u.gifts, id));
       save(); haptic();
       document.getElementById('dcnt').textContent = 'Подарки: выбрано ' + u.gifts.length;
-      document.getElementById('pub').textContent = pubLabel(u);
+      if (!ed) document.getElementById('pub').textContent = pubLabel(u);
     });
   });
-  document.getElementById('del').onclick = function () { confirmSheet('Удалить черновик?', '', 'Удалить', function () { delete S.ucols[p.id]; save(); back(); }); };
+  var dl = document.getElementById('del');
+  if (dl) dl.onclick = function () { confirmSheet('Удалить черновик?', '', 'Удалить', function () { delete S.ucols[p.id]; save(); back(); }); };
   document.getElementById('pub').onclick = function () {
     if (!u.name.trim()) { alertMsg('Введите название коллекции.'); return; }
     if (u.gifts.length < 3) { alertMsg('Нужно минимум 3 карточки. Сейчас: ' + u.gifts.length + '.'); return; }
-    u.name = u.name.trim(); u.created = true; save(); haptic(); root('mine');
+    u.name = u.name.trim();
+    if (ed) { save(); haptic(); (SERVER ? syncNow() : Promise.resolve()).then(function () { if (syncErr) { alertMsg('Не удалось сохранить. Проверьте интернет и повторите.'); return; } back(); }); return; }
+    u.created = true; save(); haptic(); root('mine');
   };
 }
 function screenPreview(p) {
@@ -1140,7 +1162,7 @@ function screenPreview(p) {
     if (badName(u.name)) { alertMsg('Это название недоступно, измените его.'); return; }
     if (u.gifts.length < 3) { alertMsg('Нужно минимум 3 карточки. Сейчас: ' + u.gifts.length + '. Добавьте ещё.'); return; }
     u.name = u.name.trim(); save();
-    confirmSheet('Опубликовать «' + u.name + '»?', 'После публикации изменить коллекцию нельзя, можно будет только удалить.', 'Опубликовать', function () { publishItem('col', p.id, function () { collMode = 'gift'; root('coll'); }); });
+    confirmSheet('Опубликовать «' + u.name + '»?', (isAdmin() ? 'Коллекция сразу попадёт в Museum.' : 'После публикации изменить коллекцию нельзя, можно будет только удалить.'), 'Опубликовать', function () { publishItem('col', p.id, function () { if (S.ucols[p.id] && S.ucols[p.id].museum) root('museum'); else { collMode = 'gift'; root('coll'); } }); });
   };
 }
 
@@ -1221,7 +1243,7 @@ function render() {
   if (c.s === 'theme' && !S.themes.some(function (x) { return x.id === c.id; })) return root('museum');
   if (c.s === 'col' && !S.cols[c.id]) { stack.pop(); return render(); }
   if ((c.s === 'ucol' || c.s === 'draft' || c.s === 'preview') && !S.ucols[c.id]) { stack.pop(); return render(); }
-  if ((c.s === 'draft' || c.s === 'preview') && !S.ucols[c.id].draft) { stack.pop(); return render(); }
+  if ((c.s === 'draft' || c.s === 'preview') && !S.ucols[c.id].draft && !(c.edit && S.ucols[c.id].museum && isAdmin())) { stack.pop(); return render(); }
   if ((c.s === 'cardedit' || c.s === 'cardprev' || c.s === 'cardview' || c.s === 'cardadd') && !S.cards[c.id]) { stack.pop(); return render(); }
   if ((c.s === 'cardedit' || c.s === 'cardprev') && !S.cards[c.id].draft) { stack.pop(); return render(); }
   if (c.s === 'cardview' && S.cards[c.id].draft) { stack.pop(); return render(); }
@@ -1236,7 +1258,7 @@ function boot() {
     bootErr = e && e.status ? e.message : 'Нет связи с сервером.'; render();
   });
 }
-document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && SERVER && booted && tab === 'coll') refreshPublic(function () { var a = document.activeElement; if (cur().s === 'coll' && !modal.innerHTML && !(a && a.tagName === 'INPUT')) keepScroll(render); }); else if (document.visibilityState === 'hidden' && SERVER && booted) syncNow(); });
+document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && SERVER && booted && (tab === 'coll' || tab === 'museum' || tab === 'mine')) refreshPublic(function () { var a = document.activeElement; if (cur().s === tab && !modal.innerHTML && !(a && a.tagName === 'INPUT')) keepScroll(render); }); else if (document.visibilityState === 'hidden' && SERVER && booted) syncNow(); });
 render();
 if (SERVER) boot();
 try {
