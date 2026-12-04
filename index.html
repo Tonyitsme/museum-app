@@ -55,7 +55,7 @@ nav button.on{background:#b0a59d;color:#141110}
 .cardx{position:relative;width:100%;aspect-ratio:1.6/1;border-radius:26px;background:radial-gradient(circle at 25% 15%,#52b6ff,#1f7df0 55%,#1665d6);box-shadow:0 10px 30px rgba(0,0,0,.6)}
 .cdec{position:absolute;inset:0;border-radius:26px;overflow:hidden;pointer-events:none}
 .camt{position:absolute;left:7%;top:38%;display:flex;align-items:center;gap:6px;color:#d8f1ff}.camt b{font-size:15px;letter-spacing:.5px;opacity:.9}
-.cusd{position:absolute;left:8%;top:56%}
+.camt-n{font-size:24px;font-weight:800;color:#fff;line-height:1}.cusd{position:absolute;left:8%;top:56%;font-size:12px;font-weight:700;color:#bfe3ff;letter-spacing:.5px}
 .spoil{display:inline-block;border-radius:6px;background:radial-gradient(circle,rgba(255,255,255,.95) 0 1px,transparent 1.6px) 0 0/5px 5px,radial-gradient(circle,rgba(255,255,255,.7) 0 .8px,transparent 1.4px) 2px 3px/7px 7px,rgba(255,255,255,.22);animation:spo 1.4s steps(6) infinite}
 @keyframes spo{from{background-position:0 0,2px 3px,0 0}to{background-position:5px 5px,9px 10px,0 0}}
 .cqr{position:absolute;right:11%;top:52%;width:38px;height:38px;border-radius:10px;background:#eef3fb;display:flex;align-items:center;justify-content:center}
@@ -622,8 +622,8 @@ function screenCard() {
   var h = segHtml() + '<div style="display:flex;justify-content:space-between;align-items:center"><h1>Моя карта</h1><button class="playb" id="play" aria-label="Воспроизвести">▶&#xFE0E;</button></div>' +
     '<div class="stage" id="stage"><div class="cardx" id="cardx"><div class="cdec">' +
     '<i class="spk" style="left:12%;top:10%"></i><i class="spk s2" style="left:44%;top:6%"></i><i class="spk" style="left:72%;top:22%"></i><i class="spk s2" style="left:30%;top:84%"></i><i class="spk" style="left:6%;top:62%"></i>' +
-    '<div class="camt"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 2l9 8-9 12L3 10z" fill="#d8f1ff"/><path d="M12 2l9 8H3z" fill="#fff"/></svg><span class="spoil" style="width:64px;height:20px"></span><b>GRAM</b></div>' +
-    '<div class="cusd"><span class="spoil" style="width:46px;height:11px"></span></div>' +
+    '<div class="camt"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 2l9 8-9 12L3 10z" fill="#d8f1ff"/><path d="M12 2l9 8H3z" fill="#fff"/></svg><span class="camt-n">0.00</span><b>GRAM</b></div>' +
+    '<div class="cusd">$0.00</div>' +
     '<div class="cqr"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#9db4d0" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM19 19h2v2h-2z"/></svg></div>' +
     '<div class="cnick">✦ ' + esc(NICK) + '</div><div class="cedge">MUSEUM · GIFT · CARD</div></div>';
   items.forEach(function (it) {
