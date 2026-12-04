@@ -62,7 +62,7 @@ nav button.on{background:#b0a59d;color:#141110}
 .cnick{position:absolute;left:6%;bottom:6%;font-size:12px;font-weight:700;color:#fff}
 .cedge{position:absolute;right:3px;top:8%;bottom:8%;writing-mode:vertical-rl;font:600 6.5px ui-monospace,Menlo,monospace;letter-spacing:1.2px;color:rgba(255,255,255,.4);display:flex;align-items:center}
 .spk{position:absolute;width:10px;height:10px;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:.9}.spk.s2{width:6px;height:6px;opacity:.6}
-.ci{position:absolute;touch-action:none;cursor:grab;z-index:3;-webkit-touch-callout:none}.ci svg{width:100%;height:auto;aspect-ratio:1;display:block;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}.ci.sel{outline:2px dashed #fff;outline-offset:4px;border-radius:12px;z-index:4}
+.stage{overscroll-behavior:none}.ci{position:absolute;touch-action:none;cursor:grab;z-index:3;-webkit-touch-callout:none}.ci svg{width:100%;height:auto;aspect-ratio:1;display:block;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}.ci.sel{outline:2px dashed #fff;outline-offset:4px;border-radius:12px;z-index:4}
 .cx{position:absolute;top:-16px;right:-16px;width:28px;height:28px;border-radius:14px;border:0;background:#141110;color:#fff;font-size:18px;line-height:1;padding:0;cursor:pointer;z-index:5}
 .playb{flex:none;width:40px;height:40px;border-radius:20px;border:0;background:var(--card);color:var(--text);font-size:16px;line-height:1;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}.gift .tick,.mlist .mchk{min-width:18px;width:auto;padding:0 5px;box-sizing:border-box}.mn{position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:14px;border:0;background:#141110;color:var(--text);font-size:19px;line-height:1;padding:0;cursor:pointer;z-index:2}.mlist .mrow.sel .mchk{display:flex}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}.chip{flex:none;border:0;border-radius:999px;padding:8px 14px;background:var(--card);color:var(--muted);font:inherit;font-size:13px;font-weight:700;cursor:pointer}.chip.on{background:#b0a59d;color:#141110}.tag{font-size:12px;color:var(--soft)}.mrow{display:flex;align-items:center;gap:12px;padding:8px;border-radius:14px;background:var(--track);cursor:pointer;touch-action:manipulation}.mrow svg{width:48px;height:48px;flex:none;border-radius:12px;background:var(--card);padding:4px}.mname{flex:1;font-weight:700;font-size:15px}.mchk{display:none;color:var(--green);font-weight:800;font-size:18px}.mrow.sel{outline:2px solid var(--accent)}.mrow.on{outline:2px solid var(--green)}.mrow.sel .mchk,.mrow.on .mchk{display:inline}.mlist{display:flex;flex-direction:column;gap:8px}.stk-top{position:sticky;top:0;z-index:5;margin:0 -16px;padding:10px 16px 8px;background:var(--bg);display:flex;gap:10px;align-items:center}.stk-top input{flex:1;min-width:0}.stk-bot{position:sticky;bottom:0;z-index:5;margin:0 -16px;padding:12px 16px 14px;background:var(--bg);border-top:1px solid var(--track)}.empty{color:var(--muted);font-size:14px;line-height:1.5;padding:8px 0}
@@ -700,6 +700,9 @@ function screenCard() {
     else if (ks.length === 1) startDrag(pts[ks[0]].x, pts[ks[0]].y);
   }
   stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+  // iPhone: не даём странице и Telegram тянуться, пока двигаем подарок
+  stage.addEventListener('touchstart', function (e) { if (act) e.preventDefault(); }, { passive: false });
+  stage.addEventListener('touchmove', function (e) { if (act) e.preventDefault(); }, { passive: false });
   document.getElementById('play').onclick = function () { if (!items.length) return; playWave(els(), cardIds(), this); };
   document.getElementById('addc').onclick = function () { if (items.length >= CMAX) { alertMsg('На карте не больше ' + CMAX + ' подарков.'); return; } kq = ''; go('cardadd'); };
   var clr = document.getElementById('clr');
@@ -932,6 +935,7 @@ function render() {
   if (c.s === 'pick' && (!GBY[c.id] || !GBY[c.id].models || (c.kind === 'k' ? false : c.kind === 'u' ? !S.ucols[c.cid] : !S.cols[c.cid]))) { stack.pop(); return render(); }
   var fn = { pick: screenPick, museum: screenMuseum, theme: screenTheme, col: screenCol, coll: screenColl, ucol: screenUcol, mine: screenMine, draft: screenDraft, preview: screenPreview, gift: screenGift, cardadd: screenCardAdd }[c.s];
   fn(c);
+  try { if (tg) { if (c.s === 'mine' && mineMode === 'card') tg.disableVerticalSwipes(); else tg.enableVerticalSwipes(); } } catch (e) {}
   renderNav(); setBack();
 }
 render();
