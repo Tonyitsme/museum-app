@@ -50,7 +50,7 @@ nav button.on{background:#b0a59d;color:#141110}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .stat{background:var(--card);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:2px}
 .stat b{font-family:Unbounded,sans-serif;font-size:20px;font-weight:600}
-.pick.sel{outline:2px solid var(--accent)}
+.pick.sel{outline:2px solid var(--accent)}.gift .tick,.mlist .mchk{min-width:18px;width:auto;padding:0 5px;box-sizing:border-box}.mn{position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:14px;border:0;background:#141110;color:var(--text);font-size:19px;line-height:1;padding:0;cursor:pointer;z-index:2}.mlist .mrow.sel .mchk{display:flex}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}.chip{flex:none;border:0;border-radius:999px;padding:8px 14px;background:var(--card);color:var(--muted);font:inherit;font-size:13px;font-weight:700;cursor:pointer}.chip.on{background:#b0a59d;color:#141110}.tag{font-size:12px;color:var(--soft)}.mrow{display:flex;align-items:center;gap:12px;padding:8px;border-radius:14px;background:var(--track);cursor:pointer;touch-action:manipulation}.mrow svg{width:48px;height:48px;flex:none;border-radius:12px;background:var(--card);padding:4px}.mname{flex:1;font-weight:700;font-size:15px}.mchk{display:none;color:var(--green);font-weight:800;font-size:18px}.mrow.sel{outline:2px solid var(--accent)}.mrow.on{outline:2px solid var(--green)}.mrow.sel .mchk,.mrow.on .mchk{display:inline}.mlist{display:flex;flex-direction:column;gap:8px}.stk-top{position:sticky;top:0;z-index:5;margin:0 -16px;padding:10px 16px 8px;background:var(--bg);display:flex;gap:10px;align-items:center}.stk-top input{flex:1;min-width:0}.stk-bot{position:sticky;bottom:0;z-index:5;margin:0 -16px;padding:12px 16px 14px;background:var(--bg);border-top:1px solid var(--track)}.empty{color:var(--muted);font-size:14px;line-height:1.5;padding:8px 0}
 .mlist{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mlist .mrow{position:relative;flex-direction:column;justify-content:center;gap:8px;padding:10px 6px 12px;background:var(--card);border-radius:16px;min-height:132px}.mlist .mrow svg{width:100%;max-width:92px;height:auto;aspect-ratio:1;padding:0;border-radius:0;background:none}.mlist .mname{flex:none;font-size:12px;text-align:center;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}.mlist .mchk{position:absolute;top:6px;right:6px;width:18px;height:18px;border-radius:9px;background:var(--green);color:#141110;font-size:12px;align-items:center;justify-content:center}.mlist .mrow.sel .mchk,.mlist .mrow.on .mchk{display:flex}
 .pv .hd{position:absolute;top:2px;left:2px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px;touch-action:none;cursor:grab;z-index:2;user-select:none}.pv .rm{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:12px;border:0;background:#141110;color:var(--text);font-size:16px;line-height:1;cursor:pointer;z-index:2;padding:0}.pv.drag{z-index:10;opacity:.92;box-shadow:0 8px 24px rgba(0,0,0,.55)}.pv.over{outline:2px solid var(--accent)}
@@ -123,6 +123,25 @@ function item(id) {
   if (id.indexOf(':') < 0) return GBY[id] || { id: id, name: id, supply: 0, hue: 0, shape: 0 };
   return MBY[id] || { id: id, name: '…', sub: '', gid: id.split(':')[0], hue: 0, shape: 0 };
 }
+var MAXC = 6;
+function copies(arr, id) { var n = 0; arr.forEach(function (x) { if (x === id) n++; }); return n; }
+function addCopy(arr, id) {
+  if (copies(arr, id) >= MAXC) { alertMsg('Не больше ' + MAXC + ' копий одного подарка.'); return false; }
+  var last = arr.lastIndexOf(id); if (last >= 0) arr.splice(last + 1, 0, id); else arr.push(id); return true;
+}
+function delCopy(arr, id) { var i = arr.lastIndexOf(id); if (i >= 0) arr.splice(i, 1); }
+function markSel(el, n) {
+  el.classList.toggle('sel', n > 0);
+  var t = el.querySelector('.tick, .mchk'), b = el.querySelector('.mn');
+  if (n > 0) {
+    if (!t) { t = document.createElement('span'); t.className = 'tick'; el.insertBefore(t, el.firstChild); }
+    t.textContent = n > 1 ? '×' + n : '✓';
+    if (!b) { b = document.createElement('button'); b.className = 'mn'; b.textContent = '−'; b.setAttribute('aria-label', 'Убрать копию'); el.appendChild(b); }
+  } else {
+    if (t && t.classList.contains('tick')) t.remove();
+    if (b) b.remove();
+  }
+}
 function has(arr, gid) { return arr.some(function (x) { return x === gid || x.indexOf(gid + ':') === 0; }); }
 function cnt(arr, gid) { return arr.filter(function (x) { return x === gid || x.indexOf(gid + ':') === 0; }).length; }
 function matchGift(g, q) {
@@ -159,6 +178,7 @@ function seed() {
 var S;
 try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
 if (!S || !S.themes) S = seed();
+Object.keys(S.ucols || {}).forEach(function (k) { var u = S.ucols[k]; if (u.draft && u.created === undefined && u.gifts.length >= 3 && (u.name || '').trim()) u.created = true; });
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function uid(p) { return p + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36); }
 function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -205,18 +225,26 @@ function loadLottie(cb) {
   sc.onerror = function () { lotLoading = false; lotQueue.splice(0).forEach(function (f) { f(false); }); };
   document.head.appendChild(sc);
 }
-function stopAnim() {
-  if (!curAnim) return; var c = curAnim; curAnim = null; c.dead = true;
+function killTok(c) {
+  c.dead = true;
   try { if (c.anim) c.anim.destroy(); } catch (e) {}
   if (c.box && c.box.parentNode) c.box.parentNode.removeChild(c.box);
   if (c.svg) c.svg.style.visibility = '';
 }
-function playAnim(host, gname, mname) {
-  stopAnim();
-  var svg = host && host.querySelector('svg'); if (!svg) return;
-  var token = { svg: svg }; curAnim = token;
+var wave = null;
+function stopWave() {
+  if (!wave) return; var w = wave; wave = null; w.dead = true;
+  if (w.tok) killTok(w.tok);
+  if (w.btn) w.btn.textContent = '▶ Воспроизвести';
+}
+function stopAnim() {
+  stopWave();
+  if (!curAnim) return; var c = curAnim; curAnim = null; killTok(c);
+}
+function runAnim(host, gname, mname, token, fin) {
   loadLottie(function (ok) {
-    if (!ok || token.dead) return;
+    if (!ok || token.dead) { if (!token.dead) fin(token); return; }
+    var svg = token.svg;
     var hr = host.getBoundingClientRect(), sr = svg.getBoundingClientRect();
     var box = document.createElement('div');
     box.style.cssText = 'position:absolute;pointer-events:none;left:' + (sr.left - hr.left) + 'px;top:' + (sr.top - hr.top) + 'px;width:' + sr.width + 'px;height:' + sr.height + 'px';
@@ -224,15 +252,40 @@ function playAnim(host, gname, mname) {
     var vs = imgVariants(mname), k = 0;
     (function tryNext() {
       if (token.dead) return;
-      if (k >= vs.length) { if (curAnim === token) stopAnim(); return; }
+      if (k >= vs.length) { fin(token); return; }
       var url = 'https://cdn.changes.tg/gifts/models/' + encodeURIComponent(gname) + '/lottie/' + encodeURIComponent(vs[k++]) + '.json';
       var a = lottie.loadAnimation({ container: box, renderer: 'svg', loop: false, autoplay: true, path: url });
       token.anim = a;
       a.addEventListener('DOMLoaded', function () { if (!token.dead) svg.style.visibility = 'hidden'; });
       a.addEventListener('data_failed', function () { try { a.destroy(); } catch (e) {} box.innerHTML = ''; tryNext(); });
-      a.addEventListener('complete', function () { if (curAnim === token) stopAnim(); });
+      a.addEventListener('complete', function () { fin(token); });
     })();
   });
+}
+function playAnim(host, gname, mname) {
+  stopAnim();
+  var svg = host && host.querySelector('svg'); if (!svg) return;
+  var token = { svg: svg }; curAnim = token;
+  runAnim(host, gname, mname, token, function (t) { if (curAnim === t) stopAnim(); });
+}
+// Волна: подарки по очереди, у каждого один круг (первые 12)
+function playWave(hosts, ids, btn) {
+  if (wave) { stopAnim(); return; }
+  stopAnim();
+  var list = [];
+  ids.slice(0, 12).forEach(function (id, i) { var it = item(id); if (it.gid && hosts[i]) list.push({ el: hosts[i], g: it.sub, m: it.name }); });
+  if (!list.length) { alertMsg('У этих подарков пока нет анимации.'); return; }
+  var w = wave = { btn: btn }, i = 0;
+  btn.textContent = '■ Остановить';
+  (function step() {
+    if (w.dead) return;
+    if (i >= list.length) { if (wave === w) stopWave(); return; }
+    var x = list[i++], svg = x.el.querySelector('svg');
+    if (!svg) { step(); return; }
+    try { x.el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
+    var tok = { svg: svg }; w.tok = tok;
+    runAnim(x.el, x.g, x.m, tok, function (t) { killTok(t); step(); });
+  })();
 }
 function imgUrl(g, m) { return 'https://cdn.changes.tg/gifts/models/' + encodeURIComponent(g) + '/png/' + encodeURIComponent(m) + '.png'; }
 function imgVariants(n) {
@@ -339,14 +392,15 @@ function bindGifts(el0, onTap, onLong) {
 function giftCard(g) {
   return '<div class="gift" data-gid="' + g.id + '">' + art(g) + '<div class="nm">' + esc(g.name) + '</div><div class="sp">' + (g.sub ? esc(g.sub) : (g.models ? g.models.length + ' ' + plural(g.models.length, 'модель', 'модели', 'моделей') : '')) + '</div></div>';
 }
-function pickCard(g, arr) {
+function pickCard(g, arr, dup) {
   var n = cnt(arr, g.id);
-  return '<div class="gift pick' + (n ? ' sel' : '') + '" data-gid="' + g.id + '">' + (n ? '<span class="tick">' + (n > 1 || g.models ? n : '✓') + '</span>' : '') + art(g) + '<div class="nm">' + esc(g.name) + '</div>' + (g.models ? '<div class="sp">' + g.models.length + ' ' + plural(g.models.length, 'модель', 'модели', 'моделей') + '</div>' : '') + '</div>';
+  return '<div class="gift pick' + (n ? ' sel' : '') + '" data-gid="' + g.id + '">' + (n ? '<span class="tick">' + (g.models ? n : (n > 1 ? '×' + n : '✓')) + '</span>' : '') + (n && dup && !g.models ? '<button class="mn" data-mn="' + g.id + '" aria-label="Убрать копию">−</button>' : '') + art(g) + '<div class="nm">' + esc(g.name) + '</div>' + (g.models ? '<div class="sp">' + g.models.length + ' ' + plural(g.models.length, 'модель', 'модели', 'моделей') + '</div>' : '') + '</div>';
 }
 function chooseGift(gid, arr, done, target) {
   var g = GBY[gid];
   if (g.models) { closeModal(); go('pick', { id: gid, kind: target.kind, cid: target.cid }); return; }
-  var i = arr.indexOf(gid); if (i >= 0) arr.splice(i, 1); else arr.push(gid);
+  if (target.kind === 'u') { if (!addCopy(arr, gid)) return; haptic(); }
+  else { var i = arr.indexOf(gid); if (i >= 0) arr.splice(i, 1); else arr.push(gid); }
   save(); done();
 }
 function tapItem(gid) { go('gift', { id: gid }); }
@@ -480,13 +534,14 @@ function screenColl() {
 function screenUcol(p) {
   var u = S.ucols[p.id], st = stats(u.gifts), liked = !!S.liked[p.id], mineC = u.authorId === MEID || isAdmin();
   var h = '<button class="back" id="bk">← Назад</button><div><div class="crumb">' + 'Коллекции' + '</div><h1>' + esc(u.name) + '</h1><div class="muted" style="margin-top:4px">от ' + esc(u.author) + '</div></div>' +
-    '<div style="display:flex;justify-content:space-between;align-items:center"><div class="muted">' + itemsText(u.gifts) + '</div><button class="like' + (liked ? ' on' : '') + '" id="lk">♥ ' + lk(u, p.id) + '</button></div><div class="grid3">';
+    '<div style="display:flex;justify-content:space-between;align-items:center"><div class="muted">' + itemsText(u.gifts) + '</div><button class="like' + (liked ? ' on' : '') + '" id="lk">♥ ' + lk(u, p.id) + '</button></div><button class="btn ghost" id="play">▶ Воспроизвести</button><div class="grid3">';
   u.gifts.forEach(function (gid) { h += '<div class="gift bare" data-gid="' + gid + '" style="' + bgCss(u.bg) + '">' + art(item(gid)) + '</div>'; });
   h += '</div><div class="muted">Нажмите на картинку, чтобы увидеть подробности. Эту коллекцию нельзя изменить.</div>';
   if (mineC) h += '<button class="btn danger" id="del">Удалить коллекцию</button>';
   V.innerHTML = h;
   document.getElementById('bk').onclick = back;
   document.getElementById('lk').onclick = function () { if (S.liked[p.id]) delete S.liked[p.id]; else S.liked[p.id] = 1; save(); haptic(); render(); };
+  document.getElementById('play').onclick = function () { playWave(V.querySelectorAll('.gift.bare'), u.gifts, this); };
   bindGifts(V, function (gid) {
     var it = item(gid), isM = !!it.gid;
     var info = isM ? '<div class="muted" style="text-align:center">' + esc(it.sub) + '</div>' + (it.pct != null ? '<div class="muted" style="text-align:center">Редкость: ' + String(it.pct).replace('.', ',') + '%</div>' : '')
@@ -521,7 +576,7 @@ function screenMine() {
   h += '<button class="btn ghost" id="own">' + (ownerMode ? '✓ Режим владельца включён (для проверки)' : 'Включить режим владельца (для проверки)') + '</button>';
   V.innerHTML = h;
   document.getElementById('mk').onclick = newDraft;
-  Array.prototype.forEach.call(V.querySelectorAll('[data-d]'), function (el) { el.onclick = function () { var id = el.getAttribute('data-d'); go(S.ucols[id].gifts.length ? 'preview' : 'draft', { id: id }); }; });
+  Array.prototype.forEach.call(V.querySelectorAll('[data-d]'), function (el) { el.onclick = function () { var id = el.getAttribute('data-d'); go(S.ucols[id].created && S.ucols[id].gifts.length ? 'preview' : 'draft', { id: id }); }; });
   Array.prototype.forEach.call(V.querySelectorAll('[data-dx]'), function (b) {
     b.onclick = function (e) {
       e.stopPropagation(); var id = b.getAttribute('data-dx'), u = S.ucols[id];
@@ -542,17 +597,18 @@ function draftSearch(q) {
   return { gifts: GIFTS.filter(function (g) { return g.name.toLowerCase().indexOf(q) >= 0; }), models: ms };
 }
 function modelCard(m, arr) {
-  var sel = arr.indexOf(m.id) >= 0;
-  return '<div class="gift pick mc' + (sel ? ' sel' : '') + '" data-mid="' + m.id + '">' + (sel ? '<span class="tick">✓</span>' : '') + art(m) + '<div class="nm">' + esc(m.name) + '</div><div class="sp">' + esc(m.sub) + '</div></div>';
+  var n = copies(arr, m.id), sel = n > 0;
+  return '<div class="gift pick mc' + (sel ? ' sel' : '') + '" data-mid="' + m.id + '">' + (sel ? '<span class="tick">' + (n > 1 ? '×' + n : '✓') + '</span><button class="mn" aria-label="Убрать копию">−</button>' : '') + art(m) + '<div class="nm">' + esc(m.name) + '</div><div class="sp">' + esc(m.sub) + '</div></div>';
 }
+function pubLabel(u) { return (u.created ? 'Сохранить' : 'Создать') + (u.gifts.length ? ' · выбрано ' + u.gifts.length : ''); }
 function screenDraft(p) {
   var u = S.ucols[p.id];
   var dres = draftSearch(dq);
-  var h = '<div style="display:flex;justify-content:space-between;align-items:center"><button class="back" id="bk">← Мои</button><button class="back" id="del" style="color:var(--accent);font-size:13px">Удалить черновик</button></div><h1>Черновик</h1><div class="muted">Пока это черновик, его можно менять. После публикации изменить коллекцию нельзя.</div>' +
+  var h = '<div style="display:flex;justify-content:space-between;align-items:center"><button class="back" id="bk">← Мои</button><button class="back" id="del" style="color:var(--accent);font-size:13px">Удалить черновик</button></div><h1>Черновик</h1><div class="muted">Пока это черновик, его можно менять. Нажмите на подарок ещё раз, чтобы добавить копию (до 6). После публикации изменить коллекцию нельзя.</div>' +
     '<input type="text" id="dn" placeholder="Название коллекции" maxlength="40" value="' + esc(u.name) + '">' +
-    '<div class="muted" id="dcnt">Подарки: выбрано ' + u.gifts.length + '</div><div class="stk-top"><input type="text" id="dq" placeholder="Поиск подарка или модели" value="' + esc(dq) + '"></div><div class="grid3">' + dres.gifts.map(function (g) { return pickCard(g, u.gifts); }).join('') + '</div>' +
+    '<div class="muted" id="dcnt">Подарки: выбрано ' + u.gifts.length + '</div><div class="stk-top"><input type="text" id="dq" placeholder="Поиск подарка или модели" value="' + esc(dq) + '"></div><div class="grid3">' + dres.gifts.map(function (g) { return pickCard(g, u.gifts, true); }).join('') + '</div>' +
     (dres.models.length ? '<div class="muted" style="font-weight:700">Модели</div><div class="grid3">' + dres.models.slice(0, dshow).map(function (m) { return modelCard(m, u.gifts); }).join('') + '</div>' + (dres.models.length > dshow ? '<button class="btn ghost" id="dmore">Показать ещё (' + (dres.models.length - dshow) + ')</button>' : '') : '') +
-    '<div class="stk-bot"><button class="btn" id="pub">Опубликовать' + (u.gifts.length ? ' · выбрано ' + u.gifts.length : '') + '</button></div>';
+    '<div class="stk-bot"><button class="btn" id="pub">' + pubLabel(u) + '</button></div>';
   V.innerHTML = h;
   document.getElementById('bk').onclick = back;
   var dqi = document.getElementById('dq');
@@ -561,33 +617,37 @@ function screenDraft(p) {
   inp.oninput = function () { u.name = inp.value; save(); };
   Array.prototype.forEach.call(V.querySelectorAll('[data-t]'), function (b) { b.onclick = function () { u.theme = b.getAttribute('data-t'); save(); keepScroll(render); }; });
   bindGifts(V, function (gid) { chooseGift(gid, u.gifts, function () { keepScroll(render); }, { kind: 'u', cid: p.id }); });
+  Array.prototype.forEach.call(V.querySelectorAll('.pick:not(.mc) .mn'), function (b) {
+    b.addEventListener('click', function (e) { e.stopPropagation(); delCopy(u.gifts, b.getAttribute('data-mn')); save(); haptic(); keepScroll(render); });
+  });
   var more = document.getElementById('dmore');
   if (more) more.onclick = function () { dshow += 30; keepScroll(function () { screenDraft(p); }); };
   Array.prototype.forEach.call(V.querySelectorAll('.mc'), function (r) {
     var sx = 0, sy = 0, moved = false;
     r.addEventListener('pointerdown', function (e) { sx = e.clientX; sy = e.clientY; moved = false; });
     r.addEventListener('pointermove', function (e) { if (Math.abs(e.clientX - sx) + Math.abs(e.clientY - sy) > 10) moved = true; });
-    r.addEventListener('click', function () {
+    r.addEventListener('click', function (e) {
       if (moved) return;
-      var id = r.getAttribute('data-mid'), i = u.gifts.indexOf(id), m = MBY[id];
-      if (i >= 0) { u.gifts.splice(i, 1); stopAnim(); r.classList.remove('sel'); var t = r.querySelector('.tick'); if (t) t.remove(); }
-      else { u.gifts.push(id); r.classList.add('sel'); var tk = document.createElement('span'); tk.className = 'tick'; tk.textContent = '✓'; r.insertBefore(tk, r.firstChild); if (m) playAnim(r, m.sub, m.name); }
+      var id = r.getAttribute('data-mid'), m = MBY[id];
+      if (e.target.closest && e.target.closest('.mn')) { delCopy(u.gifts, id); stopAnim(); }
+      else { if (!addCopy(u.gifts, id)) return; if (m) playAnim(r, m.sub, m.name); }
+      markSel(r, copies(u.gifts, id));
       save(); haptic();
       document.getElementById('dcnt').textContent = 'Подарки: выбрано ' + u.gifts.length;
-      document.getElementById('pub').textContent = 'Опубликовать' + (u.gifts.length ? ' · выбрано ' + u.gifts.length : '');
+      document.getElementById('pub').textContent = pubLabel(u);
     });
   });
   document.getElementById('del').onclick = function () { confirmSheet('Удалить черновик?', '', 'Удалить', function () { delete S.ucols[p.id]; save(); back(); }); };
   document.getElementById('pub').onclick = function () {
     if (!u.name.trim()) { alertMsg('Введите название коллекции.'); return; }
-    if (!u.gifts.length) { alertMsg('Выберите хотя бы один подарок.'); return; }
-    u.name = u.name.trim(); save(); go('preview', { id: p.id });
+    if (u.gifts.length < 3) { alertMsg('Нужно минимум 3 карточки. Сейчас: ' + u.gifts.length + '.'); return; }
+    u.name = u.name.trim(); u.created = true; save(); haptic(); root('mine');
   };
 }
 function screenPreview(p) {
   var u = S.ucols[p.id];
   var h = '<button class="back" id="bk">← Назад</button><div><div class="crumb">Предпросмотр</div><div class="ptw"><input type="text" id="pn" class="ptitle" maxlength="40" placeholder="Название коллекции" value="' + esc(u.name) + '"><span class="pen">✎</span></div><div class="muted" style="margin-top:4px">от ' + esc(u.author) + ' · ' + itemsText(u.gifts) + '</div></div>' +
-    '<div class="muted">Потяните за значок ⠿, чтобы изменить порядок. Крестик убирает из коллекции.</div>' + palette(u) + '<div class="grid3">';
+    '<div class="muted">Потяните за значок ⠿, чтобы изменить порядок. Крестик убирает из коллекции.</div><button class="btn ghost" id="play">▶ Воспроизвести</button>' + palette(u) + '<div class="grid3">';
   u.gifts.forEach(function (gid, i) {
     var g = item(gid);
     h += '<div class="gift pv" data-i="' + i + '" style="' + bgCss(u.bg) + '"><span class="hd">⠿</span><button class="rm" data-r="' + i + '" aria-label="Убрать">×</button>' + art(g) + '<div class="nm">' + esc(g.name) + '</div><div class="sp">' + (g.sub ? esc(g.sub) : (g.models ? g.models.length + ' ' + plural(g.models.length, 'модель', 'модели', 'моделей') : '')) + '</div></div>';
@@ -595,6 +655,7 @@ function screenPreview(p) {
   h += '</div><button class="btn ghost" id="more">+ Добавить ещё</button><div class="stk-bot"><button class="btn" id="go">Опубликовать</button></div>';
   V.innerHTML = h;
   bindPal(u);
+  document.getElementById('play').onclick = function () { playWave(V.querySelectorAll('.pv'), u.gifts, this); };
   function toEdit() {
     var prev = stack[stack.length - 2];
     if (prev && prev.s === 'draft' && prev.id === p.id) back(); else { stack[stack.length - 1] = { s: 'draft', id: p.id }; render(); }
@@ -634,6 +695,7 @@ function screenPreview(p) {
   });
   document.getElementById('go').onclick = function () {
     if (!u.name.trim()) { alertMsg('Введите название коллекции.'); return; }
+    if (u.gifts.length < 3) { alertMsg('Нужно минимум 3 карточки. Сейчас: ' + u.gifts.length + '. Добавьте ещё.'); return; }
     u.name = u.name.trim(); save();
     confirmSheet('Опубликовать «' + u.name + '»?', 'После публикации изменить коллекцию нельзя, можно будет только удалить.', 'Опубликовать', function () { u.draft = false; save(); root('coll'); });
   };
@@ -678,7 +740,23 @@ function screenPick(p) {
   document.getElementById('pdone').onclick = back;
   var rows = V.querySelectorAll('.mrow');
   document.getElementById('mq').oninput = function () { var q = this.value.trim().toLowerCase(); Array.prototype.forEach.call(rows, function (r) { r.style.display = r.getAttribute('data-n').indexOf(q) >= 0 ? '' : 'none'; }); };
-  Array.prototype.forEach.call(rows, function (r) { r.onclick = function () { var id = r.getAttribute('data-mid'), i = arr.indexOf(id); if (i >= 0) { arr.splice(i, 1); stopAnim(); } else { arr.push(id); playAnim(r, g.name, MBY[id] ? MBY[id].name : r.querySelector('.mname').textContent); } r.classList.toggle('sel'); save(); haptic(); count(); }; });
+  var dup = p.kind === 'u';
+  Array.prototype.forEach.call(rows, function (r) {
+    var id0 = r.getAttribute('data-mid');
+    if (dup) { var n0 = copies(arr, id0); if (n0 > 0) markSel(r, n0); }
+    r.onclick = function (e) {
+      var id = r.getAttribute('data-mid'), mname = MBY[id] ? MBY[id].name : r.querySelector('.mname').textContent;
+      if (dup) {
+        if (e.target.closest && e.target.closest('.mn')) { delCopy(arr, id); stopAnim(); }
+        else { if (!addCopy(arr, id)) return; playAnim(r, g.name, mname); }
+        markSel(r, copies(arr, id));
+      } else {
+        var i = arr.indexOf(id); if (i >= 0) { arr.splice(i, 1); stopAnim(); } else { arr.push(id); playAnim(r, g.name, mname); }
+        r.classList.toggle('sel');
+      }
+      save(); haptic(); count();
+    };
+  });
 }
 
 function setEnterHint(el) { if (el && el.tagName === 'INPUT') el.setAttribute('enterkeyhint', /Поиск/i.test(el.getAttribute('placeholder') || '') ? 'search' : 'done'); }
