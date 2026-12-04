@@ -532,11 +532,26 @@ function screenMine() {
   document.getElementById('own').onclick = function () { ownerMode = !ownerMode; try { localStorage.setItem('museum-owner', ownerMode ? '1' : '0'); } catch (e) {} render(); };
 }
 
+var dshow = 30, dlastq = '';
+function draftSearch(q) {
+  q = q.trim().toLowerCase();
+  if (q !== dlastq) { dlastq = q; dshow = 30; }
+  if (!q) return { gifts: GIFTS, models: [] };
+  var ms = [];
+  GIFTS.forEach(function (g) { if (g.models) g.models.forEach(function (m) { if (m.name.toLowerCase().indexOf(q) >= 0) ms.push(m); }); });
+  return { gifts: GIFTS.filter(function (g) { return g.name.toLowerCase().indexOf(q) >= 0; }), models: ms };
+}
+function modelCard(m, arr) {
+  var sel = arr.indexOf(m.id) >= 0;
+  return '<div class="gift pick mc' + (sel ? ' sel' : '') + '" data-mid="' + m.id + '">' + (sel ? '<span class="tick">✓</span>' : '') + art(m) + '<div class="nm">' + esc(m.name) + '</div><div class="sp">' + esc(m.sub) + '</div></div>';
+}
 function screenDraft(p) {
   var u = S.ucols[p.id];
+  var dres = draftSearch(dq);
   var h = '<div style="display:flex;justify-content:space-between;align-items:center"><button class="back" id="bk">← Мои</button><button class="back" id="del" style="color:var(--accent);font-size:13px">Удалить черновик</button></div><h1>Черновик</h1><div class="muted">Пока это черновик, его можно менять. После публикации изменить коллекцию нельзя.</div>' +
     '<input type="text" id="dn" placeholder="Название коллекции" maxlength="40" value="' + esc(u.name) + '">' +
-    '<div class="muted">Подарки: выбрано ' + u.gifts.length + '</div><div class="stk-top"><input type="text" id="dq" placeholder="Поиск подарка или модели" value="' + esc(dq) + '"></div><div class="grid3">' + GIFTS.filter(function (g) { return matchGift(g, dq); }).map(function (g) { return pickCard(g, u.gifts); }).join('') + '</div>' +
+    '<div class="muted" id="dcnt">Подарки: выбрано ' + u.gifts.length + '</div><div class="stk-top"><input type="text" id="dq" placeholder="Поиск подарка или модели" value="' + esc(dq) + '"></div><div class="grid3">' + dres.gifts.map(function (g) { return pickCard(g, u.gifts); }).join('') + '</div>' +
+    (dres.models.length ? '<div class="muted" style="font-weight:700">Модели</div><div class="grid3">' + dres.models.slice(0, dshow).map(function (m) { return modelCard(m, u.gifts); }).join('') + '</div>' + (dres.models.length > dshow ? '<button class="btn ghost" id="dmore">Показать ещё (' + (dres.models.length - dshow) + ')</button>' : '') : '') +
     '<div class="stk-bot"><button class="btn" id="pub">Опубликовать' + (u.gifts.length ? ' · выбрано ' + u.gifts.length : '') + '</button></div>';
   V.innerHTML = h;
   document.getElementById('bk').onclick = back;
@@ -546,6 +561,22 @@ function screenDraft(p) {
   inp.oninput = function () { u.name = inp.value; save(); };
   Array.prototype.forEach.call(V.querySelectorAll('[data-t]'), function (b) { b.onclick = function () { u.theme = b.getAttribute('data-t'); save(); keepScroll(render); }; });
   bindGifts(V, function (gid) { chooseGift(gid, u.gifts, function () { keepScroll(render); }, { kind: 'u', cid: p.id }); });
+  var more = document.getElementById('dmore');
+  if (more) more.onclick = function () { dshow += 30; keepScroll(function () { screenDraft(p); }); };
+  Array.prototype.forEach.call(V.querySelectorAll('.mc'), function (r) {
+    var sx = 0, sy = 0, moved = false;
+    r.addEventListener('pointerdown', function (e) { sx = e.clientX; sy = e.clientY; moved = false; });
+    r.addEventListener('pointermove', function (e) { if (Math.abs(e.clientX - sx) + Math.abs(e.clientY - sy) > 10) moved = true; });
+    r.addEventListener('click', function () {
+      if (moved) return;
+      var id = r.getAttribute('data-mid'), i = u.gifts.indexOf(id), m = MBY[id];
+      if (i >= 0) { u.gifts.splice(i, 1); stopAnim(); r.classList.remove('sel'); var t = r.querySelector('.tick'); if (t) t.remove(); }
+      else { u.gifts.push(id); r.classList.add('sel'); var tk = document.createElement('span'); tk.className = 'tick'; tk.textContent = '✓'; r.insertBefore(tk, r.firstChild); if (m) playAnim(r, m.sub, m.name); }
+      save(); haptic();
+      document.getElementById('dcnt').textContent = 'Подарки: выбрано ' + u.gifts.length;
+      document.getElementById('pub').textContent = 'Опубликовать' + (u.gifts.length ? ' · выбрано ' + u.gifts.length : '');
+    });
+  });
   document.getElementById('del').onclick = function () { confirmSheet('Удалить черновик?', '', 'Удалить', function () { delete S.ucols[p.id]; save(); back(); }); };
   document.getElementById('pub').onclick = function () {
     if (!u.name.trim()) { alertMsg('Введите название коллекции.'); return; }
