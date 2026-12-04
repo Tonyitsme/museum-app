@@ -50,7 +50,7 @@ nav button.on{background:#b0a59d;color:#141110}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .stat{background:var(--card);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:2px}
 .stat b{font-family:Unbounded,sans-serif;font-size:20px;font-weight:600}
-.pick.sel{outline:2px solid var(--accent)}.gift .tick,.mlist .mchk{min-width:18px;width:auto;padding:0 5px;box-sizing:border-box}.mn{position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:14px;border:0;background:#141110;color:var(--text);font-size:19px;line-height:1;padding:0;cursor:pointer;z-index:2}.mlist .mrow.sel .mchk{display:flex}
+.pick.sel{outline:2px solid var(--accent)}.playb{flex:none;width:40px;height:40px;border-radius:20px;border:0;background:var(--card);color:var(--text);font-size:16px;line-height:1;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}.gift .tick,.mlist .mchk{min-width:18px;width:auto;padding:0 5px;box-sizing:border-box}.mn{position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:14px;border:0;background:#141110;color:var(--text);font-size:19px;line-height:1;padding:0;cursor:pointer;z-index:2}.mlist .mrow.sel .mchk{display:flex}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}.chip{flex:none;border:0;border-radius:999px;padding:8px 14px;background:var(--card);color:var(--muted);font:inherit;font-size:13px;font-weight:700;cursor:pointer}.chip.on{background:#b0a59d;color:#141110}.tag{font-size:12px;color:var(--soft)}.mrow{display:flex;align-items:center;gap:12px;padding:8px;border-radius:14px;background:var(--track);cursor:pointer;touch-action:manipulation}.mrow svg{width:48px;height:48px;flex:none;border-radius:12px;background:var(--card);padding:4px}.mname{flex:1;font-weight:700;font-size:15px}.mchk{display:none;color:var(--green);font-weight:800;font-size:18px}.mrow.sel{outline:2px solid var(--accent)}.mrow.on{outline:2px solid var(--green)}.mrow.sel .mchk,.mrow.on .mchk{display:inline}.mlist{display:flex;flex-direction:column;gap:8px}.stk-top{position:sticky;top:0;z-index:5;margin:0 -16px;padding:10px 16px 8px;background:var(--bg);display:flex;gap:10px;align-items:center}.stk-top input{flex:1;min-width:0}.stk-bot{position:sticky;bottom:0;z-index:5;margin:0 -16px;padding:12px 16px 14px;background:var(--bg);border-top:1px solid var(--track)}.empty{color:var(--muted);font-size:14px;line-height:1.5;padding:8px 0}
 .mlist{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mlist .mrow{position:relative;flex-direction:column;justify-content:center;gap:8px;padding:10px 6px 12px;background:var(--card);border-radius:16px;min-height:132px}.mlist .mrow svg{width:100%;max-width:92px;height:auto;aspect-ratio:1;padding:0;border-radius:0;background:none}.mlist .mname{flex:none;font-size:12px;text-align:center;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}.mlist .mchk{position:absolute;top:6px;right:6px;width:18px;height:18px;border-radius:9px;background:var(--green);color:#141110;font-size:12px;align-items:center;justify-content:center}.mlist .mrow.sel .mchk,.mlist .mrow.on .mchk{display:flex}
 .pv .hd{position:absolute;top:2px;left:2px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px;touch-action:none;cursor:grab;z-index:2;user-select:none}.pv .rm{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:12px;border:0;background:#141110;color:var(--text);font-size:16px;line-height:1;cursor:pointer;z-index:2;padding:0}.pv.drag{z-index:10;opacity:.92;box-shadow:0 8px 24px rgba(0,0,0,.55)}.pv.over{outline:2px solid var(--accent)}
@@ -234,8 +234,8 @@ function killTok(c) {
 var wave = null;
 function stopWave() {
   if (!wave) return; var w = wave; wave = null; w.dead = true;
-  if (w.tok) killTok(w.tok);
-  if (w.btn) w.btn.textContent = '▶ Воспроизвести';
+  (w.toks || []).forEach(killTok);
+  if (w.btn) w.btn.textContent = '▶\uFE0E';
 }
 function stopAnim() {
   stopWave();
@@ -275,17 +275,15 @@ function playWave(hosts, ids, btn) {
   var list = [];
   ids.slice(0, 12).forEach(function (id, i) { var it = item(id); if (it.gid && hosts[i]) list.push({ el: hosts[i], g: it.sub, m: it.name }); });
   if (!list.length) { alertMsg('У этих подарков пока нет анимации.'); return; }
-  var w = wave = { btn: btn }, i = 0;
-  btn.textContent = '■ Остановить';
-  (function step() {
-    if (w.dead) return;
-    if (i >= list.length) { if (wave === w) stopWave(); return; }
-    var x = list[i++], svg = x.el.querySelector('svg');
-    if (!svg) { step(); return; }
-    try { x.el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
-    var tok = { svg: svg }; w.tok = tok;
-    runAnim(x.el, x.g, x.m, tok, function (t) { killTok(t); step(); });
-  })();
+  var w = wave = { btn: btn, toks: [] }, left = list.length;
+  btn.textContent = '■';
+  list.forEach(function (x) {
+    var svg = x.el.querySelector('svg');
+    if (!svg) { left--; return; }
+    var tok = { svg: svg }; w.toks.push(tok);
+    runAnim(x.el, x.g, x.m, tok, function (t) { killTok(t); left--; if (left <= 0 && wave === w) stopWave(); });
+  });
+  if (left <= 0) stopWave();
 }
 function imgUrl(g, m) { return 'https://cdn.changes.tg/gifts/models/' + encodeURIComponent(g) + '/png/' + encodeURIComponent(m) + '.png'; }
 function imgVariants(n) {
@@ -534,7 +532,7 @@ function screenColl() {
 function screenUcol(p) {
   var u = S.ucols[p.id], st = stats(u.gifts), liked = !!S.liked[p.id], mineC = u.authorId === MEID || isAdmin();
   var h = '<button class="back" id="bk">← Назад</button><div><div class="crumb">' + 'Коллекции' + '</div><h1>' + esc(u.name) + '</h1><div class="muted" style="margin-top:4px">от ' + esc(u.author) + '</div></div>' +
-    '<div style="display:flex;justify-content:space-between;align-items:center"><div class="muted">' + itemsText(u.gifts) + '</div><button class="like' + (liked ? ' on' : '') + '" id="lk">♥ ' + lk(u, p.id) + '</button></div><button class="btn ghost" id="play">▶ Воспроизвести</button><div class="grid3">';
+    '<div style="display:flex;justify-content:space-between;align-items:center"><div class="muted">' + itemsText(u.gifts) + '</div><div style="display:flex;gap:8px;align-items:center"><button class="playb" id="play" aria-label="Воспроизвести">▶&#xFE0E;</button><button class="like' + (liked ? ' on' : '') + '" id="lk">♥ ' + lk(u, p.id) + '</button></div></div><div class="grid3">';
   u.gifts.forEach(function (gid) { h += '<div class="gift bare" data-gid="' + gid + '" style="' + bgCss(u.bg) + '">' + art(item(gid)) + '</div>'; });
   h += '</div><div class="muted">Нажмите на картинку, чтобы увидеть подробности. Эту коллекцию нельзя изменить.</div>';
   if (mineC) h += '<button class="btn danger" id="del">Удалить коллекцию</button>';
@@ -647,7 +645,7 @@ function screenDraft(p) {
 function screenPreview(p) {
   var u = S.ucols[p.id];
   var h = '<button class="back" id="bk">← Назад</button><div><div class="crumb">Предпросмотр</div><div class="ptw"><input type="text" id="pn" class="ptitle" maxlength="40" placeholder="Название коллекции" value="' + esc(u.name) + '"><span class="pen">✎</span></div><div class="muted" style="margin-top:4px">от ' + esc(u.author) + ' · ' + itemsText(u.gifts) + '</div></div>' +
-    '<div class="muted">Потяните за значок ⠿, чтобы изменить порядок. Крестик убирает из коллекции.</div><button class="btn ghost" id="play">▶ Воспроизвести</button>' + palette(u) + '<div class="grid3">';
+    '<div style="display:flex;gap:12px;align-items:center"><div class="muted" style="flex:1">Потяните за значок ⠿, чтобы изменить порядок. Крестик убирает из коллекции.</div><button class="playb" id="play" aria-label="Воспроизвести">▶&#xFE0E;</button></div>' + palette(u) + '<div class="grid3">';
   u.gifts.forEach(function (gid, i) {
     var g = item(gid);
     h += '<div class="gift pv" data-i="' + i + '" style="' + bgCss(u.bg) + '"><span class="hd">⠿</span><button class="rm" data-r="' + i + '" aria-label="Убрать">×</button>' + art(g) + '<div class="nm">' + esc(g.name) + '</div><div class="sp">' + (g.sub ? esc(g.sub) : (g.models ? g.models.length + ' ' + plural(g.models.length, 'модель', 'модели', 'моделей') : '')) + '</div></div>';
