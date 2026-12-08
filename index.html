@@ -546,9 +546,15 @@ function startAnim(host, token, t, fin, prep) {
 function runAnim(host, gname, mname, token, fin) {
   Promise.all([lotData(gname, mname), new Promise(function (r) { loadLottie(r); })]).then(function (r) { startAnim(host, token, r[1] ? r[0] : false, fin); });
 }
+// svg самого подарка (не узора: у узора тоже есть svg)
+function artSvg(host) {
+  var l = host ? host.querySelectorAll('svg') : [];
+  for (var i = 0; i < l.length; i++) if (!l[i].closest('.patl')) return l[i];
+  return null;
+}
 function playAnim(host, gname, mname) {
   stopAnim();
-  var svg = host && host.querySelector('svg'); if (!svg) return;
+  var svg = artSvg(host); if (!svg) return;
   var token = { svg: svg }; curAnim = token;
   runAnim(host, gname, mname, token, function (t) { if (curAnim === t) stopAnim(); });
 }
@@ -586,7 +592,7 @@ function playWave(hosts, ids, btn, all) {
     });
   }
   var items = [];
-  list.forEach(function (x) { var svg = x.el.querySelector('svg'); if (!svg) return; var tok = { svg: svg }; w.toks.push(tok); items.push({ x: x, tok: tok, q: false, playing: false }); });
+  list.forEach(function (x) { var svg = artSvg(x.el); if (!svg) return; var tok = { svg: svg }; w.toks.push(tok); items.push({ x: x, tok: tok, q: false, playing: false }); });
   if (!items.length) { stopWave(); return; }
   var vis = all ? items.slice() : items.filter(function (it) { return visible(it.x.el); });
   if (!vis.length) vis = [items[0]];
