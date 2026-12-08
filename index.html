@@ -416,15 +416,15 @@ function playAnim(host, gname, mname) {
   var token = { svg: svg }; curAnim = token;
   runAnim(host, gname, mname, token, function (t) { if (curAnim === t) stopAnim(); });
 }
-// Волна: по нажатию сначала подгружаем и готовим всё (до 12), потом запускаем вместе, не больше 3 одновременно.
+// Волна: по нажатию сначала подгружаем и готовим всё (до 12), потом запускаем вместе, не больше 6 одновременно.
 // Готовим только видимые на экране подарки; остальные - когда до них долистали.
-function playWave(hosts, ids, btn) {
+function playWave(hosts, ids, btn, all) {
   if (wave) { stopAnim(); return; }
   stopAnim();
   var list = [];
-  ids.slice(0, 12).forEach(function (id, i) { var it = item(id); if (it.gid && hosts[i]) list.push({ el: hosts[i], g: it.sub, m: it.name }); });
+  ids.slice(0, all ? 6 : 12).forEach(function (id, i) { var it = item(id); if (it.gid && hosts[i]) list.push({ el: hosts[i], g: it.sub, m: it.name }); });
   if (!list.length) { alertMsg('У этих подарков пока нет анимации.'); return; }
-  var w = wave = { btn: btn, toks: [], obs: null }, running = 0, readyQ = [], preparing = 0, gate = false, MAXC = 3;
+  var w = wave = { btn: btn, toks: [], obs: null }, running = 0, readyQ = [], preparing = 0, gate = false, MAXC = 6;
   btn.textContent = '■';
   function visible(el) { var r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight - 60 && r.width > 0; }
   function pump() {
@@ -452,7 +452,7 @@ function playWave(hosts, ids, btn) {
   var items = [];
   list.forEach(function (x) { var svg = x.el.querySelector('svg'); if (!svg) return; var tok = { svg: svg }; w.toks.push(tok); items.push({ x: x, tok: tok, q: false, playing: false }); });
   if (!items.length) { stopWave(); return; }
-  var vis = items.filter(function (it) { return visible(it.x.el); });
+  var vis = all ? items.slice() : items.filter(function (it) { return visible(it.x.el); });
   if (!vis.length) vis = [items[0]];
   loadLottie(function (ok) {
     if (w.dead) return;
@@ -974,7 +974,7 @@ function screenCardView(p) {
     else confirmSheet('Добавить «' + c.name + '» в Museum?', 'Её увидят все на вкладке Museum.', 'Добавить', function () { toggleMuseum(p.id, true, function () { stack = [{ s: 'museum' }]; tab = 'museum'; museumMode = 'card'; render(); }); });
   };
   document.getElementById('lk').onclick = function () { toggleLike(p.id, render); };
-  document.getElementById('play').onclick = function () { if (c.items.length) playWave(V.querySelectorAll('#cardx .ci'), cardIds(p.id), this); };
+  document.getElementById('play').onclick = function () { if (c.items.length) playWave(V.querySelectorAll('#cardx .ci'), cardIds(p.id), this, true); };
   var d = document.getElementById('del');
   if (d) d.onclick = function () { confirmSheet('Удалить карту «' + c.name + '»?', 'Это нельзя отменить.', 'Удалить', function () { delete S.cards[p.id]; save(); back(); }); };
 }
@@ -985,7 +985,7 @@ function screenCardPrev(p) {
     '<button class="btn ghost" id="more">Изменить</button><div class="stk-bot"><button class="btn" id="go">Опубликовать</button></div>';
   V.innerHTML = h;
   document.getElementById('bk').onclick = function () { mineMode = 'card'; root('mine'); };
-  document.getElementById('play').onclick = function () { playWave(V.querySelectorAll('#cardx .ci'), cardIds(p.id), this); };
+  document.getElementById('play').onclick = function () { playWave(V.querySelectorAll('#cardx .ci'), cardIds(p.id), this, true); };
   document.getElementById('more').onclick = function () { stack[stack.length - 1] = { s: 'cardedit', id: p.id }; render(); };
   document.getElementById('go').onclick = function () {
     if (badName(c.name)) { alertMsg('Это название недоступно, измените его.'); return; }
@@ -1072,7 +1072,7 @@ function screenCardEdit(p) {
   stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
   stage.addEventListener('touchstart', function (e) { if (act) e.preventDefault(); }, { passive: false });
   stage.addEventListener('touchmove', function (e) { if (act) e.preventDefault(); }, { passive: false });
-  document.getElementById('play').onclick = function () { if (!items.length) return; playWave(els(), cardIds(p.id), this); };
+  document.getElementById('play').onclick = function () { if (!items.length) return; playWave(els(), cardIds(p.id), this, true); };
   document.getElementById('addc').onclick = function () { if (items.length >= CMAX) { alertMsg('На карте не больше ' + CMAX + ' подарков.'); return; } kq = ''; go('cardadd', { id: p.id }); };
   document.getElementById('del').onclick = function () { confirmSheet('Удалить черновик?', '', 'Удалить', function () { delete S.cards[p.id]; save(); back(); }); };
   document.getElementById('svc').onclick = function () {
