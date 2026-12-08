@@ -420,7 +420,7 @@ function gsheet(u, i) {
     var o = ovOf(u, i) || {}, p = effPat(u, i);
     return 'Фон: ' + esc(o.bg || 'как у коллекции') + ' · Узор: ' + (p ? esc(p.slice(p.indexOf('/') + 1)) : 'нет');
   }
-  function refresh() { document.getElementById('gpv').innerHTML = pvHtml(); document.getElementById('gst').innerHTML = status(); }
+  function refresh() { document.getElementById('gpv').innerHTML = pvHtml(); document.getElementById('gst').innerHTML = status(); showPats(); }
   function drawBg() {
     var q = bq.trim().toLowerCase(), cur = (ovOf(u, i) || {}).bg || '';
     var h = '<div class="swi"><button class="sw none' + (cur ? '' : ' on') + '" data-gb="" aria-label="Как у коллекции">⟲</button><span>Общий</span></div>';
@@ -525,8 +525,15 @@ function lotData(g, m) {
   }
   return (LOTP[key] = tryK(0).then(function (t) { if (!t) delete LOTP[key]; return t; }));
 }
+// Картинки узора грузятся только после того, как скачаны анимации: иначе они делят одно соединение с cdn.changes.tg и тормозят старт
+var prefCalled = false;
 function prefetchLot(ids) {
-  try { loadLottie(function () {}); ids.slice(0, 12).forEach(function (id) { var it = item(id); if (it && it.gid) lotData(it.sub, it.name); }); } catch (e) {}
+  prefCalled = true; clearTimeout(patT);
+  var ps = [new Promise(function (r) { try { loadLottie(r); } catch (e) { r(); } })];
+  try { ids.slice(0, 12).forEach(function (id) { var it = item(id); if (it && it.gid) ps.push(lotData(it.sub, it.name).catch(function () {})); }); } catch (e) {}
+  var go = function () { patT = setTimeout(showPats, 300); };
+  Promise.all(ps).then(go, go);
+  setTimeout(showPats, 8000);
 }
 function startAnim(host, token, t, fin, prep) {
   if (token.dead) return;
@@ -1490,10 +1497,11 @@ function render() {
   if (c.s === 'cardview' && S.cards[c.id].draft) { stack.pop(); return render(); }
   if (c.s === 'pick' && (!GBY[c.id] || !GBY[c.id].models || (c.kind === 'k' ? !S.cards[c.cid] : c.kind === 'u' ? !S.ucols[c.cid] : !S.cols[c.cid]))) { stack.pop(); return render(); }
   var fn = { pick: screenPick, museum: screenMuseum, theme: screenTheme, col: screenCol, coll: screenColl, ucol: screenUcol, mine: screenMine, draft: screenDraft, preview: screenPreview, gift: screenGift, cardadd: screenCardAdd, cardedit: screenCardEdit, cardprev: screenCardPrev, cardview: screenCardView }[c.s];
+  patReady = false; prefCalled = false;
   fn(c);
   try { if (tg) tg.disableVerticalSwipes(); } catch (e) {}
   renderNav(); setBack();
-  if (!patReady) { clearTimeout(patT); patT = setTimeout(showPats, 1500); }
+  if (!patReady && !prefCalled) { clearTimeout(patT); patT = setTimeout(showPats, 1500); }
 }
 var patT = 0;
 function boot() {
