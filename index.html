@@ -877,19 +877,19 @@ function screenColl() {
 }
 
 function screenUcol(p) {
-  var u = S.ucols[p.id], st = stats(u.gifts), liked = !!S.liked[p.id], mineC = u.authorId === MEID || isAdmin();
-  var h = '<button class="back" id="bk">← Назад</button><div><div class="crumb">' + (u.museum ? 'Museum' : 'Коллекции') + '</div><h1>' + esc(u.name) + '</h1><div class="muted" style="margin-top:4px">от ' + esc(u.author) + '</div></div>' +
-    '<div style="display:flex;justify-content:space-between;align-items:center"><div class="muted">' + itemsText(u.gifts) + '</div><button class="like' + (liked ? ' on' : '') + '" id="lk">♥ ' + lk(u, p.id) + '</button></div><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div class="muted">Нажмите на подарок, чтобы увидеть подробности.</div><button class="playb" id="play" aria-label="Воспроизвести">▶&#xFE0E;</button></div><div class="grid3">';
+  var pv = !!p.pv, u = S.ucols[p.id], st = stats(u.gifts), liked = !!S.liked[p.id], mineC = u.authorId === MEID || isAdmin();
+  var h = '<button class="back" id="bk">← Назад</button><div><div class="crumb">' + (pv ? 'Предпросмотр' : u.museum ? 'Museum' : 'Коллекции') + '</div><h1>' + esc(u.name) + '</h1><div class="muted" style="margin-top:4px">от ' + esc(u.author || 'вы') + '</div></div>' + (pv ? '<div class="cbox" style="font-weight:700">Так увидят другие. Это предпросмотр.</div>' : '') +
+    '<div style="display:flex;justify-content:space-between;align-items:center"><div class="muted">' + itemsText(u.gifts) + '</div><button class="like' + (liked ? ' on' : '') + '" id="lk"' + (pv ? ' disabled' : '') + '>♥ ' + lk(u, p.id) + '</button></div><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div class="muted">Нажмите на подарок, чтобы увидеть подробности.</div><button class="playb" id="play" aria-label="Воспроизвести">▶&#xFE0E;</button></div><div class="grid3">';
   u.gifts.forEach(function (gid, i) { h += '<div class="gift bare" data-gid="' + gid + '" style="' + bgCss(effBg(u, i)) + '">' + patLayer(effPat(u, i)) + art(item(gid)) + '</div>'; });
-  h += '</div>' + (isAdmin() && u.museum ? '' : '<div class="muted">Эту коллекцию нельзя изменить.</div>');
-  var mt = modTag(u); if (mt) h += '<div class="muted" style="font-weight:700">' + (u.museum ? 'Ваша коллекция в Museum' : u.mod === 'pending' ? 'Ваша коллекция на модерации: решение примет владелец' : 'Коллекция не принята в Museum') + '</div>';
-  if (isAdmin() && u.museum) h += '<button class="btn" id="edm">Изменить</button>';
-  if (isAdmin()) h += '<button class="btn ' + (u.museum ? 'ghost' : '') + '" id="mus">' + (u.museum ? 'Убрать из Museum' : 'Добавить в Museum') + '</button>';
-  if (mineC) h += '<button class="btn danger" id="del">Удалить коллекцию</button>';
+  h += '</div>' + (pv || (isAdmin() && u.museum) ? '' : '<div class="muted">Эту коллекцию нельзя изменить.</div>');
+  var mt = pv ? '' : modTag(u); if (mt) h += '<div class="muted" style="font-weight:700">' + (u.museum ? 'Ваша коллекция в Museum' : u.mod === 'pending' ? 'Ваша коллекция на модерации: решение примет владелец' : 'Коллекция не принята в Museum') + '</div>';
+  if (!pv && isAdmin() && u.museum) h += '<button class="btn" id="edm">Изменить</button>';
+  if (!pv && isAdmin()) h += '<button class="btn ' + (u.museum ? 'ghost' : '') + '" id="mus">' + (u.museum ? 'Убрать из Museum' : 'Добавить в Museum') + '</button>';
+  if (!pv && mineC) h += '<button class="btn danger" id="del">Удалить коллекцию</button>';
   V.innerHTML = h;
   prefetchLot(u.gifts);
   document.getElementById('bk').onclick = back;
-  document.getElementById('lk').onclick = function () { toggleLike(p.id, render); };
+  document.getElementById('lk').onclick = function () { if (!pv) toggleLike(p.id, render); };
   document.getElementById('play').onclick = function () { playWave(V.querySelectorAll('.gift.bare'), u.gifts, this); };
   bindGifts(V, function (gid) {
     var it = item(gid), isM = !!it.gid, ix = Math.max(0, u.gifts.indexOf(gid));
@@ -1329,7 +1329,7 @@ function screenPreview(p) {
     var g = item(gid);
     h += '<div class="gift pv" data-i="' + i + '" style="' + bgCss(effBg(u, i)) + '">' + patLayer(effPat(u, i)) + (ovOf(u, i) ? '<span class="pvb">свой</span>' : '') + '<span class="hd">⠿</span><button class="rm" data-r="' + i + '" aria-label="Убрать">×</button>' + art(g) + '<div class="nm">' + esc(g.name) + '</div><div class="sp">' + (g.sub ? esc(g.sub) : (g.models ? g.models.length + ' ' + plural(g.models.length, 'модель', 'модели', 'моделей') : '')) + '</div></div>';
   });
-  h += '</div><div class="muted">Потяните за значок ⠿, чтобы изменить порядок. Крестик убирает подарок из коллекции.</div><button class="btn ghost" id="more">+ Добавить ещё</button><div class="stk-bot">' + (u.sv ? '<div style="display:flex;gap:10px"><button class="btn ghost" id="sv">Сохранить</button><button class="btn" id="go">Опубликовать</button></div>' : '<button class="btn" id="sv">Сохранить</button>') + '</div>';
+  h += '</div><div class="muted">Потяните за значок ⠿, чтобы изменить порядок. Крестик убирает подарок из коллекции.</div><button class="btn ghost" id="more">+ Добавить ещё</button><div class="stk-bot">' + (u.sv ? '<button class="btn ghost" id="pvw" style="margin-bottom:10px">Предпросмотр</button><div style="display:flex;gap:10px"><button class="btn ghost" id="sv">Сохранить</button><button class="btn" id="go">Опубликовать</button></div>' : '<div style="display:flex;gap:10px"><button class="btn ghost" id="pvw">Предпросмотр</button><button class="btn" id="sv">Сохранить</button></div>') + '</div>';
   V.innerHTML = h;
   bindPal(u);
   document.getElementById('rnd').onclick = function () {
@@ -1377,6 +1377,7 @@ function screenPreview(p) {
   Array.prototype.forEach.call(V.querySelectorAll('.pv'), function (c) {
     c.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.hd,.rm')) return; gsheet(u, +c.getAttribute('data-i')); });
   });
+  document.getElementById('pvw').onclick = function () { go('ucol', { id: p.id, pv: true }); };
   document.getElementById('sv').onclick = function () {
     if (!u.name.trim()) { alertMsg('Введите название коллекции.'); return; }
     if (badName(u.name)) { alertMsg('Это название недоступно, измените его.'); return; }
