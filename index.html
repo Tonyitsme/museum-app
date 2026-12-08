@@ -68,7 +68,7 @@ nav button.on{background:#b0a59d;color:#141110}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}.chip{flex:none;border:0;border-radius:999px;padding:8px 14px;background:var(--card);color:var(--muted);font:inherit;font-size:13px;font-weight:700;cursor:pointer}.chip.on{background:#b0a59d;color:#141110}.tag{font-size:12px;color:var(--soft)}.mrow{display:flex;align-items:center;gap:12px;padding:8px;border-radius:14px;background:var(--track);cursor:pointer;touch-action:manipulation}.mrow svg{width:48px;height:48px;flex:none;border-radius:12px;background:var(--card);padding:4px}.mname{flex:1;font-weight:700;font-size:15px}.mchk{display:none;color:var(--green);font-weight:800;font-size:18px}.mrow.sel{outline:2px solid var(--accent)}.mrow.on{outline:2px solid var(--green)}.mrow.sel .mchk,.mrow.on .mchk{display:inline}.mlist{display:flex;flex-direction:column;gap:8px}.stk-top{position:sticky;top:0;z-index:5;margin:0 -16px;padding:10px 16px 8px;background:var(--bg);display:flex;gap:10px;align-items:center}.stk-top input{flex:1;min-width:0}.stk-bot{position:sticky;bottom:0;z-index:5;margin:0 -16px;padding:12px 16px 14px;background:var(--bg);border-top:1px solid var(--track)}.empty{color:var(--muted);font-size:14px;line-height:1.5;padding:8px 0}
 .mlist{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mlist .mrow{position:relative;flex-direction:column;justify-content:center;gap:8px;padding:10px 6px 12px;background:var(--card);border-radius:16px;min-height:132px}.mlist .mrow svg{width:100%;max-width:92px;height:auto;aspect-ratio:1;padding:0;border-radius:0;background:none}.mlist .mname{flex:none;font-size:12px;text-align:center;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}.mlist .mchk{position:absolute;top:6px;right:6px;width:18px;height:18px;border-radius:9px;background:var(--green);color:#141110;font-size:12px;align-items:center;justify-content:center}.mlist .mrow.sel .mchk,.mlist .mrow.on .mchk{display:flex}
 .pv .hd{position:absolute;top:2px;left:2px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px;touch-action:none;cursor:grab;z-index:2;user-select:none}.pv .rm{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:12px;border:0;background:#141110;color:var(--text);font-size:16px;line-height:1;cursor:pointer;z-index:2;padding:0}.pv.drag{z-index:10;opacity:.92;box-shadow:0 8px 24px rgba(0,0,0,.55)}.pv.over{outline:2px solid var(--accent)}
-.gift{min-height:150px;justify-content:center;gap:7px;padding:10px 6px 12px}.gift .art{width:100%;max-width:92px;height:auto;aspect-ratio:1}.gift .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25;word-break:break-word}.gift .sp{font-size:10px;opacity:.6;text-align:center;line-height:1.2;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;max-width:100%;margin-top:-3px}
+.patl{position:absolute;inset:0;pointer-events:none;overflow:hidden}.patl img{position:absolute;width:13%;height:auto;opacity:.16;filter:brightness(0) invert(1)}.gift.bare,.gift.pv{overflow:hidden}.gift.bare{min-height:0;aspect-ratio:1/1;padding:0;border-radius:14px}.gift.bare .art{position:relative;width:76%;max-width:none;filter:drop-shadow(0 4px 5px rgba(0,0,0,.35))}.gift.pv .art{position:relative;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}.gift{min-height:150px;justify-content:center;gap:7px;padding:10px 6px 12px}.gift .art{width:100%;max-width:92px;height:auto;aspect-ratio:1}.gift .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25;word-break:break-word}.gift .sp{font-size:10px;opacity:.6;text-align:center;line-height:1.2;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;max-width:100%;margin-top:-3px}
 .pal{flex:none;display:flex;gap:8px;overflow-x:auto;padding:8px 6px 12px;-webkit-overflow-scrolling:touch}.swi{flex:none;width:60px;display:flex;flex-direction:column;align-items:center;gap:4px}.swi span{font-size:9px;color:var(--muted);text-align:center;line-height:1.1;max-width:60px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sw{flex:none;width:38px;height:38px;border-radius:19px;border:0;padding:0;cursor:pointer;color:var(--muted);font:inherit;font-size:16px}.sw.none{background:var(--card)}.sw.on{outline:2px solid #f6efe8;outline-offset:2px}
 .ctile{height:196px;padding:0;overflow:hidden}.ctile .trow{display:flex;justify-content:center;align-items:center;gap:6px;padding:16px 10px 0;flex:1}.ctile .ti{flex:1;min-width:0;max-width:56px}.ctile .ti .art{width:100%;height:auto;aspect-ratio:1;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}.ctile .tft{padding:20px 10px 10px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.45))}.ctile .tft b{font-size:15px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ctile small{color:var(--text);opacity:.85}.ctile .like{background:rgba(0,0,0,.35)}
 .tile{position:relative}.tile .dx{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:13px;border:0;background:#e5484d;color:#fff;font-size:13px;line-height:1;padding:0;cursor:pointer;z-index:3}.tile[data-d] b{display:block;padding-right:30px}
@@ -226,11 +226,11 @@ function api(method, path, body) {
 function errText(e) { return e && e.status ? e.message : 'Нет связи с сервером. Проверьте интернет и повторите.'; }
 function payloadOf(kind, it) {
   if (kind === 'card') return { name: it.name, data: { items: it.items.map(function (i) { return { id: i.id, x: +i.x.toFixed(4), y: +i.y.toFixed(4), s: +i.s.toFixed(4) }; }) }, created: !!it.created };
-  return { name: it.name, data: { gifts: it.gifts, bg: it.bg || '' }, created: !!it.created };
+  return { name: it.name, data: { gifts: it.gifts, bg: it.bg || '', pat: it.pat || '' }, created: !!it.created };
 }
 function srvItem(it) {
   if (it.kind === 'card') return { name: it.name, authorId: it.ownerId, author: it.author, nick: it.nick, items: it.data.items || [], likes: it.likes, draft: it.status !== 'published', created: it.created, museum: !!it.museum };
-  return { name: it.name, theme: '', authorId: it.ownerId, author: it.author, gifts: it.data.gifts || [], bg: it.data.bg || undefined, likes: it.likes, draft: it.status !== 'published', created: it.created, museum: !!it.museum, mod: it.mod || '' };
+  return { name: it.name, theme: '', authorId: it.ownerId, author: it.author, gifts: it.data.gifts || [], bg: it.data.bg || undefined, pat: it.data.pat || undefined, likes: it.likes, draft: it.status !== 'published', created: it.created, museum: !!it.museum, mod: it.mod || '' };
 }
 function putSrv(it, mine) {
   var store = it.kind === 'card' ? S.cards : S.ucols;
@@ -323,9 +323,27 @@ function haptic() { try { tg.HapticFeedback.impactOccurred('light'); } catch (e)
 function themeName(id) { var t = S.themes.filter(function (x) { return x.id === id; })[0]; return t ? t.name : ''; }
 
 var BD = [['Black','#363738','#0e0f0f','чёрный'],['Electric Purple','#ca70c6','#9662d4','пурпурный фиолетовый электрик'],['Lavender','#b789e4','#8a5abc','лаванда лавандовый сиреневый'],['Cyberpunk','#858ff3','#865fd3','киберпанк'],['Electric Indigo','#a980f3','#5b62d8','индиго электрик фиолетовый'],['Neon Blue','#7596f9','#6862e4','неоновый синий'],['Navy Blue','#6c9edd','#5c6ec9','тёмно-синий синий'],['Sapphire','#58a3c8','#5379c2','сапфир синий'],['Sky Blue','#58b4c8','#538bc2','небесно-голубой голубой'],['Azure Blue','#5db1cb','#448bab','лазурный голубой'],['Pacific Cyan','#5abea6','#3d95ba','циан голубой бирюзовый'],['Aquamarine','#60b195','#46abb4','аквамарин'],['Pacific Green','#6fc793','#3b9c84','зелёный тихоокеанский'],['Emerald','#78c585','#42a171','изумруд зелёный'],['Mint Green','#7ecb82','#459e5a','мятный зелёный'],['Malachite','#95b457','#3d9755','малахит зелёный'],['Shamrock Green','#8ab163','#559345','зелёный клевер'],['Lemongrass','#aeb85a','#559345','лимонный лемонграсс'],['Light Olive','#c2af64','#887e45','светло-оливковый оливковый'],['Satin Gold','#bf9b47','#8d7739','золотой матовый золото'],['Pure Gold','#ccab41','#987b32','золото золотой'],['Amber','#dab345','#b1802a','янтарь жёлтый'],['Caramel','#d09932','#b77431','карамель'],['Orange','#d19a3a','#c06f47','оранжевый'],['Carrot Juice','#db9867','#c76f4f','морковный оранжевый'],['Coral Red','#da896b','#c4654f','коралловый красный'],['Persimmon','#e7a75a','#c5675f','хурма оранжевый'],['Strawberry','#dd8e6f','#b75a60','клубника красный'],['Raspberry','#e07b85','#b65980','малина розовый'],['Mystic Pearl','#d08b6d','#b05770','жемчуг'],['Fandango','#e28ab6','#a4588b','фанданго розовый'],['Dark Lilac','#b17da5','#8c577a','тёмно-сиреневый сиреневый'],['English Violet','#b186bb','#875a91','фиалковый фиолетовый'],['Moonstone','#7eb1b4','#588390','лунный камень'],['Pine Green','#6ba97c','#3e7970','сосновый зелёный'],['Hunter Green','#8fae78','#4b825b','охотничий зелёный'],['Pistachio','#97b07c','#5c814c','фисташка зелёный'],['Khaki Green','#adb070','#6b7d54','хаки зелёный'],['Desert Sand','#b39f82','#7e735b','песок пустыни песочный'],['Cappuccino','#b1907e','#7c6356','капучино коричневый'],['Rosewood','#b77a77','#814c52','палисандр'],['Ivory White','#bab6b1','#a19d97','слоновая кость белый'],['Platinum','#b2aea7','#88847e','платина серый'],['Roman Silver','#a3a8b5','#7c808a','серебро серый'],['Steel Grey','#97a2ac','#63727c','стальной серый'],['Silver Blue','#80a4b8','#607c91','серебристо-синий синий'],['Burgundy','#a35e66','#6d414a','бордовый красный'],['Indigo Dye','#537991','#416479','индиго синий'],['Midnight Blue','#5c6985','#354057','полночный синий'],['Onyx Black','#4d5254','#313638','оникс чёрный'],['Battleship Grey','#8c8c85','#6c6c66','серый'],['Purple','#ae6cae','#844784','пурпурный фиолетовый'],['Grape','#9d74c1','#794da0','виноград фиолетовый'],['Cobalt Blue','#6088cf','#5162b8','кобальт синий'],['French Blue','#5c9bc4','#37739a','французский синий'],['Turquoise','#5ec0b8','#3d928e','бирюзовый'],['Jade Green','#55c49c','#3b9977','нефрит зелёный'],['Copper','#d08656','#9d6531','медь оранжевый'],['Chestnut','#be6f54','#994838','каштан коричневый'],['Chocolate','#a46e58','#74443b','шоколад коричневый'],['Marine Blue','#4e689c','#3b4b7a','морской синий'],['Tactical Pine','#44826b','#2f6369','хвойный зелёный'],['Gunship Green','#558a65','#3d6657','зелёный'],['Dark Green','#516341','#2b452f','тёмно-зелёный зелёный'],['Seal Brown','#664d45','#47362e','коричневый'],['Rifle Green','#64695c','#4b5241','зелёный'],['Ranger Green','#5f7849','#3c4f3b','зелёный'],['Camo Green','#75944d','#547341','камуфляж зелёный'],['Feldgrau','#899288','#5e6b63','серо-зелёный'],['Gunmetal','#4c5d63','#2f3b42','оружейный металл серый'],['Deep Cyan','#31b5aa','#189599','тёмный циан бирюзовый'],['Mexican Pink','#e36692','#c9497c','розовый'],['Tomato','#e6793e','#d44e3f','томат красный'],['Fire Engine','#f05f4f','#c43949','красный'],['Celtic Blue','#45b8ed','#3886d9','голубой синий'],['Old Gold','#b58d38','#946925','старое золото золотой'],['Burnt Sienna','#d66f3c','#b54b2d','сиена оранжевый'],['Carmine','#e0574a','#a8383b','кармин красный'],['Mustard','#d4980d','#c47712','горчица жёлтый'],['French Violet','#c260e6','#914ed9','фиолетовый']];
+function softC(h) {
+  var n = parseInt(h.slice(1), 16), k = .16, t = [31, 27, 25], r = [n >> 16 & 255, n >> 8 & 255, n & 255];
+  return 'rgb(' + r.map(function (v, i) { return Math.round(v * (1 - k) + t[i] * k); }).join(',') + ')';
+}
 function bgCss(name) {
-  for (var i = 0; i < BD.length; i++) if (BD[i][0] === name) return 'background:radial-gradient(circle at 50% 40%,' + BD[i][1] + ' 0%,' + BD[i][2] + ' 100%)';
+  for (var i = 0; i < BD.length; i++) if (BD[i][0] === name) return 'background:radial-gradient(circle at 50% 40%,' + softC(BD[i][1]) + ' 0%,' + softC(BD[i][2]) + ' 100%)';
   return '';
+}
+// Узор: значок одного из подарков коллекции, повторённый по фону (белый, полупрозрачный)
+var PATPOS = [[8,10,-14],[30,6,10],[54,9,-8],[78,6,14],[93,22,-10],[6,34,12],[88,44,-12],[10,58,-6],[92,66,10],[22,84,-12],[48,90,8],[72,86,-10],[90,88,12],[6,86,8]];
+function patUrl(gid) {
+  if (!gid) return '';
+  var g; try { g = item(gid); } catch (e) { return ''; }
+  if (!g) return '';
+  var gn = g.sub && g.gid ? g.sub : g.name, mn = g.gid ? g.name : (g.models && g.models[0] ? g.models[0].name : null);
+  return gn && mn ? imgUrl(gn, mn) : '';
+}
+function patLayer(u) {
+  if (!u || !u.pat || (u.gifts || []).indexOf(u.pat) < 0) return '';
+  var url = patUrl(u.pat); if (!url) return '';
+  return '<div class="patl" aria-hidden="true">' + PATPOS.map(function (p) { return '<img src="' + url + '" alt="" style="left:' + p[0] + '%;top:' + p[1] + '%;transform:translate(-50%,-50%) rotate(' + p[2] + 'deg)">'; }).join('') + '</div>';
 }
 var cq = '';
 function palette(u) {
@@ -335,6 +353,18 @@ function palette(u) {
       var hit = !q || (b[0] + ' ' + b[3]).toLowerCase().indexOf(q) >= 0;
       return '<div class="swi" data-n="' + esc((b[0] + ' ' + b[3]).toLowerCase()) + '"' + (hit ? '' : ' style="display:none"') + '><button class="sw' + (u.bg === b[0] ? ' on' : '') + '" data-bg="' + esc(b[0]) + '" aria-label="' + esc(b[0]) + '" style="' + bgCss(b[0]) + '"></button><span>' + esc(b[0]) + '</span></div>';
     }).join('') + '</div>';
+}
+function patPicker(u) {
+  var seen = {}, opts = [];
+  u.gifts.forEach(function (gid) { if (!seen[gid] && patUrl(gid)) { seen[gid] = 1; opts.push(gid); } });
+  if (!opts.length) return '';
+  return '<div class="muted" style="font-weight:700">Узор из подарков коллекции</div><div class="pal" id="patp"><div class="swi" style="width:52px"><button class="sw none' + (u.pat ? '' : ' on') + '" data-pat="" aria-label="Без узора">✕</button></div>' +
+    opts.map(function (gid) { return '<div class="swi" style="width:52px"><button class="sw' + (u.pat === gid ? ' on' : '') + '" data-pat="' + esc(gid) + '" aria-label="Узор" style="background:var(--card)">' + art(item(gid)).replace('<svg ', '<svg style="width:30px;height:30px" ') + '</button></div>'; }).join('') + '</div>';
+}
+function bindPat(u) {
+  Array.prototype.forEach.call(V.querySelectorAll('[data-pat]'), function (b) {
+    b.onclick = function () { u.pat = b.getAttribute('data-pat'); save(); haptic(); keepScroll(render); };
+  });
 }
 function bindPal(u) {
   var cqi = document.getElementById('cq');
@@ -710,7 +740,7 @@ function modTag(u) {
 function ucolTile(id) {
   var u = S.ucols[id], liked = !!S.liked[id];
   var imgs = u.gifts.slice(0, 3).map(function (gid) { return '<div class="ti">' + art(item(gid)) + '</div>'; }).join('');
-  return '<div class="tile ctile" data-u="' + id + '" style="' + bgCss(u.bg) + '"><div class="trow">' + imgs + '</div><div class="tft"><b>' + esc(u.name) + '</b><div class="muted" style="margin-top:2px;font-size:12px">от ' + esc(u.author) + modTag(u) + '</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><small>' + itemsText(u.gifts) + '</small><button class="like' + (liked ? ' on' : '') + '" data-like="' + id + '" style="padding:4px 10px">♥ ' + lk(u, id) + '</button></div></div></div>';
+  return '<div class="tile ctile" data-u="' + id + '" style="' + bgCss(u.bg) + '">' + patLayer(u) + '<div class="trow">' + imgs + '</div><div class="tft"><b>' + esc(u.name) + '</b><div class="muted" style="margin-top:2px;font-size:12px">от ' + esc(u.author) + modTag(u) + '</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><small>' + itemsText(u.gifts) + '</small><button class="like' + (liked ? ' on' : '') + '" data-like="' + id + '" style="padding:4px 10px">♥ ' + lk(u, id) + '</button></div></div></div>';
 }
 function bindUTiles() {
   Array.prototype.forEach.call(V.querySelectorAll('[data-u]'), function (el) { el.onclick = function () { go('ucol', { id: el.getAttribute('data-u') }); }; });
@@ -741,7 +771,8 @@ function screenUcol(p) {
   var u = S.ucols[p.id], st = stats(u.gifts), liked = !!S.liked[p.id], mineC = u.authorId === MEID || isAdmin();
   var h = '<button class="back" id="bk">← Назад</button><div><div class="crumb">' + (u.museum ? 'Museum' : 'Коллекции') + '</div><h1>' + esc(u.name) + '</h1><div class="muted" style="margin-top:4px">от ' + esc(u.author) + '</div></div>' +
     '<div style="display:flex;justify-content:space-between;align-items:center"><div class="muted">' + itemsText(u.gifts) + '</div><div style="display:flex;gap:8px;align-items:center"><button class="playb" id="play" aria-label="Воспроизвести">▶&#xFE0E;</button><button class="like' + (liked ? ' on' : '') + '" id="lk">♥ ' + lk(u, p.id) + '</button></div></div><div class="grid3">';
-  u.gifts.forEach(function (gid) { h += '<div class="gift bare" data-gid="' + gid + '" style="' + bgCss(u.bg) + '">' + art(item(gid)) + '</div>'; });
+  var pl = patLayer(u);
+  u.gifts.forEach(function (gid) { h += '<div class="gift bare" data-gid="' + gid + '" style="' + bgCss(u.bg) + '">' + pl + art(item(gid)) + '</div>'; });
   h += '</div><div class="muted">Нажмите на картинку, чтобы увидеть подробности.' + (isAdmin() && u.museum ? '' : ' Эту коллекцию нельзя изменить.') + '</div>';
   var mt = modTag(u); if (mt) h += '<div class="muted" style="font-weight:700">' + (u.museum ? 'Ваша коллекция в Museum' : u.mod === 'pending' ? 'Ваша коллекция на модерации: решение примет владелец' : 'Коллекция не принята в Museum') + '</div>';
   if (isAdmin() && u.museum) h += '<button class="btn" id="edm">Изменить</button>';
@@ -756,7 +787,7 @@ function screenUcol(p) {
     var it = item(gid), isM = !!it.gid;
     var info = isM ? '<div class="muted" style="text-align:center">' + esc(it.sub) + '</div>' + (it.pct != null ? '<div class="muted" style="text-align:center">Редкость: ' + String(it.pct).replace('.', ',') + '%</div>' : '')
       : (it.models ? '<div class="muted" style="text-align:center">' + it.models.length + ' ' + plural(it.models.length, 'модель', 'модели', 'моделей') + '</div>' : '');
-    sheet('<div style="display:flex;justify-content:center;padding:4px 0"><div class="gift bare" id="sc" style="width:190px;min-height:190px;cursor:default;' + (u.bg ? bgCss(u.bg) : 'background:var(--bg)') + '">' + art(it, '').replace('<svg ', '<svg style="width:150px;height:150px" ') + '</div></div><h2 style="text-align:center">' + esc(it.name) + '</h2>' + info + '<button class="btn ghost" id="n">Закрыть</button>', function () {
+    sheet('<div style="display:flex;justify-content:center;padding:4px 0"><div class="gift bare" id="sc" style="width:190px;min-height:190px;cursor:default;' + (u.bg ? bgCss(u.bg) : 'background:var(--bg)') + '">' + patLayer(u) + art(it, '').replace('<svg ', '<svg style="width:150px;height:150px" ') + '</div></div><h2 style="text-align:center">' + esc(it.name) + '</h2>' + info + '<button class="btn ghost" id="n">Закрыть</button>', function () {
       document.getElementById('n').onclick = closeModal;
       if (isM) playAnim(document.getElementById('sc'), it.sub, it.name);
     });
@@ -1178,20 +1209,20 @@ function screenDraft(p) {
     if (u.gifts.length < 3) { alertMsg('Нужно минимум 3 карточки. Сейчас: ' + u.gifts.length + '.'); return; }
     u.name = u.name.trim();
     if (ed) { save(); haptic(); (SERVER ? syncNow() : Promise.resolve()).then(function () { if (syncErr) { alertMsg('Не удалось сохранить. Проверьте интернет и повторите.'); return; } back(); }); return; }
-    u.created = true; save(); haptic(); root('mine');
+    u.created = true; save(); haptic(); go('preview', { id: p.id });
   };
 }
 function screenPreview(p) {
   var u = S.ucols[p.id];
   var h = '<button class="back" id="bk">← Назад</button><div><div class="crumb">Предпросмотр</div><div class="ptw"><input type="text" id="pn" class="ptitle" maxlength="40" placeholder="Название коллекции" value="' + esc(u.name) + '"><span class="pen">✎</span></div><div class="muted" style="margin-top:4px">от ' + esc(u.author) + ' · ' + itemsText(u.gifts) + '</div></div>' +
-    '<div style="display:flex;gap:12px;align-items:center"><div class="muted" style="flex:1">Потяните за значок ⠿, чтобы изменить порядок. Крестик убирает из коллекции.</div><button class="playb" id="play" aria-label="Воспроизвести">▶&#xFE0E;</button></div>' + palette(u) + '<div class="grid3">';
+    '<div style="display:flex;gap:12px;align-items:center"><div class="muted" style="flex:1">Потяните за значок ⠿, чтобы изменить порядок. Крестик убирает из коллекции.</div><button class="playb" id="play" aria-label="Воспроизвести">▶&#xFE0E;</button></div>' + palette(u) + patPicker(u) + '<div class="grid3">';
   u.gifts.forEach(function (gid, i) {
     var g = item(gid);
-    h += '<div class="gift pv" data-i="' + i + '" style="' + bgCss(u.bg) + '"><span class="hd">⠿</span><button class="rm" data-r="' + i + '" aria-label="Убрать">×</button>' + art(g) + '<div class="nm">' + esc(g.name) + '</div><div class="sp">' + (g.sub ? esc(g.sub) : (g.models ? g.models.length + ' ' + plural(g.models.length, 'модель', 'модели', 'моделей') : '')) + '</div></div>';
+    h += '<div class="gift pv" data-i="' + i + '" style="' + bgCss(u.bg) + '">' + patLayer(u) + '<span class="hd">⠿</span><button class="rm" data-r="' + i + '" aria-label="Убрать">×</button>' + art(g) + '<div class="nm">' + esc(g.name) + '</div><div class="sp">' + (g.sub ? esc(g.sub) : (g.models ? g.models.length + ' ' + plural(g.models.length, 'модель', 'модели', 'моделей') : '')) + '</div></div>';
   });
   h += '</div><button class="btn ghost" id="more">+ Добавить ещё</button><div class="stk-bot"><button class="btn" id="go">Опубликовать</button></div>';
   V.innerHTML = h;
-  bindPal(u);
+  bindPal(u); bindPat(u);
   document.getElementById('play').onclick = function () { playWave(V.querySelectorAll('.pv'), u.gifts, this); };
   function toEdit() {
     var prev = stack[stack.length - 2];
