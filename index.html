@@ -86,10 +86,12 @@ nav button.on{background:var(--gl-d);border:var(--gl-b);box-shadow:var(--gl-s);c
 .btn,.playb,.like,.chip,nav button{transition:transform .12s,filter .12s}
 .btn:active,.playb:active,.like:active,.chip:active,nav button:active{transform:scale(.97);filter:brightness(1.08)}
 .btn:disabled{opacity:.6}
+.patl svg{display:block;width:100%;height:100%}
 </style>
 </head>
 <body>
 <div id="view"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="patwh" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0"/></filter></svg>
 <nav id="nav"></nav>
 <div id="modal"></div>
 <script>
@@ -346,7 +348,9 @@ function bgCss(name) {
   return '';
 }
 // Узор: рисунок (символ) из Telegram, повторённый по фону (белый, полупрозрачный). Хранится как "Подарок/Символ".
-var PATPOS = [[12,10,11],[50,10,11],[88,10,11],[31,30,11],[69,30,11],[12,50,11],[50,50,11],[88,50,11],[31,70,11],[69,70,11],[12,90,11],[50,90,11],[88,90,11]];
+var PATPOS = [[14,10],[50,10],[86,10],[32,36],[68,36],[14,62],[50,62],[86,62],[32,86],[68,86]];
+var patReady = false;
+function showPats() { patReady = true; Array.prototype.forEach.call(document.querySelectorAll('.patl image[data-h]'), function (im) { im.setAttribute('href', im.getAttribute('data-h')); im.removeAttribute('data-h'); }); }
 var PATBASE = 'https://cdn.changes.tg/gifts/patterns/';
 function patUrl(pat) {
   var k = pat ? pat.indexOf('/') : -1;
@@ -356,7 +360,10 @@ function patUrl(pat) {
 function patName(pat) { var k = pat.indexOf('/'); return k < 1 ? '' : pat.slice(0, k) + ' · ' + pat.slice(k + 1); }
 function patLayer(pat) {
   var url = patUrl(pat); if (!url) return '';
-  return '<div class="patl" aria-hidden="true">' + PATPOS.map(function (p) { return '<img src="' + url + '" alt="" style="left:' + p[0] + '%;top:' + p[1] + '%;width:' + p[2] + '%;transform:translate(-50%,-50%)">'; }).join('') + '</div>';
+  // один слой на карточку: общий белый фильтр на группе; картинки подставляются после загрузки анимаций
+  return '<div class="patl" aria-hidden="true"><svg width="100%" height="100%"><g filter="url(#patwh)" opacity=".16">' + PATPOS.map(function (p) {
+    return '<image ' + (patReady ? 'href' : 'data-h') + '="' + url + '" x="' + (p[0] - 6) + '%" y="' + (p[1] - 6) + '%" width="12%" height="12%" preserveAspectRatio="xMidYMid meet"/>';
+  }).join('') + '</g></svg></div>';
 }
 // Свой фон и узор у отдельного подарка: u.ov[ключ] = { bg, pat }; ключ = id подарка + номер копии
 function okey(arr, i) { var id = arr[i], n = 0; for (var k = 0; k < i; k++) if (arr[k] === id) n++; return id + '#' + n; }
@@ -1480,7 +1487,9 @@ function render() {
   fn(c);
   try { if (tg) tg.disableVerticalSwipes(); } catch (e) {}
   renderNav(); setBack();
+  if (!patReady) { clearTimeout(patT); patT = setTimeout(showPats, 1500); }
 }
+var patT = 0;
 function boot() {
   api('GET', '/api/state').then(function (st) { applyServer(st, true); booted = true; save(); render(); }, function (e) {
     bootErr = e && e.status ? e.message : 'Нет связи с сервером.'; render();
