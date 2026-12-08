@@ -254,6 +254,7 @@ function putSrv(it, mine) {
 function applyServer(st, first) {
   if (first) {
     ownerMode = !!st.me.isOwner;
+    if (st.me.isOwner && st.me.name) ME = st.me.name;
     var keepU = {}, keepC = {}, nu = 0, nc = 0;
     if (!S.migrated) {
       Object.keys(S.ucols || {}).forEach(function (id) { var u = S.ucols[id]; if (u.authorId === MEID && u.draft && nu < 3) { keepU[id] = u; nu++; } });
